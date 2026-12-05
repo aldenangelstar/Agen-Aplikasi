@@ -1,9 +1,8 @@
-// Replace with the config from Firebase Console > Project settings > Your apps > Web app
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 export const firebaseConfig={
-  apiKey:"YOUR_API_KEY",
-  authDomain:"PROJECT_ID.firebaseapp.com",
-  projectId:"PROJECT_ID",
-  appId:"YOUR_APP_ID"
+  apiKey:"AIzaSyA9L4BwZ5XXyyVFiW1AVU01FRimosoLNRs",
+  authDomain:"agen-aplikasi.firebaseapp.com",
+  projectId:"agen-aplikasi",
+  appId:"1:204847391260:web:b248cab162b91fc89035d9"
 };
 export const app=initializeApp(firebaseConfig);
