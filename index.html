@@ -242,6 +242,7 @@ function showAbout(a){if(!a)return;$("di").innerHTML=ico(a);$("dt").textContent=
 $("dx").onclick=()=>$("dlg").close();
 $("du").addEventListener("click",()=>{if($("du").dataset.id)track($("du").dataset.id)});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?pageSize=300&mask.fieldPaths=name&mask.fieldPaths=cat&mask.fieldPaths=desc&mask.fieldPaths=url&mask.fieldPaths=about&mask.fieldPaths=version&mask.fieldPaths=size&mask.fieldPaths=minOs&mask.fieldPaths=updated").then(r=>r.json()).then(j=>{if(APPS.length||!j.documents)return;APPS=j.documents.map(d=>{const o={id:d.name.split("/").pop()};for(const k in d.fields){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue!==undefined?v.booleanValue:""}return o}).sort((a,b)=>(a.name||"").localeCompare(b.name||""));chips();render()}).catch(()=>{});
 </script>
 </body>
 </html>
