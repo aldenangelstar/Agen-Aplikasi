@@ -16,6 +16,7 @@ body{display:flex;align-items:center;justify-content:center}
 .scene{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr .8fr;gap:4cqw;align-items:center;text-align:left;padding:3cqw 6cqw 5cqw;opacity:0;transition:opacity .5s;pointer-events:none}
 .scene.on{opacity:1}
 .txt{display:flex;flex-direction:column;align-items:flex-start}
+.solo{grid-template-columns:1fr}.solo .list{max-width:64cqw}
 .vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}
 .logo{width:100%;aspect-ratio:1;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 0 2cqw #f5c54244)}
 .logo.s{width:70%}
@@ -72,16 +73,16 @@ p{font-size:3cqw;line-height:1.45;color:var(--mute);margin:0}
     <div class="vis"><div class="panel"><h3>Informasi aplikasi</h3><div class="info"><div><small>Versi</small>Terbaru</div><div><small>Ukuran file</small>Jelas</div><div><small>Android minimum</small>Tertera</div><div><small>Diperbarui</small>Berkala</div></div></div></div>
   </section>
 
-  <section class="scene" data-d="6">
+  <section class="scene solo" data-d="6">
     <div class="txt"><div class="pill">Fitur 2</div><h2>Unduh <span class="g">mudah dan cepat</span></h2>
       <div class="list"><div class="item">1. Pilih aplikasi atau game</div><div class="item">2. Tekan tombol Unduh</div><div class="item">3. Pasang dan nikmati</div></div></div>
-    <div class="vis"><div class="panel"><h3>Nama Aplikasi</h3><small>Kategori</small><div class="btn sm">Unduh</div></div></div>
+    
   </section>
 
-  <section class="scene" data-d="7">
+  <section class="scene solo" data-d="7">
     <div class="txt"><div class="pill">Fitur lengkap</div>
       <div class="list"><div class="item">Kategori yang rapi</div><div class="item">Pencarian dan daftar favorit</div><div class="item">Panduan instal dan unduh</div><div class="item">Nyaman dibuka di HP</div></div></div>
-    <div class="vis"><div class="chipbox"><span class="c on2">Semua</span><span class="c">Game</span><span class="c">Aplikasi</span><span class="c">Favorit Saya</span><span class="c">Panduan instal dan unduh</span><span class="c">FAQ</span></div></div>
+    
   </section>
 
   <section class="scene" data-d="5">
