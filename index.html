@@ -205,7 +205,7 @@ function render(){const q=document.getElementById("q").value.trim().toLowerCase(
  const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!fav||favs.includes(a.id))&&(!q||(a.name+" "+a.desc).toLowerCase().includes(q)));
  document.getElementById("grid").innerHTML=list.map(a=>{const on=favs.includes(a.id);
   return '<article class="card"><div class="top"><div class="ico" aria-hidden="true">'+ico(a)+'</div><div><h2>'+esc(a.name)+'</h2><div class="cat">'+esc(a.cat)+'</div></div></div><p class="desc">'+esc(a.desc)+'</p><div class="row"><button class="btn alt" data-a="'+esc(a.id)+'">Tentang</button><a class="btn" data-d="'+esc(a.id)+'" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Unduh</a><button class="fav" data-f="'+esc(a.id)+'" aria-label="Favoritkan '+esc(a.name)+'" aria-pressed="'+on+'">'+(on?"♥":"♡")+'</button></div></article>';}).join("");
- document.getElementById("count").textContent="Aplikasi tersedia : "+list.length;document.getElementById("empty").hidden=list.length>0;}
+ document.getElementById("count").textContent="Aplikasi Tersedia : "+list.length;document.getElementById("empty").hidden=list.length>0;}
 onSnapshot(collection(db,"apps"),s=>{APPS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||""));chips();render();});
 onSnapshot(doc(db,"settings","links"),s=>{const x=s.data()||{};[["jc",x.community],["jg",x.group]].forEach(([i,u])=>{const a=document.getElementById(i);a.hidden=!u;if(u)a.href=u;});});
 onSnapshot(doc(db,"settings","site"),s=>{const x=s.data()||{};const t=(i,v)=>{if(v)document.getElementById(i).textContent=v};
