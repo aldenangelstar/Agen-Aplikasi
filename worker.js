@@ -85,7 +85,7 @@ async function home(request, env, ctx) {
         "itemListElement": apps.map((a, i) => ({ "@type": "ListItem", "position": i + 1, "url": `${SITE}/app/${a.slug}`, "name": a.name })) }
     ]
   };
-  const all = `<nav id="all" aria-label="Semua aplikasi" style="margin-top:28px"><h2 style="font-size:1rem">Semua Aplikasi</h2><p style="font-size:.85rem;line-height:2">${apps.map(a => `<a href="/app/${esc(a.slug)}" style="color:#e6b422;margin-right:12px;white-space:nowrap">${esc(a.name)}</a>`).join(" ")}</p></nav>`;
+  const all = `<details id="all" style="margin-top:24px"><summary style="cursor:pointer;color:#a7a79f;font-size:.9rem">Lihat semua aplikasi (${apps.length})</summary><p style="font-size:.8rem;line-height:2;margin-top:10px">${apps.map(a => `<a href="/app/${esc(a.slug)}" style="color:#a7a79f;margin-right:12px;white-space:nowrap;text-decoration:none">${esc(a.name)}</a>`).join(" ")}</p></details>`;
 
   const out = new HTMLRewriter()
     .on("#grid", { element(e) { e.setInnerContent(apps.slice(0, HOME_COUNT).map(card).join(""), { html: true }); } })
