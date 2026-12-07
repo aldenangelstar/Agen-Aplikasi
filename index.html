@@ -68,14 +68,19 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;box-shadow:0 0 24px rgba(245,197,66,.35);background:#000}
 #count{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:14px;background:linear-gradient(135deg,#1a1607,#0a0a0a);color:var(--accent);font-weight:700;font-size:.9rem;box-shadow:0 0 14px rgba(230,180,34,.45),inset 0 0 10px rgba(230,180,34,.12);text-shadow:0 0 8px rgba(230,180,34,.5)}
 #da .sp{height:10px}#da ul{margin:0 0 4px;padding-left:20px}#da li{margin:3px 0}
+.sk{pointer-events:none}.sk .ico,.sk .l{background:linear-gradient(90deg,#1a1607 25%,#2a220c 50%,#1a1607 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}.sk .l{height:12px;border-radius:6px;margin:4px 0}@keyframes sh{to{background-position:-200% 0}}
+.more{display:flex;justify-content:center;margin-top:14px}.more .btn{flex:none;padding:10px 28px}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -86,7 +91,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
       <p class="sub" id="st">Kumpulan link aplikasi dan game pilihan</p>
     </div>
   </header>
-  <div class="vid"><iframe src="video-promo" title="Video Agen Aplikasi" loading="lazy" allow="autoplay"></iframe></div>
+  <div class="vid"><iframe data-src="video-promo" title="Video Agen Aplikasi" allow="autoplay"></iframe></div>
   <nav class="nav" aria-label="Informasi">
     <button class="chip" data-i="about">Tentang</button>
     <button class="chip" data-i="download">Panduan Unduh</button>
@@ -101,8 +106,14 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
     <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
   </div>
 
-  <div class="meta"><span id="count"></span><button class="chip" id="favOnly" aria-pressed="false">♥ Favorit Saya</button></div>
-  <div class="grid" id="grid"></div>
+  <div class="meta"><span id="count">Memuat aplikasi…</span><button class="chip" id="favOnly" aria-pressed="false">♥ Favorit Saya</button></div>
+  <div class="grid" id="grid">
+    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
+  </div>
+  <div class="more"><button class="btn alt" id="more" hidden>Muat lebih banyak</button></div>
   <p class="empty" id="empty" hidden>Tidak ada hasil. Coba kata kunci atau kategori lain.</p>
   <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!</p></div></div><p id="fd"><strong>Disclaimer:</strong> Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
   <dialog id="dlg" aria-labelledby="dt"><div class="top"><div class="ico" id="di" aria-hidden="true"></div><div><h2 id="dt"></h2><div class="cat" id="dc"></div></div></div><h3>Tentang aplikasi ini</h3><div id="da" class="desc"></div><div class="info"><div><small>Terakhir diperbarui</small><span id="iu"></span></div><div><small>Versi</small><span id="iv"></span></div><div><small>Android minimum</small><span id="io"></span></div><div><small>Ukuran file</small><span id="is"></span></div></div><div class="row"><a class="btn" id="du" target="_blank" rel="noopener noreferrer" href="#">Unduh</a><button class="btn alt" id="dx">Tutup</button></div></dialog>
@@ -191,59 +202,79 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 d.querySelector(".nav").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(!i)return;d.querySelectorAll(".isec").forEach(function(x){x.hidden=x.id!=="i-"+i});g("idlg").showModal();g("idlg").scrollTop=0});
 g("ix").onclick=function(){g("idlg").close()};})();
 </script>
-<script type="module">
-import {app} from "./firebase-config.js";
-import {getFirestore,collection,onSnapshot,doc,setDoc,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const db=getFirestore(app);
-let APPS=[],cat="All",fav=false,favs=[];
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{localStorage.removeItem(k)}catch(_){}}}};
+const PAGE=24,day=new Date().toISOString().slice(0,10);
+let APPS=[],cat="All",fav=false,favs=[],limit=PAGE,loaded=false,db=null,F=null;
 try{favs=JSON.parse(localStorage.getItem("aa_fav")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("aa_fav",JSON.stringify(favs))}catch(e){}};
-const ico=a=>(a.icon||"").startsWith("data:image/")?'<img src="'+(a.icon).replace(/"/g,"")+'" alt="">':String(a.icon||"📱").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function chips(){const cs=["All"];APPS.forEach(a=>{if(!cs.includes(a.cat))cs.push(a.cat)});
- document.getElementById("chips").innerHTML=cs.map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c==="All"?"Semua":c)+'</button>').join("");}
-function render(){const q=document.getElementById("q").value.trim().toLowerCase();
- const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!fav||favs.includes(a.id))&&(!q||(a.name+" "+a.desc).toLowerCase().includes(q)));
- document.getElementById("grid").innerHTML=list.map(a=>{const on=favs.includes(a.id);
-  return '<article class="card"><div class="top"><div class="ico" aria-hidden="true">'+ico(a)+'</div><div><h2>'+esc(a.name)+'</h2><div class="cat">'+esc(a.cat)+'</div></div></div><p class="desc">'+esc(a.desc)+'</p><div class="row"><button class="btn alt" data-a="'+esc(a.id)+'">Tentang</button><a class="btn" data-d="'+esc(a.id)+'" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Unduh</a><button class="fav" data-f="'+esc(a.id)+'" aria-label="Favoritkan '+esc(a.name)+'" aria-pressed="'+on+'">'+(on?"♥":"♡")+'</button></div></article>';}).join("");
- document.getElementById("count").textContent="Aplikasi Tersedia : "+list.length;document.getElementById("empty").hidden=list.length>0;}
-onSnapshot(collection(db,"apps"),s=>{APPS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||""));chips();render();});
-onSnapshot(doc(db,"settings","links"),s=>{const x=s.data()||{};[["jc",x.community],["jg",x.group]].forEach(([i,u])=>{const a=document.getElementById(i);a.hidden=!u;if(u)a.href=u;});});
-onSnapshot(doc(db,"settings","site"),s=>{const x=s.data()||{};const t=(i,v)=>{if(v)document.getElementById(i).textContent=v};
- t("sn",x.siteName);t("st",x.tagline);t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
+const ico=a=>(a.icon||"").startsWith("data:image/")?'<img src="'+String(a.icon).replace(/"/g,"")+'" alt="" width="48" height="48" decoding="async">':esc(a.icon||"📱");
+const vid=()=>{const f=document.querySelector(".vid iframe");if(f&&!f.getAttribute("src"))f.src=f.dataset.src};
+setTimeout(vid,8000);
+function chips(){const cs=["All"];APPS.forEach(a=>{if(a.cat&&!cs.includes(a.cat))cs.push(a.cat)});
+ $("chips").innerHTML=cs.map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c==="All"?"Semua":c)+'</button>').join("");}
+function render(){
+ if(!APPS.length&&!loaded)return;
+ const q=$("q").value.trim().toLowerCase();
+ const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!fav||favs.includes(a.id))&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
+ $("grid").innerHTML=list.slice(0,limit).map(a=>{const on=favs.includes(a.id);
+  return '<article class="card"><div class="top"><div class="ico" aria-hidden="true">'+ico(a)+'</div><div><h2>'+esc(a.name||"")+'</h2><div class="cat">'+esc(a.cat||"")+'</div></div></div><p class="desc">'+esc(a.desc||"")+'</p><div class="row"><button class="btn alt" data-a="'+esc(a.id)+'">Tentang</button><a class="btn" data-d="'+esc(a.id)+'" href="'+esc(a.url||"#")+'" target="_blank" rel="noopener noreferrer">Unduh</a><button class="fav" data-f="'+esc(a.id)+'" aria-label="Favoritkan '+esc(a.name||"")+'" aria-pressed="'+on+'">'+(on?"♥":"♡")+'</button></div></article>';}).join("");
+ $("count").textContent="Aplikasi Tersedia : "+list.length;$("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
+ setTimeout(vid,400);}
+const t=(i,v)=>{if(v)$(i).textContent=v};
+function applySite(x){t("sn",x.siteName);t("st",x.tagline);t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
  if(x.siteName)document.title=x.siteName;
- if(x.logo&&x.logo.startsWith("data:image/")){document.getElementById("lg").src=x.logo;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.href=x.logo);}});
-const fmt=(t,faq)=>{const L=esc(t||"").split("\n");let h="",ul=false,p=[],open=false;
+ if(x.logo&&x.logo.startsWith("data:image/")){$("lg").src=x.logo;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.href=x.logo);}}
+function applyLinks(x){[["jc",x.community],["jg",x.group]].forEach(([i,u])=>{const a=$(i);a.hidden=!u;if(u)a.href=u;});}
+const fmt=(tx,faq)=>{const L=esc(tx||"").split("\n");let h="",ul=false,p=[],open=false;
  const lk=s=>s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
  const fp=()=>{if(p.length){h+="<p>"+lk(p.join(" "))+"</p>";p=[]}},fu=()=>{if(ul){h+="</ul>";ul=false}};
  L.forEach(l=>{l=l.trim();if(!l){fp();fu();return}
   if(l.startsWith("## ")){fp();fu();if(faq){if(open)h+="</details>";h+="<details><summary>"+lk(l.slice(3))+"</summary>";open=true}else h+="<h3>"+lk(l.slice(3))+"</h3>";return}
   if(l.startsWith("- ")){fp();if(!ul){h+="<ul>";ul=true}h+="<li>"+lk(l.slice(2))+"</li>";return}
   fu();p.push(l)});fp();fu();if(open)h+="</details>";return h};
-onSnapshot(doc(db,"settings","pages"),s=>{const x=s.data()||{};["about","download","install","privacy","faq"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=document.getElementById("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];const body=(x["b_"+k]||"").trim();if(body)e.innerHTML="<h2>"+esc(x["t_"+k]||b.textContent)+"</h2>"+fmt(body,k==="faq");});});
-const day=new Date().toISOString().slice(0,10);
-if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");
- setDoc(doc(db,"stats","global"),{visits:increment(1)},{merge:true}).catch(()=>{});
- setDoc(doc(db,"stats","day-"+day),{visits:increment(1)},{merge:true}).catch(()=>{});}
-document.getElementById("q").addEventListener("input",render);
-document.getElementById("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");if(c){cat=c;chips();render()}});
-document.getElementById("favOnly").addEventListener("click",e=>{fav=!fav;e.currentTarget.setAttribute("aria-pressed",fav);render()});
-document.getElementById("grid").addEventListener("click",e=>{
- const ab=e.target.getAttribute("data-a");if(ab){showAbout(APPS.find(x=>x.id===ab));return;}
- const f=e.target.getAttribute("data-f");
- if(f){const i=favs.indexOf(f);i>-1?favs.splice(i,1):favs.push(f);save();render();return;}
- const d=e.target.closest("[data-d]");
- if(d){const id=d.getAttribute("data-d");
-  setDoc(doc(db,"apps",id),{clicks:increment(1)},{merge:true}).catch(()=>{});
-  setDoc(doc(db,"stats","global"),{downloads:increment(1)},{merge:true}).catch(()=>{});
-  setDoc(doc(db,"stats","day-"+day),{downloads:increment(1)},{merge:true}).catch(()=>{});}});
-const track=id=>{setDoc(doc(db,"apps",id),{clicks:increment(1)},{merge:true}).catch(()=>{});setDoc(doc(db,"stats","global"),{downloads:increment(1)},{merge:true}).catch(()=>{});setDoc(doc(db,"stats","day-"+day),{downloads:increment(1)},{merge:true}).catch(()=>{});};
-const $=i=>document.getElementById(i);
-const fa=t=>{let h="",ul=false;String(t||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1])+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
+function applyPages(x){["about","download","install","privacy","faq"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];const body=(x["b_"+k]||"").trim();if(body)e.innerHTML="<h2>"+esc(x["t_"+k]||b.textContent)+"</h2>"+fmt(body,k==="faq");});}
+/* tampilkan data tersimpan di perangkat lebih dulu */
+const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();render();}
+[["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
+const track=id=>{if(!db)return;const w=(p,o)=>F.setDoc(F.doc(db,...p),o,{merge:true}).catch(()=>{});w(["apps",id],{clicks:F.increment(1)});w(["stats","global"],{downloads:F.increment(1)});w(["stats","day-"+day],{downloads:F.increment(1)});};
+const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1])+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
 function showAbout(a){if(!a)return;$("di").innerHTML=ico(a);$("dt").textContent=a.name;$("dc").textContent=a.cat;$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";$("du").href=a.url;$("du").dataset.id=a.id;$("dlg").showModal();}
 $("dx").onclick=()=>$("dlg").close();
 $("du").addEventListener("click",()=>{if($("du").dataset.id)track($("du").dataset.id)});
-fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?pageSize=300&mask.fieldPaths=name&mask.fieldPaths=cat&mask.fieldPaths=desc&mask.fieldPaths=url&mask.fieldPaths=about&mask.fieldPaths=version&mask.fieldPaths=size&mask.fieldPaths=minOs&mask.fieldPaths=updated&mask.fieldPaths=icon").then(r=>r.json()).then(j=>{if(APPS.length||!j.documents)return;APPS=j.documents.map(d=>{const o={id:d.name.split("/").pop()};for(const k in d.fields){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue!==undefined?v.booleanValue:""}return o}).sort((a,b)=>(a.name||"").localeCompare(b.name||""));chips();render()}).catch(()=>{});
+$("q").addEventListener("input",()=>{limit=PAGE;render()});
+$("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");if(c){cat=c;limit=PAGE;chips();render()}});
+$("favOnly").addEventListener("click",e=>{fav=!fav;limit=PAGE;e.currentTarget.setAttribute("aria-pressed",fav);render()});
+$("more").addEventListener("click",()=>{limit+=PAGE;render()});
+$("grid").addEventListener("click",e=>{
+ const ab=e.target.getAttribute("data-a");if(ab){showAbout(APPS.find(x=>x.id===ab));return;}
+ const f=e.target.getAttribute("data-f");
+ if(f){const i=favs.indexOf(f);i>-1?favs.splice(i,1):favs.push(f);save();render();return;}
+ const d=e.target.closest("[data-d]");if(d)track(d.getAttribute("data-d"));});
+const sortA=a=>a.sort((x,y)=>(x.name||"").localeCompare(y.name||""));
+function rest(){
+ fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?pageSize=300&mask.fieldPaths=name&mask.fieldPaths=cat&mask.fieldPaths=desc&mask.fieldPaths=url&mask.fieldPaths=about&mask.fieldPaths=version&mask.fieldPaths=size&mask.fieldPaths=minOs&mask.fieldPaths=updated&mask.fieldPaths=icon").then(r=>r.json()).then(j=>{if(loaded||!j.documents)return;
+  APPS=sortA(j.documents.map(d=>{const o={id:d.name.split("/").pop()};for(const k in d.fields){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue!==undefined?v.booleanValue:""}return o}));
+  loaded=true;chips();render()}).catch(()=>{});}
+setTimeout(()=>{if(!loaded&&!APPS.length)rest()},4000);
+(async function boot(){
+ try{
+  const [cfg,fs]=await Promise.all([import("./firebase-config.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]);
+  F=fs;
+  try{db=fs.initializeFirestore(cfg.app,{experimentalAutoDetectLongPolling:true})}catch(e){db=fs.getFirestore(cfg.app)}
+  fs.onSnapshot(fs.collection(db,"apps"),s=>{APPS=sortA(s.docs.map(d=>({id:d.id,...d.data()})));loaded=true;LS.s("aa_apps2",APPS);chips();render();});
+  fs.onSnapshot(fs.doc(db,"settings","links"),s=>{const x=s.data()||{};LS.s("aa_links2",x);applyLinks(x);});
+  fs.onSnapshot(fs.doc(db,"settings","site"),s=>{const x=s.data()||{};LS.s("aa_site2",x);applySite(x);});
+  fs.onSnapshot(fs.doc(db,"settings","pages"),s=>{const x=s.data()||{};LS.s("aa_pages2",x);applyPages(x);});
+  if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");
+   fs.setDoc(fs.doc(db,"stats","global"),{visits:fs.increment(1)},{merge:true}).catch(()=>{});
+   fs.setDoc(fs.doc(db,"stats","day-"+day),{visits:fs.increment(1)},{merge:true}).catch(()=>{});}
+ }catch(e){rest();}
+})();
+})();
 </script>
 </body>
 </html>
