@@ -3,9 +3,22 @@
 <style>body{font-family:"Roboto",system-ui,sans-serif;margin:0;background:#050505;color:#f4f1e8;color-scheme:dark}.w{max-width:760px;margin:0 auto;padding:16px}
 input,button,select,textarea{font:inherit;padding:10px;border:1px solid #3a3017;background:#111;color:#f4f1e8;border-radius:10px;width:100%;margin:4px 0}button{background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;font-weight:700;border:0;cursor:pointer;width:auto;padding:10px 16px}
 button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{background:#b91c1c;color:#fff}.c{background:#111;border:1px solid #2e2711;border-radius:14px;padding:14px;margin:10px 0}
-.s{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.s b{font-size:1.6rem;display:block}.i{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #2e2711;padding:8px 0}.i div{min-width:0}small{color:#a7a79f}
-.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:#050505;padding:8px 0;z-index:5}.tabs button{flex:none;background:#1a1607;color:#f4f1e8;border:1px solid #3a3017;white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;border:0}
-.tab{display:none}.tab.on{display:block}h3{color:#e6b422;margin:16px 0 0}</style><link rel="icon" href="favicon.png">
+.s{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.s b{font-size:1.6rem;display:block}small{color:#a7a79f}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:#050505;padding:8px 0;z-index:5;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;background:#1a1607;color:#f4f1e8;border:1px solid #3a3017;white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;border:0}
+.tab{display:none}.tab.on{display:block}h3{color:#e6b422;margin:16px 0 0}
+/* Daftar aplikasi */
+.i{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;align-items:center;border-top:1px solid #2e2711;padding:12px 0}
+.i:first-child{border-top:0}
+.av{width:44px;height:44px;border-radius:12px;background:#1a1607;border:1px solid #2e2711;display:grid;place-items:center;font-weight:700;color:#e6b422;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{min-width:0}
+.nm b{display:block;overflow-wrap:anywhere;word-break:break-word;line-height:1.3}
+.nm small{display:block;margin-top:2px;overflow-wrap:anywhere}
+.ac{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac button{width:100%;margin:0}
+@media(min-width:560px){.i{grid-template-columns:44px minmax(0,1fr) auto}.ac{grid-column:auto;grid-template-columns:90px 90px}}
+.ph{width:48px;height:48px;border-radius:12px;object-fit:cover;display:none;margin:6px 0}
+</style><link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -13,16 +26,19 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
 <h1>Admin Agen Aplikasi</h1>
 <div id="login" class="c"><input id="em" type="email" placeholder="Email admin" autocomplete="username"><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"><button id="go">Masuk</button> <small id="err"></small></div>
 <div id="panel" hidden>
- <div class="tabs" id="tabs"><button class="on" data-t="t1">📊 Ringkasan</button><button data-t="t2">📱 Aplikasi</button><button data-t="t3">⚙️ Pengaturan Situs</button><button data-t="t4">🧭 Menu Navigasi</button></div>
+ <div class="tabs" id="tabs"><button class="on" data-t="t1">Ringkasan</button><button data-t="tl">Daftar Aplikasi</button><button data-t="tf" id="tabf">Tambah Aplikasi</button><button data-t="t3">Pengaturan Situs</button><button data-t="t4">Menu Navigasi</button></div>
 
  <div class="tab on" id="t1">
   <div class="s"><div class="c"><small>Pengunjung hari ini</small><b id="vt">0</b></div><div class="c"><small>Unduhan hari ini</small><b id="dt">0</b></div><div class="c"><small>Total pengunjung</small><b id="vg">0</b></div><div class="c"><small>Total unduhan</small><b id="dg">0</b></div></div>
  </div>
 
- <div class="tab" id="t2">
-  <div class="c"><h2 id="ft">Tambah Aplikasi</h2><input id="n" placeholder="Nama aplikasi"><input id="k" list="kat" placeholder="Kategori (contoh: Game)"><datalist id="kat"></datalist><input id="ic" placeholder="Ikon (satu emoji)"><small>Atau unggah gambar ikon aplikasi</small><input id="if" type="file" accept="image/*"><input id="d" placeholder="Deskripsi singkat"><textarea id="ab" rows="4" placeholder="Tentang aplikasi ini (deskripsi lengkap: fungsi, fitur, catatan)"></textarea><small>Terakhir diperbarui</small><input id="up" type="date"><input id="vr" placeholder="Versi (contoh: 1.2.3)"><input id="mo" placeholder="Android minimum (contoh: Android 8.0)"><input id="sz" placeholder="Ukuran file (contoh: 120 MB)"><input id="u" placeholder="Link unduhan (https://...)">
+ <div class="tab" id="tl">
+  <div class="c"><h2 id="lt">Daftar Aplikasi</h2><input id="ls" type="search" placeholder="Cari nama atau kategori"><small id="lmsg"></small><div id="list"></div></div>
+ </div>
+
+ <div class="tab" id="tf">
+  <div class="c"><h2 id="ft">Tambah Aplikasi</h2><input id="n" placeholder="Nama aplikasi"><input id="k" list="kat" placeholder="Kategori (contoh: Game)"><datalist id="kat"></datalist><small>Ikon aplikasi (unggah gambar)</small><input id="if" type="file" accept="image/*"><img id="ip" class="ph" alt=""><input id="d" placeholder="Deskripsi singkat"><textarea id="ab" rows="8" placeholder="Tentang aplikasi ini (deskripsi lengkap: fungsi, fitur, catatan)"></textarea><small>Tekan Enter untuk baris baru. Baris kosong memisahkan paragraf, dan baris yang diawali <b>* </b> atau <b>- </b> tampil sebagai poin.</small><br><small>Terakhir diperbarui</small><input id="up" type="date"><input id="vr" placeholder="Versi (contoh: 1.2.3)"><input id="mo" placeholder="Android minimum (contoh: Android 8.0)"><input id="sz" placeholder="Ukuran file (contoh: 120 MB)"><input id="u" placeholder="Link unduhan (https://...)">
   <button id="sv">Simpan</button> <button class="g" id="cl">Batal</button> <small id="msg"></small></div>
-  <div class="c"><h2>Daftar Aplikasi</h2><div id="list"></div></div>
  </div>
 
  <div class="tab" id="t3">
@@ -51,14 +67,23 @@ import {getFirestore,collection,onSnapshot,doc,addDoc,setDoc,deleteDoc} from "ht
 const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let editId=null,items=[],started=false;
-let linksLoaded=false,siteLoaded=false,pagesLoaded=false,logoData="",iconData="";
+let linksLoaded=false,siteLoaded=false,pagesLoaded=false,logoData="",iconData="",oldIcon="";
 const DEF={siteName:"Agen Aplikasi",tagline:"Kumpulan link aplikasi dan game pilihan",footerIntro:"Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!",disclaimer:"Disclaimer: Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.",copyright:"\u00a9 2026 Agen Aplikasi. Hak cipta dilindungi."};
 const KEYS=[["about","Tentang"],["download","Panduan Unduh"],["install","Panduan Instal"],["privacy","Privasi"],["faq","FAQ"]];
 $("pg").innerHTML=KEYS.map(([k,n])=>'<h3>'+n+'</h3><small>Teks tombol</small><input id="t_'+k+'" placeholder="'+n+'"><small>Isi halaman</small><textarea id="b_'+k+'" rows="9"></textarea>').join("");
-$("tabs").onclick=e=>{const t=e.target.getAttribute("data-t");if(!t)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id===t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));scrollTo(0,0);};
+const showTab=t=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id===t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-t")===t));scrollTo(0,0);};
+$("tabs").onclick=e=>{const t=e.target.getAttribute("data-t");if(!t)return;showTab(t);};
 $("go").onclick=()=>signInWithEmailAndPassword(auth,$("em").value,$("pw").value).catch(()=>$("err").textContent="Email atau kata sandi salah.");
 $("out").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{$("login").hidden=!!u;$("panel").hidden=!u;if(u&&!started){started=true;start();}});
+const icoHtml=a=>a.icon&&a.icon.startsWith("data:image/")?'<img src="'+esc(a.icon)+'" alt="">':esc((a.name||"?").trim().charAt(0).toUpperCase());
+function renderList(){
+ const q=$("ls").value.trim().toLowerCase();
+ const arr=items.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||"")).filter(a=>!q||((a.name||"")+" "+(a.cat||"")).toLowerCase().includes(q));
+ $("lt").textContent="Daftar Aplikasi ("+arr.length+")";
+ $("list").innerHTML=arr.map(a=>'<div class="i"><div class="av">'+icoHtml(a)+'</div><div class="nm"><b>'+esc(a.name)+'</b><small>'+esc(a.cat||"")+" · "+(a.clicks||0)+' unduhan</small></div><div class="ac"><button class="g" data-e="'+esc(a.id)+'">Ubah</button><button class="r" data-x="'+esc(a.id)+'">Hapus</button></div></div>').join("")||"<small>"+(items.length?"Tidak ada hasil.":"Belum ada aplikasi.")+"</small>";
+}
+$("ls").addEventListener("input",renderList);
 function start(){
  const day=new Date().toISOString().slice(0,10);
  onSnapshot(doc(db,"stats","global"),s=>{const x=s.data()||{};$("vg").textContent=x.visits||0;$("dg").textContent=x.downloads||0;});
@@ -68,11 +93,12 @@ function start(){
  onSnapshot(doc(db,"settings","pages"),s=>{if(pagesLoaded)return;pagesLoaded=true;const x=s.data()||{};KEYS.forEach(([k])=>{$("t_"+k).value=x["t_"+k]||"";$("b_"+k).value=x["b_"+k]||"";});});
  onSnapshot(collection(db,"apps"),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));
   $("kat").innerHTML=[...new Set(items.map(a=>a.cat).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");
-  $("list").innerHTML=items.map(a=>'<div class="i"><div><b>'+(a.icon&&a.icon.startsWith("data:image/")?'<img src="'+esc(a.icon)+'" width="20" height="20" style="vertical-align:middle;border-radius:5px" alt=""> ':esc(a.icon||"📱")+" ")+esc(a.name)+'</b><br><small>'+esc(a.cat)+" · "+(a.clicks||0)+' unduhan</small></div><div><button class="g" data-e="'+a.id+'">Ubah</button> <button class="r" data-x="'+a.id+'">Hapus</button></div></div>').join("")||"<small>Belum ada aplikasi.</small>";});
+  renderList();});
 }
 const toURI=(file,size)=>new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,size,size);res(c.toDataURL("image/png"));};im.src=r.result;};r.readAsDataURL(file);});
+const prev=()=>{if(iconData){$("ip").src=iconData;$("ip").style.display="block";}else{$("ip").removeAttribute("src");$("ip").style.display="none";}};
 $("lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logoData=await toURI(f,128);$("lp").src=logoData;$("lp").style.display="block";}catch(x){$("sm").textContent="Gambar tidak bisa dibaca.";}};
-$("if").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{iconData=await toURI(f,96);$("msg").textContent="Gambar ikon siap. Tekan Simpan.";}catch(x){$("msg").textContent="Gambar tidak bisa dibaca.";}};
+$("if").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{iconData=await toURI(f,96);prev();$("msg").textContent="Gambar ikon siap. Tekan Simpan.";}catch(x){$("msg").textContent="Gambar tidak bisa dibaca.";}};
 $("df").onclick=()=>{$("sn").value=DEF.siteName;$("st").value=DEF.tagline;$("fi").value=DEF.footerIntro;$("fd").value=DEF.disclaimer;$("fc").value=DEF.copyright;$("sm").textContent="Teks bawaan dimuat. Tekan Simpan pengaturan situs.";};
 $("ss").onclick=async()=>{const d={siteName:$("sn").value.trim(),tagline:$("st").value.trim(),footerIntro:$("fi").value.trim(),disclaimer:$("fd").value.trim(),copyright:$("fc").value.trim(),logo:logoData};
  try{await setDoc(doc(db,"settings","site"),d);$("sm").textContent="Tersimpan.";}catch(e){$("sm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
@@ -86,14 +112,15 @@ $("ld").onclick=async()=>{try{const h=await (await fetch("index.html",{cache:"no
 $("sp").onclick=async()=>{const d={};KEYS.forEach(([k])=>{d["t_"+k]=$("t_"+k).value.trim();d["b_"+k]=$("b_"+k).value.trim();});
  try{await setDoc(doc(db,"settings","pages"),d);$("pm").textContent="Tersimpan.";}catch(e){$("pm").textContent="Gagal menyimpan. Periksa aturan Firestore (settings/pages).";}};
 $("list").onclick=async e=>{
- const x=e.target.getAttribute("data-x"),ed=e.target.getAttribute("data-e");
+ const b=e.target.closest("button");if(!b)return;
+ const x=b.getAttribute("data-x"),ed=b.getAttribute("data-e");
  if(x&&confirm("Hapus aplikasi ini?"))await deleteDoc(doc(db,"apps",x));
- if(ed){const a=items.find(i=>i.id===ed);editId=ed;$("ft").textContent="Ubah Aplikasi";$("n").value=a.name;$("k").value=a.cat;iconData=(a.icon||"").startsWith("data:")?a.icon:"";$("ic").value=iconData?"":(a.icon||"");$("if").value="";$("d").value=a.desc;$("u").value=a.url;$("ab").value=a.about||"";$("up").value=a.updated||"";$("vr").value=a.version||"";$("mo").value=a.minOs||"";$("sz").value=a.size||"";scrollTo(0,0);}};
-const reset=()=>{editId=null;iconData="";$("if").value="";$("ft").textContent="Tambah Aplikasi";["n","k","ic","d","u","ab","up","vr","mo","sz"].forEach(i=>$(i).value="");};
-$("cl").onclick=reset;
+ if(ed){const a=items.find(i=>i.id===ed);if(!a)return;editId=ed;$("ft").textContent="Ubah Aplikasi";$("tabf").textContent="Ubah Aplikasi";$("n").value=a.name||"";$("k").value=a.cat||"";iconData=(a.icon||"").startsWith("data:")?a.icon:"";oldIcon=iconData?"":(a.icon||"");prev();$("if").value="";$("d").value=a.desc||"";$("u").value=a.url||"";$("ab").value=a.about||"";$("up").value=a.updated||"";$("vr").value=a.version||"";$("mo").value=a.minOs||"";$("sz").value=a.size||"";$("msg").textContent="";showTab("tf");}};
+const reset=()=>{editId=null;iconData="";oldIcon="";prev();$("if").value="";$("ft").textContent="Tambah Aplikasi";$("tabf").textContent="Tambah Aplikasi";["n","k","d","u","ab","up","vr","mo","sz"].forEach(i=>$(i).value="");};
+$("cl").onclick=()=>{reset();$("msg").textContent="";showTab("tl");};
 $("sv").onclick=async()=>{
- const data={name:$("n").value.trim(),cat:$("k").value.trim()||"Lainnya",icon:iconData||$("ic").value.trim()||"📱",desc:$("d").value.trim(),url:$("u").value.trim(),about:$("ab").value.trim(),updated:$("up").value,version:$("vr").value.trim(),minOs:$("mo").value.trim(),size:$("sz").value.trim()};
+ const data={name:$("n").value.trim(),cat:$("k").value.trim()||"Lainnya",icon:iconData||oldIcon,desc:$("d").value.trim(),url:$("u").value.trim(),about:$("ab").value.trim(),updated:$("up").value,version:$("vr").value.trim(),minOs:$("mo").value.trim(),size:$("sz").value.trim()};
  if(!data.name||!/^https:\/\//.test(data.url)){$("msg").textContent="Isi nama dan link yang diawali https://";return;}
- try{if(editId)await setDoc(doc(db,"apps",editId),data,{merge:true});else await addDoc(collection(db,"apps"),{...data,clicks:0});$("msg").textContent="Tersimpan.";reset();}
+ try{if(editId)await setDoc(doc(db,"apps",editId),data,{merge:true});else await addDoc(collection(db,"apps"),{...data,clicks:0});reset();$("msg").textContent="";$("lmsg").textContent="Tersimpan.";showTab("tl");}
  catch(e){$("msg").textContent="Gagal menyimpan. Pastikan akun ini adalah admin di aturan Firestore.";}};
 </script></body></html>
