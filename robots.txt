@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://agen-aplikasi.agenaplikasi.workers.dev/sitemap.xml
+Sitemap: https://agenaplikasi.site/sitemap.xml
