@@ -26,7 +26,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
 <h1>Admin Agen Aplikasi</h1>
 <div id="login" class="c"><input id="em" type="email" placeholder="Email admin" autocomplete="username"><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"><button id="go">Masuk</button> <small id="err"></small></div>
 <div id="panel" hidden>
- <div class="tabs" id="tabs"><button class="on" data-t="t1">Ringkasan</button><button data-t="tl">Daftar Aplikasi</button><button data-t="tf" id="tabf">Tambah Aplikasi</button><button data-t="t3">Pengaturan Situs</button><button data-t="t4">Menu Navigasi</button></div>
+ <div class="tabs" id="tabs"><button class="on" data-t="t1">Ringkasan</button><button data-t="tl">Daftar Aplikasi</button><button data-t="tf" id="tabf">Tambah Aplikasi</button><button data-t="t3">Pengaturan Situs</button><button data-t="t5">Tampilan Beranda</button><button data-t="t4">Menu Navigasi</button></div>
 
  <div class="tab on" id="t1">
   <div class="s"><div class="c"><small>Pengunjung hari ini</small><b id="vt">0</b></div><div class="c"><small>Unduhan hari ini</small><b id="dt">0</b></div><div class="c"><small>Total pengunjung</small><b id="vg">0</b></div><div class="c"><small>Total unduhan</small><b id="dg">0</b></div></div>
@@ -43,7 +43,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
 
  <div class="tab" id="t3">
   <div class="c"><h2>Pengaturan Situs</h2>
-  <small>Nama situs</small><input id="sn"><small>Tagline di bawah judul</small><input id="st">
+  <small>Nama situs</small><input id="sn"><small>Tagline di bawah judul (pakai tanda | untuk pindah baris)</small><input id="st">
   <small>Pengantar footer</small><textarea id="fi" rows="3"></textarea><small>Disclaimer</small><textarea id="fd" rows="4"></textarea>
   <small>Baris hak cipta</small><input id="fc"><small>Logo / favicon (gambar apa saja, otomatis dipotong persegi)</small><input id="lf" type="file" accept="image/*">
   <img id="lp" alt="" style="width:64px;height:64px;border-radius:12px;display:none;margin:6px 0;object-fit:cover">
@@ -51,9 +51,22 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
   <div class="c"><h2>Link Channel &amp; Grup</h2><input id="lc" placeholder="Link channel (https://...)"><input id="lg" placeholder="Link grup (https://...)"><button id="sl">Simpan link</button> <small id="lm"></small></div>
  </div>
 
+ <div class="tab" id="t5">
+  <div class="c"><h2>Tampilan Beranda</h2>
+  <small>Ubah judul bagian, teks, tombol, bintang, dan statistik di beranda. Huruf kapital diatur otomatis oleh situs.</small>
+  <h3>Katalog</h3><small>Judul katalog</small><input id="h_cat"><small>Teks tombol menuju semua aplikasi</small><input id="h_all">
+  <h3>Ulasan Pengguna</h3><small>Judul bagian</small><input id="h_rev">
+  <small>Teks penjelasan</small><textarea id="h_revtxt" rows="4"></textarea>
+  <small>Bintang yang ditampilkan</small><select id="h_stars"></select><small>Isi sesuai ulasan nyata. Pilih 0 jika belum ada ulasan, agar bintang tampil kosong.</small>
+  <small>Angka statistik (kosongkan untuk menyembunyikan)</small><input id="h_num" placeholder="contoh: 70K+"><small>Label statistik</small><input id="h_lbl" placeholder="contoh: Pengguna Aktif">
+  <h3>Informasi &amp; Bantuan</h3><small>Judul bagian</small><input id="h_info">
+  <h3>Komunitas</h3><small>Judul bagian</small><input id="h_comm"><small>Teks penjelasan</small><textarea id="h_commtxt" rows="3"></textarea><small>Teks tombol grup</small><input id="h_grp"><small>Teks tombol saluran</small><input id="h_chn"><small>Link grup dan saluran diatur di tab Pengaturan Situs.</small>
+  <br><button id="sh">Simpan tampilan beranda</button> <button class="g" id="hd">Pakai teks bawaan</button> <small id="hm"></small></div>
+ </div>
+
  <div class="tab" id="t4">
   <div class="c"><h2>Menu Navigasi</h2>
-  <small>Ubah teks tombol dan isi halamannya. Kosongkan isi halaman untuk memakai teks bawaan situs.<br>Format isi: baris diawali <b>## </b> menjadi judul bagian (di FAQ: pertanyaan), baris diawali <b>- </b> menjadi poin, baris kosong memisahkan paragraf, dan <b>[teks](https://link)</b> membuat link.</small>
+  <small>Ubah teks tombol dan isi halamannya. Kosongkan teks tombol dan isi halaman untuk memakai teks bawaan situs.<br>Format isi: baris diawali <b>## </b> menjadi judul bagian (di FAQ: pertanyaan), baris diawali <b>- </b> menjadi poin, baris kosong memisahkan paragraf, dan <b>[teks](https://link)</b> membuat link.</small>
   <div id="pg"></div>
   <button class="g" id="ld">Muat teks bawaan ke kolom kosong</button> <button id="sp">Simpan menu navigasi</button> <small id="pm"></small></div>
  </div>
@@ -68,8 +81,12 @@ const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let editId=null,items=[],started=false;
 let linksLoaded=false,siteLoaded=false,pagesLoaded=false,logoData="",iconData="",oldIcon="";
-const DEF={siteName:"Agen Aplikasi",tagline:"Kumpulan link aplikasi dan game pilihan",footerIntro:"Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!",disclaimer:"Disclaimer: Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.",copyright:"\u00a9 2026 Agen Aplikasi. Hak cipta dilindungi."};
-const KEYS=[["about","Tentang"],["download","Panduan Unduh"],["install","Panduan Instal"],["privacy","Privasi"],["faq","FAQ"]];
+const DEF={siteName:"Agen Aplikasi",tagline:"Pusat direktori aplikasi dan game populer, lengkap dengan informasi, ukuran, versi terbaru dan tautan unduhan.",footerIntro:"Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!",disclaimer:"Disclaimer: Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.",copyright:"\u00a9 2026 Agen Aplikasi. Hak cipta dilindungi."};
+/* Tampilan beranda */
+const HD={secCatalog:"Katalog Aplikasi",allBtn:"Aplikasi yang Tersedia",secReviews:"Ulasan Pengguna",reviewsText:"Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.",stars:"4.5",statNum:"70K+",statLabel:"Pengguna Aktif",secInfo:"Informasi & Bantuan",secCommunity:"Bergabung dengan Komunitas",communityText:"Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.",btnGroup:"Grup",btnChannel:"Saluran"};
+const HF=[["secCatalog","h_cat"],["allBtn","h_all"],["secReviews","h_rev"],["reviewsText","h_revtxt"],["statNum","h_num"],["statLabel","h_lbl"],["secInfo","h_info"],["secCommunity","h_comm"],["communityText","h_commtxt"],["btnGroup","h_grp"],["btnChannel","h_chn"]];
+$("h_stars").innerHTML=Array.from({length:11},(_,i)=>'<option value="'+i/2+'">'+i/2+' dari 5</option>').join("");
+const KEYS=[["about","Tentang Kami"],["download","Panduan Unduh"],["install","Panduan Instal"],["privacy","Kebijakan Privasi"],["faq","Pertanyaan Umum"],["reviews","Ulasan Pengguna"]];
 $("pg").innerHTML=KEYS.map(([k,n])=>'<h3>'+n+'</h3><small>Teks tombol</small><input id="t_'+k+'" placeholder="'+n+'"><small>Isi halaman</small><textarea id="b_'+k+'" rows="9"></textarea>').join("");
 const showTab=t=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.id===t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-t")===t));scrollTo(0,0);};
 $("tabs").onclick=e=>{const t=e.target.getAttribute("data-t");if(!t)return;showTab(t);};
@@ -88,7 +105,8 @@ function start(){
  const day=new Date().toISOString().slice(0,10);
  onSnapshot(doc(db,"stats","global"),s=>{const x=s.data()||{};$("vg").textContent=x.visits||0;$("dg").textContent=x.downloads||0;});
  onSnapshot(doc(db,"stats","day-"+day),s=>{const x=s.data()||{};$("vt").textContent=x.visits||0;$("dt").textContent=x.downloads||0;});
- onSnapshot(doc(db,"settings","site"),s=>{if(siteLoaded)return;siteLoaded=true;const x={...DEF,...(s.data()||{})};$("sn").value=x.siteName;$("st").value=x.tagline;$("fi").value=x.footerIntro;$("fd").value=x.disclaimer;$("fc").value=x.copyright;if(x.logo){logoData=x.logo;$("lp").src=x.logo;$("lp").style.display="block";}});
+ onSnapshot(doc(db,"settings","site"),s=>{if(siteLoaded)return;siteLoaded=true;const raw=s.data()||{},x={...DEF,...raw},y={...HD,...raw};$("sn").value=x.siteName;$("st").value=x.tagline;$("fi").value=x.footerIntro;$("fd").value=x.disclaimer;$("fc").value=x.copyright;if(x.logo){logoData=x.logo;$("lp").src=x.logo;$("lp").style.display="block";}
+  HF.forEach(([k,i])=>{$(i).value=y[k]==null?"":y[k];});$("h_stars").value=String(y.stars);});
  onSnapshot(doc(db,"settings","links"),s=>{if(linksLoaded)return;linksLoaded=true;const x=s.data()||{};$("lc").value=x.community||"";$("lg").value=x.group||"";});
  onSnapshot(doc(db,"settings","pages"),s=>{if(pagesLoaded)return;pagesLoaded=true;const x=s.data()||{};KEYS.forEach(([k])=>{$("t_"+k).value=x["t_"+k]||"";$("b_"+k).value=x["b_"+k]||"";});});
  onSnapshot(collection(db,"apps"),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));
@@ -101,7 +119,10 @@ $("lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logoData=a
 $("if").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{iconData=await toURI(f,96);prev();$("msg").textContent="Gambar ikon siap. Tekan Simpan.";}catch(x){$("msg").textContent="Gambar tidak bisa dibaca.";}};
 $("df").onclick=()=>{$("sn").value=DEF.siteName;$("st").value=DEF.tagline;$("fi").value=DEF.footerIntro;$("fd").value=DEF.disclaimer;$("fc").value=DEF.copyright;$("sm").textContent="Teks bawaan dimuat. Tekan Simpan pengaturan situs.";};
 $("ss").onclick=async()=>{const d={siteName:$("sn").value.trim(),tagline:$("st").value.trim(),footerIntro:$("fi").value.trim(),disclaimer:$("fd").value.trim(),copyright:$("fc").value.trim(),logo:logoData};
- try{await setDoc(doc(db,"settings","site"),d);$("sm").textContent="Tersimpan.";}catch(e){$("sm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
+ try{await setDoc(doc(db,"settings","site"),d,{merge:true});$("sm").textContent="Tersimpan.";}catch(e){$("sm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
+$("sh").onclick=async()=>{const d={};HF.forEach(([k,i])=>{d[k]=$(i).value.trim();});d.stars=Number($("h_stars").value);
+ try{await setDoc(doc(db,"settings","site"),d,{merge:true});$("hm").textContent="Tersimpan.";}catch(e){$("hm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
+$("hd").onclick=()=>{HF.forEach(([k,i])=>{$(i).value=HD[k];});$("h_stars").value=HD.stars;$("hm").textContent="Teks bawaan dimuat. Tekan Simpan tampilan beranda.";};
 $("sl").onclick=async()=>{const c=$("lc").value.trim(),g=$("lg").value.trim();
  if((c&&!/^https:\/\//.test(c))||(g&&!/^https:\/\//.test(g))){$("lm").textContent="Link harus diawali https://";return;}
  try{await setDoc(doc(db,"settings","links"),{community:c,group:g});$("lm").textContent="Tersimpan.";}catch(e){$("lm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
