@@ -23,40 +23,34 @@
 :root{--bg:#050505;--surface:#111111;--ink:#f4f1e8;--muted:#a7a79f;--line:#2e2711;--accent:#e6b422;--accent-ink:#0a0a0a;--chip:#1a1607;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
-h1,h2,h3{font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}h1{font-weight:900;font-size:1.3rem;margin:0;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
-.sub{margin:2px 0 0;color:var(--muted);font-size:.9rem}
-.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
-input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+h1,h2,h3{font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}h1{font-weight:900;font-size:1.25rem;margin:0;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+.sub{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.35}
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+input[type=search]{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip{flex:none;border:1px solid #5a4713;background:var(--chip);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.meta h2.sec{margin:0}
 .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;margin:6px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;gap:12px;align-items:center}
-.ico img{width:100%;height:100%;object-fit:cover}.ico{overflow:hidden;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--chip);flex:none}
-.card h3{font-size:1rem;margin:0}
-.cat{font-size:.78rem;color:var(--muted)}
-.desc{font-size:.88rem;color:var(--muted);margin:0}
-.row{display:flex;gap:8px;margin-top:auto}
-.btn{flex:1;text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.meta h2.sec{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:border-color .2s}
+.card:hover{border-color:#e6b422}
+.ico{overflow:hidden;width:clamp(56px,17vw,72px);height:clamp(56px,17vw,72px);aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--chip);flex:none}
+.ico img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-size:clamp(.62rem,2.8vw,.82rem);font-weight:900;text-transform:uppercase;line-height:1.25;margin:0;width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.btn{flex:1;text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;border:1px solid var(--accent);background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;cursor:pointer}
 .btn.alt{background:transparent;color:var(--accent)}
-.fav{flex:none;width:40px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-size:18px;color:var(--ink)}
+.card .btn{width:100%;flex:none;margin-top:auto;padding:9px 4px;border-radius:999px;font-weight:900;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;min-height:38px}
+.row{display:flex;gap:8px;margin-top:auto}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:520px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{margin:0 0 2px}dialog h3{font-size:.95rem;margin:16px 0 4px}dialog .row{margin-top:16px}.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.info div{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:.88rem}.info small{display:block;color:var(--muted);font-size:.75rem}
-.join{display:flex;gap:8px;margin-bottom:16px}.join .btn{padding:12px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:520px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{margin:0 0 2px}dialog h3{font-size:.95rem;margin:16px 0 4px}dialog .row{margin-top:16px}
 body{background:radial-gradient(ellipse at top,#1d1706 0,#050505 60%) fixed,#050505}
 h1{background:linear-gradient(90deg,#f7f7f7 0,#d5d9df 40%,#f2c744 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);border-color:#e6b422;color:#0a0a0a}
-.btn.alt{background:transparent;color:var(--accent)}
-.card{transition:border-color .2s,box-shadow .2s}.card:hover{border-color:#e6b422;box-shadow:0 8px 28px rgba(230,180,34,.14)}
-.chip[aria-pressed=true]{background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a}
 input[type=search]::placeholder{color:var(--muted)}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}footer .fb{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:var(--accent-ink);border-radius:18px;padding:20px;margin-bottom:20px}footer .fb .logo{background:var(--accent-ink);color:var(--accent);width:52px;height:52px;font-size:24px}footer h2{margin:0 0 4px;font-size:1.2rem;color:inherit}footer .fb p{margin:0;color:inherit;max-width:none}footer p{margin:0 0 12px;max-width:720px}footer .cp{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem}
 .nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
@@ -75,11 +69,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 .chips::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none;width:0;height:0}
 .vid{max-width:720px;margin:0 auto 20px}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;box-shadow:0 0 24px rgba(245,197,66,.35);background:#000}
-#count{display:none;padding:10px 18px;border:1px solid var(--accent);border-radius:14px;background:linear-gradient(135deg,#1a1607,#0a0a0a);color:var(--accent);font-weight:700;font-size:.9rem;box-shadow:0 0 14px rgba(230,180,34,.45),inset 0 0 10px rgba(230,180,34,.12);text-shadow:0 0 8px rgba(230,180,34,.5)}
-#da .sp{height:10px}#da ul{margin:0 0 4px;padding-left:20px}#da li{margin:3px 0}
-.sk{pointer-events:none}.sk .ico,.sk .l{background:linear-gradient(90deg,#1a1607 25%,#2a220c 50%,#1a1607 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}.sk .l{height:12px;border-radius:6px;margin:4px 0}@keyframes sh{to{background-position:-200% 0}}
+#da .sp{height:10px}#da ul{margin:0 0 4px;padding-left:20px}#da li{margin:4px 0}#da li::marker{color:var(--accent)}
+.sk{pointer-events:none}.sk .ico,.sk .l{background:linear-gradient(90deg,#1a1607 25%,#2a220c 50%,#1a1607 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}.sk .l{height:12px;border-radius:6px;width:70%}@keyframes sh{to{background-position:-200% 0}}
 .more{display:flex;justify-content:center;margin-top:14px}.more .btn{flex:none;padding:10px 28px}
-/* struktur baru */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #beranda,#kategori,#katalog,#komunitas,#informasi,#kepercayaan{scroll-margin-top:12px}
@@ -91,8 +83,6 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 .allbox{text-align:center;margin:20px 0}
 .allbox .btn{display:inline-block;flex:none;padding:12px 30px;font-weight:900;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
 .stars{display:flex;gap:4px;color:var(--accent);font-size:1.5rem;line-height:1;margin-bottom:10px}
-#dall{width:100%;padding:12px;font-weight:900;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
-#favOnly{margin-left:auto;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
 .stars svg{width:26px;height:26px;fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 14px}
 .stats div{background:var(--chip);border-radius:12px;padding:10px;text-align:center}
@@ -101,12 +91,35 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 .infogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin:0;padding:0}
 .infogrid .chip{border-radius:12px;padding:13px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center}
 .infogrid .chip::after{content:"›";color:var(--accent);font-size:1.2rem;line-height:1}
-.box .join{margin:0}.box .join .btn{flex:1;text-align:center}
+.box .join{margin:0;display:flex;gap:8px}.box .join .btn{flex:1;text-align:center}
 .bn{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:rgba(10,10,10,.96);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.bn a,.bn button{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;background:none;border:0;border-radius:10px;color:var(--muted);font:inherit;font-size:.66rem;white-space:nowrap;border-radius:0;text-decoration:none;cursor:pointer}
+.bn a,.bn button{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:.66rem;white-space:nowrap;border-radius:0;text-decoration:none;cursor:pointer}
 #st span{display:block}
 .bn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bn [aria-current=true]{color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+/* modal informasi aplikasi */
+#dlg{background:#000;border:1.5px solid var(--accent);border-radius:20px;padding:18px;max-width:480px;max-height:88vh;overflow:auto;position:fixed;color:var(--ink)}
+#dlg::backdrop{background:rgba(0,0,0,.78)}
+#dlg .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);background:#000;color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+#dlg .x svg{width:16px;height:16px}
+#dlg .hd{display:flex;align-items:center;gap:14px;padding-right:44px;margin-bottom:16px}
+#dlg .hd .ico{width:64px;height:64px}
+#dlg h2{margin:0 0 6px;font-size:1.15rem;font-weight:900;color:#fff;line-height:1.25;overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid #5a4713;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:.78rem}
+.tag svg,.ib svg{stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tag svg{width:14px;height:14px}
+#dlg h3.ti,#dlg h3.ft{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1rem;font-weight:700;color:#fff}
+#dlg h3.ft{margin:16px 0 8px}
+.ii{width:20px;height:20px;flex:none;display:inline-grid}
+#dlg .desc{font-size:.9rem;line-height:1.6;color:#c9c9c2;margin:0}
+#dlg .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+#dlg .info>.ib{display:flex;align-items:center;gap:10px;background:#0b0b0b;border:1px solid #5a4713;border-radius:12px;padding:10px;font-size:.88rem;min-width:0}
+.ib svg{width:22px;height:22px}
+#dlg .info small{display:block;color:var(--muted);font-size:.72rem}
+#dlg .info span{color:#fff;font-weight:500;overflow-wrap:anywhere}
+#dlg .row{margin-top:18px}
+#dlg .row .btn{padding:12px 8px;font-weight:900;text-transform:uppercase;border-radius:12px;letter-spacing:.04em}
+#dlg .row .btn.alt{background:#000;border-color:var(--accent);color:var(--accent)}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -122,7 +135,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 <body>
 <div class="wrap">
   <header id="beranda">
-    <img class="logo" id="lg" src="logo.png" alt="Logo Agen Aplikasi" width="44" height="44">
+    <img class="logo" id="lg" src="logo.png" alt="Logo Agen Aplikasi" width="40" height="40">
     <div>
       <h1 id="sn">Agen Aplikasi</h1>
       <p class="sub" id="st"><span>Pusat direktori aplikasi dan game populer, lengkap dengan informasi, ukuran, versi terbaru dan tautan unduhan.</span></p>
@@ -134,19 +147,18 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
   </div>
 
-  <div class="meta"><h2 class="sec" id="katalog">Katalog Aplikasi</h2><button class="chip" id="favOnly" aria-pressed="false">Favorit Saya</button></div>
+  <div class="meta"><h2 class="sec" id="katalog">Katalog Aplikasi</h2></div>
   <div class="grid" id="grid">
-    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
-    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
-    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
-    <article class="card sk" aria-hidden="true"><div class="top"><div class="ico"></div><div style="flex:1"><div class="l" style="width:60%"></div><div class="l" style="width:35%"></div></div></div><div class="l"></div><div class="l" style="width:80%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="ico"></div><div class="l"></div><div class="l" style="height:30px;width:100%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="ico"></div><div class="l"></div><div class="l" style="height:30px;width:100%"></div></article>
+    <article class="card sk" aria-hidden="true"><div class="ico"></div><div class="l"></div><div class="l" style="height:30px;width:100%"></div></article>
   </div>
   <div class="more"><button class="btn alt" id="more" hidden>Muat lebih banyak</button></div>
   <p class="empty" id="empty" hidden>Tidak ada hasil. Coba kata kunci atau kategori lain.</p>
 
   <div class="allbox"><a class="btn" id="allbtn" href="#katalog">Aplikasi yang Tersedia</a></div>
 
-  <div class="vid"><iframe data-src="video-promo" title="Video Agen Aplikasi" allow="autoplay"></iframe></div>
+  <div class="vid"><iframe data-src="video-promo" title="Video Agen Aplikasi" allow="autoplay" loading="lazy"></iframe></div>
 
   <section class="box" id="kepercayaan">
     <h2 id="sr">Ulasan Pengguna</h2>
@@ -178,7 +190,19 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 
   <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!</p></div></div><p id="fd"><strong>Disclaimer:</strong> Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
 
-  <dialog id="dlg" aria-labelledby="dt"><div class="top"><div class="ico" id="di" aria-hidden="true"></div><div><h2 id="dt"></h2><div class="cat" id="dc"></div></div></div><h3>Tentang Aplikasi</h3><div id="da" class="desc"></div><div class="info"><div><small>Diperbarui</small><span id="iu"></span></div><div><small>Versi</small><span id="iv"></span></div><div><small>Minimum</small><span id="io"></span></div><div><small>Ukuran</small><span id="is"></span></div><div style="grid-column:1/-1"><small>Sumber Unduhan</small><span id="ih"></span></div></div><div class="row"><a class="btn" id="du" target="_blank" rel="noopener noreferrer" href="#">Unduh</a><button class="btn alt" id="dx">Tutup</button></div><div class="row"><button class="btn" id="dall">Semua Aplikasi Tersedia</button></div></dialog>
+  <dialog id="dlg" aria-labelledby="dt">
+    <button class="x" id="dx2" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="hd"><div class="ico" id="di" aria-hidden="true"></div><div><h2 id="dt"></h2><span class="tag" id="dc"></span></div></div>
+    <h3 class="ti"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6b422"/><path d="M12 11v6M12 7.5h.01" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Tentang Aplikasi</h3>
+    <div id="da" class="desc"></div>
+    <div class="info">
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small>Diperbarui</small><span id="iu"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><div><small>Versi</small><span id="iv"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-5a7 7 0 0 1 14 0v5z"/><path d="M5 16h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 4 6.5 2M16 4l1.5-2M9 11h.01M15 11h.01"/></svg><div><small>Minimum</small><span id="io"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg><div><small>Ukuran</small><span id="is"></span></div></div>
+    </div>
+    <div class="row"><a class="btn" id="du" target="_blank" rel="noopener noreferrer" href="#">Unduh</a><button class="btn alt" id="dx">Tutup</button></div>
+  </dialog>
 
   <dialog id="idlg" aria-label="Informasi">
     <div class="isec" id="i-about" hidden>
@@ -189,7 +213,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
       <h3>Apa yang kami lakukan</h3>
       <ul><li>Mengumpulkan dan merapikan link aplikasi dan game.</li><li>Memperbarui informasi dan koleksi secara berkala.</li><li>Menyediakan panduan unduh dan instal yang jelas.</li></ul>
       <h3>Transparansi sumber unduhan</h3>
-      <p>Agen Aplikasi tidak menyimpan file APK sendiri. Tombol Unduh Sekarang mengarahkan Anda ke sumber unduhan pihak ketiga, dan nama sumbernya ditampilkan di halaman detail aplikasi. Kami belum memverifikasi keamanan setiap aplikasi, jadi periksa file sebelum memasangnya.</p>
+      <p>Agen Aplikasi tidak menyimpan file APK sendiri. Tombol Unduh mengarahkan Anda ke sumber unduhan pihak ketiga. Kami belum memverifikasi keamanan setiap aplikasi, jadi periksa file sebelum memasangnya.</p>
       <h3>Apa yang bukan kami</h3>
       <p>Agen Aplikasi bukan pengembang, penerbit, atau pemilik aplikasi yang tercantum. Kami tidak berafiliasi dengan pengembang mana pun. Seluruh merek, logo, dan hak cipta adalah milik pemiliknya masing-masing. Fitur, harga, dan kebijakan setiap aplikasi sepenuhnya menjadi tanggung jawab pengembangnya.</p>
       <h3>Hubungi dan bergabung</h3>
@@ -200,12 +224,12 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
       <h2>Panduan Unduh</h2>
       <p>Ikuti langkah berikut agar proses unduh berjalan aman dan lancar.</p>
       <h3>Sebelum mengunduh</h3>
-      <ul><li>Pastikan HP Anda Android. File APK tidak bisa dipasang di iPhone.</li><li>Siapkan ruang penyimpanan yang cukup dan koneksi internet yang stabil.</li><li>Cek informasi aplikasi (tombol Tentang): versi, ukuran file, dan Android minimum.</li></ul>
+      <ul><li>Pastikan HP Anda Android. File APK tidak bisa dipasang di iPhone.</li><li>Siapkan ruang penyimpanan yang cukup dan koneksi internet yang stabil.</li><li>Cek informasi aplikasi pada jendela yang muncul setelah menekan Unduh: versi, ukuran file, dan Android minimum.</li></ul>
       <h3>Langkah mengunduh</h3>
       <div class="st"><i>1</i><div><b>Cari aplikasi</b><span>Gunakan kolom pencarian atau filter kategori.</span></div></div>
-      <div class="st"><i>2</i><div><b>Pilih aplikasi</b><span>Baca deskripsi dan informasi aplikasi lewat tombol Tentang.</span></div></div>
-      <div class="st"><i>3</i><div><b>Periksa sumber unduhan</b><span>Sumber unduhan ditampilkan di halaman detail aplikasi.</span></div></div>
-      <div class="st"><i>4</i><div><b>Klik Unduh Sekarang</b><span>Anda akan diarahkan ke halaman unduhan dari pihak ketiga.</span></div></div>
+      <div class="st"><i>2</i><div><b>Pilih aplikasi</b><span>Tekan Unduh untuk membuka jendela informasi: deskripsi, fitur, versi, dan ukuran.</span></div></div>
+      <div class="st"><i>3</i><div><b>Periksa informasi aplikasi</b><span>Pastikan versi, ukuran, dan Android minimum sesuai dengan perangkat Anda.</span></div></div>
+      <div class="st"><i>4</i><div><b>Tekan Unduh di jendela informasi</b><span>Anda akan diarahkan ke halaman unduhan dari pihak ketiga.</span></div></div>
       <div class="st"><i>5</i><div><b>Ikuti petunjuk penyedia unduhan</b><span>Jika browser menanyakan apakah file boleh disimpan, pilih Unduh atau Simpan, lalu tunggu sampai selesai.</span></div></div>
       <h3>Daftar periksa keamanan</h3>
       <ul><li>Pastikan file berakhiran .apk dan ukurannya masuk akal.</li><li>Hentikan jika halaman meminta data pribadi, kata sandi, atau pembayaran hanya untuk mengunduh.</li><li>Waspadai pop-up yang memaksa memasang aplikasi lain.</li><li>Pertimbangkan memindai file dengan aplikasi keamanan sebelum membukanya.</li></ul>
@@ -233,7 +257,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
       <h3>1. Data yang kami kumpulkan</h3>
       <p>Anda tidak perlu membuat akun. Kami memakai Google Analytics melalui Firebase untuk mengumpulkan data penggunaan anonim, seperti halaman yang dibuka, jenis perangkat dan browser, perkiraan lokasi, dan asal kunjungan. Situs juga menghitung jumlah kunjungan dan klik tombol Unduh secara agregat. Kami tidak meminta atau menyimpan nama, nomor telepon, alamat email, atau data pembayaran Anda.</p>
       <h3>2. Penyimpanan di perangkat Anda</h3>
-      <p>Daftar Favorit disimpan di penyimpanan lokal browser Anda dan tidak dikirim ke server kami. Menghapus data browser akan menghapus daftar tersebut.</p>
+      <p>Untuk mempercepat pemuatan, browser Anda menyimpan salinan daftar aplikasi dan pengaturan situs di penyimpanan lokal. Data ini tidak berisi informasi pribadi dan dapat dihapus kapan saja lewat pengaturan browser.</p>
       <h3>3. Cara kami menggunakan data</h3>
       <p>Data dipakai hanya untuk memahami penggunaan situs, memperbaiki tampilan dan koleksi, serta menjaga situs tetap berjalan. Kami tidak menjual data Anda.</p>
       <h3>4. Layanan pihak ketiga</h3>
@@ -251,15 +275,14 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
       <h2>Pertanyaan Umum</h2>
       <details><summary>Apa itu Agen Aplikasi?</summary><p>Direktori link aplikasi dan game yang dikelompokkan per kategori, lengkap dengan pencarian dan informasi dasar tiap aplikasi.</p></details>
       <details><summary>Bagaimana cara mencari aplikasi?</summary><p>Ketik nama aplikasi di kolom pencarian, atau pilih kategori di bawahnya.</p></details>
-      <details><summary>Bagaimana cara mengunduh aplikasi?</summary><p>Pilih aplikasi, baca informasinya lewat tombol Tentang, lalu klik Unduh Sekarang dan ikuti petunjuk dari penyedia unduhan. Lihat juga Panduan Unduh.</p></details>
+      <details><summary>Bagaimana cara mengunduh aplikasi?</summary><p>Tekan Unduh pada aplikasi pilihan, baca informasinya di jendela yang muncul, lalu tekan Unduh lagi dan ikuti petunjuk dari penyedia unduhan. Lihat juga Panduan Unduh.</p></details>
       <details><summary>Apakah semua aplikasi tersedia secara gratis?</summary><p>Menjelajahi situs ini gratis. Namun, masing-masing aplikasi bisa punya harga atau pembelian dalam aplikasi sendiri.</p></details>
       <details><summary>Apakah Agen Aplikasi menyediakan file APK sendiri?</summary><p>Tidak. Kami hanya direktori dan mengarahkan Anda ke sumber unduhan pihak ketiga. Aplikasi dibuat dan dimiliki oleh pengembangnya masing-masing.</p></details>
       <details><summary>Bagaimana cara memeriksa keamanan aplikasi?</summary><p>Kami tidak bisa menjamin keamanan aplikasi pihak ketiga. Unduh hanya dari sumber tepercaya, periksa izin yang diminta, dan pertimbangkan memindai file dengan aplikasi keamanan sebelum memasangnya.</p></details>
-      <details><summary>Mengapa tautan unduhan mengarah ke website lain?</summary><p>File aplikasi disediakan oleh pihak ketiga, bukan oleh kami. Nama sumber unduhan ditampilkan di halaman detail aplikasi.</p></details>
+      <details><summary>Mengapa tautan unduhan mengarah ke website lain?</summary><p>File aplikasi disediakan oleh pihak ketiga, bukan oleh kami.</p></details>
       <details><summary>Bisakah dipasang di iPhone?</summary><p>Tidak. File APK hanya untuk perangkat Android.</p></details>
       <details><summary>Mengapa harus mengizinkan instal dari sumber tidak dikenal?</summary><p>File APK dipasang di luar toko aplikasi resmi, sehingga Android meminta izin. Aktifkan hanya saat memasang, lalu matikan kembali.</p></details>
       <details><summary>Aplikasi gagal terinstal, bagaimana?</summary><p>Pastikan unduhan lengkap, penyimpanan cukup, versi Android didukung, dan izin instal sudah diaktifkan. Lihat juga bagian “Jika gagal terinstal” di Panduan Instal.</p></details>
-      <details><summary>Bagaimana cara menyimpan aplikasi favorit?</summary><p>Tap ikon hati pada kartu aplikasi. Daftar favorit tersimpan di browser Anda dan bisa dilihat lewat tombol Favorit Saya.</p></details>
       <details><summary>Bagaimana cara melaporkan tautan yang rusak?</summary><p>Beri tahu kami lewat <a href="https://t.me/agenaplikasi" target="_blank" rel="noopener noreferrer">channel Telegram</a> atau <a href="https://t.me/komunitaspemain" target="_blank" rel="noopener noreferrer">grup komunitas</a> agar bisa kami periksa dan perbarui.</p></details>
     </div>
     <div class="isec" id="i-reviews" hidden>
@@ -298,10 +321,10 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{localStorage.removeItem(k)}catch(_){}}}};
 const PAGE=24,day=new Date().toISOString().slice(0,10);
-let APPS=[],cat="All",fav=false,favs=[],limit=PAGE,loaded=false,db=null,F=null;
-try{favs=JSON.parse(localStorage.getItem("aa_fav")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("aa_fav",JSON.stringify(favs))}catch(e){}};
-const ico=a=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+'" alt="" width="48" height="48" decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
+let APPS=[],cat="All",limit=PAGE,loaded=false,db=null,F=null;
+try{localStorage.removeItem("aa_fav")}catch(e){}
+const GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
+const ico=(a,lz)=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+'" alt="" width="72" height="72"'+(lz?' loading="lazy"':'')+' decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
 const vid=()=>{const f=document.querySelector(".vid iframe");if(f&&!f.getAttribute("src"))f.src=f.dataset.src};
 setTimeout(vid,8000);
 function chips(){const cs=["All"];APPS.forEach(a=>{if(a.cat&&!cs.includes(a.cat))cs.push(a.cat)});
@@ -310,9 +333,8 @@ function chips(){const cs=["All"];APPS.forEach(a=>{if(a.cat&&!cs.includes(a.cat)
 function render(){
  if(!APPS.length&&!loaded)return;
  const q=$("q").value.trim().toLowerCase();
- const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!fav||favs.includes(a.id))&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
- $("grid").innerHTML=list.slice(0,limit).map(a=>{const on=favs.includes(a.id);
-  return '<article class="card"><div class="top"><div class="ico" aria-hidden="true">'+ico(a)+'</div><div><h3>'+esc(a.name||"")+'</h3><div class="cat">'+esc(a.cat||"")+'</div></div></div><p class="desc">'+esc(a.desc||"")+'</p><div class="row"><button class="btn alt" data-a="'+esc(a.id)+'">Tentang</button><a class="btn" data-d="'+esc(a.id)+'" href="'+esc(a.url||"#")+'" target="_blank" rel="noopener noreferrer">Unduh</a><button class="fav" data-f="'+esc(a.id)+'" aria-label="Favoritkan '+esc(a.name||"")+'" aria-pressed="'+on+'">'+(on?"♥":"♡")+'</button></div></article>';}).join("");
+ const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
+ $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><button class="btn" data-a="'+esc(a.id)+'">Unduh</button></article>').join("");
  $("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
  setTimeout(vid,400);}
 const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
@@ -336,21 +358,18 @@ function applyPages(x){["about","download","install","privacy","faq","reviews"].
 const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();render();}
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
 const track=id=>{if(!db)return;const w=(p,o)=>F.setDoc(F.doc(db,...p),o,{merge:true}).catch(()=>{});w(["apps",id],{clicks:F.increment(1)});w(["stats","global"],{downloads:F.increment(1)});w(["stats","day-"+day],{downloads:F.increment(1)});};
-const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1])+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
-function showAbout(a){if(!a)return;$("di").innerHTML=ico(a);$("dt").textContent=a.name;$("dc").textContent=a.cat;$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";try{$("ih").textContent=new URL(a.url).hostname.replace(/^www\./,"")}catch(e){$("ih").textContent="—"}$("du").href=a.url;$("du").dataset.id=a.id;$("dlg").showModal();}
+const EM=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
+const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1].replace(EM,"").trim())+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}const hc=l.replace(EM,"").replace(/[:：]\s*$/,"").trim();if(/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)){h+='<h3 class="ft">Fitur dan Keunggulan</h3>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
+function showAbout(a){if(!a)return;$("di").innerHTML=ico(a,false);$("dt").textContent=a.name||"";$("dc").innerHTML=GP+esc(a.cat||"");$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";$("du").href=a.url||"#";$("du").dataset.id=a.id;$("dlg").showModal();$("dlg").scrollTop=0;}
 $("dx").onclick=()=>$("dlg").close();
+$("dx2").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("du").addEventListener("click",()=>{if($("du").dataset.id)track($("du").dataset.id)});
-$("allbtn").addEventListener("click",e=>{e.preventDefault();cat="All";fav=false;$("favOnly").setAttribute("aria-pressed","false");$("q").value="";limit=1e6;chips();render();$("katalog").scrollIntoView({behavior:"smooth"})});
-$("dall").addEventListener("click",()=>{$("dlg").close();$("allbtn").click()});
+$("allbtn").addEventListener("click",e=>{e.preventDefault();cat="All";$("q").value="";limit=1e6;chips();render();$("katalog").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",()=>{limit=PAGE;render()});
 $("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");if(c){cat=c;limit=PAGE;chips();render()}});
-$("favOnly").addEventListener("click",e=>{fav=!fav;limit=PAGE;e.currentTarget.setAttribute("aria-pressed",fav);render()});
 $("more").addEventListener("click",()=>{limit+=PAGE;render()});
-$("grid").addEventListener("click",e=>{
- const ab=e.target.getAttribute("data-a");if(ab){showAbout(APPS.find(x=>x.id===ab));return;}
- const f=e.target.getAttribute("data-f");
- if(f){const i=favs.indexOf(f);i>-1?favs.splice(i,1):favs.push(f);save();render();return;}
- const d=e.target.closest("[data-d]");if(d)track(d.getAttribute("data-d"));});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=APPS.find(x=>x.id===b.getAttribute("data-a"));if(a){e.preventDefault();showAbout(a)}});
 const sortA=a=>a.sort((x,y)=>(x.name||"").localeCompare(y.name||""));
 function rest(){
  fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?pageSize=300&mask.fieldPaths=name&mask.fieldPaths=cat&mask.fieldPaths=desc&mask.fieldPaths=url&mask.fieldPaths=about&mask.fieldPaths=version&mask.fieldPaths=size&mask.fieldPaths=minOs&mask.fieldPaths=updated&mask.fieldPaths=icon").then(r=>r.json()).then(j=>{if(loaded||!j.documents)return;
