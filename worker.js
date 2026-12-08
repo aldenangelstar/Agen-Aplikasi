@@ -51,9 +51,10 @@ async function getApps(ctx) {
   return apps;
 }
 
-const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}" alt="Ikon ${esc(a.name)}" width="48" height="48" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
+const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}" alt="Ikon ${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
 
-const card = a => `<article class="card"><div class="top"><div class="ico">${iconHtml(a)}</div><div><h3>${esc(a.name)}</h3><div class="cat">${esc(a.cat)}</div></div></div><p class="desc">${esc(a.desc)}</p><div class="row"><a class="btn alt" href="/app/${esc(a.slug)}">Tentang</a><a class="btn" data-d="${esc(a.id)}" href="${esc(safe(a.url))}" target="_blank" rel="noopener noreferrer">Unduh</a></div></article>`;
+/* Kartu katalog baru: ikon, nama, tombol UNDUH (membuka modal; tanpa JavaScript menuju halaman /app/) */
+const card = (a, i) => `<article class="card"><div class="ico">${i < 6 ? iconHtml(a).replace('loading="lazy" ', "") : iconHtml(a)}</div><h3>${esc(a.name)}</h3><a class="btn" data-a="${esc(a.id)}" href="/app/${esc(a.slug)}">Unduh</a></article>`;
 
 const fa = t => {
   let h = "", ul = false;
@@ -121,7 +122,7 @@ function appPage(a, apps) {
 <style>:root{color-scheme:dark}body{margin:0;background:#050505;color:#f4f1e8;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}.w{max-width:720px;margin:0 auto;padding:20px 16px 48px}a{color:#e6b422}.top{display:flex;gap:14px;align-items:center;margin:16px 0}.ico{width:72px;height:72px;border-radius:16px;overflow:hidden;background:#1a1607;display:grid;place-items:center;font-size:34px;flex:none}.ico img{width:100%;height:100%;object-fit:cover}h1{font-size:1.5rem;margin:0;line-height:1.2}.cat{color:#a7a79f;font-size:.9rem}h2{font-size:1.05rem;color:#e6b422}.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.info div{background:#1a1607;border-radius:10px;padding:8px 10px;font-size:.9rem}.info small{display:block;color:#a7a79f;font-size:.75rem}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;margin:20px 0}.btn.alt{background:transparent;border:1px solid #e6b422;color:#e6b422}p,li{color:#c9c9c0}.f{margin-top:32px;color:#a7a79f;font-size:.8rem;border-top:1px solid #2e2711;padding-top:14px}</style>
 <script type="application/ld+json">${json(ld)}</script></head><body><div class="w">
 <nav aria-label="Breadcrumb"><a href="/">Agen Aplikasi</a> › ${esc(a.name)}</nav>
-<div class="top"><div class="ico">${iconHtml(a).replace('loading="lazy"', "")}</div><div><h1>${esc(a.name)}</h1><div class="cat">${esc(a.cat)}</div></div></div>
+<div class="top"><div class="ico">${iconHtml(a).replace('loading="lazy" ', "")}</div><div><h1>${esc(a.name)}</h1><div class="cat">${esc(a.cat)}</div></div></div>
 <a class="btn" href="${esc(safe(a.url))}" target="_blank" rel="noopener noreferrer">Unduh Sekarang</a>
 <h2>Tentang aplikasi ini</h2>${fa(a.about || a.desc)}
 ${info.length ? `<div class="info">${info.map(x => `<div><small>${esc(x[0])}</small>${esc(x[1])}</div>`).join("")}</div>` : ""}
