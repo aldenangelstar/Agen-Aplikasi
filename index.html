@@ -193,13 +193,13 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   <dialog id="dlg" aria-labelledby="dt">
     <button class="x" id="dx2" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="hd"><div class="ico" id="di" aria-hidden="true"></div><div><h2 id="dt"></h2><span class="tag" id="dc"></span></div></div>
-    <h3 class="ti"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6b422"/><path d="M12 11v6M12 7.5h.01" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Tentang Aplikasi</h3>
+    <h3 class="ti"><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6b422"/><path d="M12 11v6M12 7.5h.01" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span id="m_about">Tentang Aplikasi</span></h3>
     <div id="da" class="desc"></div>
     <div class="info">
-      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small>Diperbarui</small><span id="iu"></span></div></div>
-      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><div><small>Versi</small><span id="iv"></span></div></div>
-      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-5a7 7 0 0 1 14 0v5z"/><path d="M5 16h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 4 6.5 2M16 4l1.5-2M9 11h.01M15 11h.01"/></svg><div><small>Minimum</small><span id="io"></span></div></div>
-      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg><div><small>Ukuran</small><span id="is"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small id="m_upd">Diperbarui</small><span id="iu"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><div><small id="m_ver">Versi</small><span id="iv"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-5a7 7 0 0 1 14 0v5z"/><path d="M5 16h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 4 6.5 2M16 4l1.5-2M9 11h.01M15 11h.01"/></svg><div><small id="m_min">Minimum</small><span id="io"></span></div></div>
+      <div class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg><div><small id="m_size">Ukuran</small><span id="is"></span></div></div>
     </div>
     <div class="row"><a class="btn" id="du" target="_blank" rel="noopener noreferrer" href="#">Unduh</a><button class="btn alt" id="dx">Tutup</button></div>
   </dialog>
@@ -321,6 +321,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{localStorage.removeItem(k)}catch(_){}}}};
 const PAGE=24,day=new Date().toISOString().slice(0,10);
+const TX={btnCard:"Unduh",mAbout:"Tentang Aplikasi",mFeat:"Fitur dan Keunggulan",mUpd:"Diperbarui",mVer:"Versi",mMin:"Minimum",mSize:"Ukuran",btnDl:"Unduh",btnClose:"Tutup"};
 let APPS=[],cat="All",limit=PAGE,loaded=false,db=null,F=null;
 try{localStorage.removeItem("aa_fav")}catch(e){}
 const GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
@@ -334,13 +335,17 @@ function render(){
  if(!APPS.length&&!loaded)return;
  const q=$("q").value.trim().toLowerCase();
  const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
- $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><button class="btn" data-a="'+esc(a.id)+'">Unduh</button></article>').join("");
+ $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><button class="btn" data-a="'+esc(a.id)+'">'+esc(TX.btnCard)+'</button></article>').join("");
  $("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
  setTimeout(vid,400);}
 const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
 function stars(n){n=Math.max(0,Math.min(5,Math.round((n||0)*2)/2));let h="";for(let i=1;i<=5;i++){const f=n>=i?"var(--accent)":n>=i-.5?"url(#hs)":"none";h+='<svg viewBox="0 0 24 24">'+(n===i-.5?'<defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs>':"")+'<path fill="'+f+'" d="'+SP+'"/></svg>'}$("stars").innerHTML=h}
 const t=(i,v)=>{if(v)$(i).textContent=v};
-function applySite(x){t("sn",x.siteName);if(x.tagline&&!/^Kumpulan\b/i.test(x.tagline.trim()))$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
+function applyCard(x){["btnCard","mAbout","mFeat","mUpd","mVer","mMin","mSize","btnDl","btnClose"].forEach(k=>{if(x[k])TX[k]=x[k]});
+ if(x.searchPh){$("q").placeholder=x.searchPh;$("q").setAttribute("aria-label",x.searchPh)}
+ t("m_about",TX.mAbout);t("m_upd",TX.mUpd);t("m_ver",TX.mVer);t("m_min",TX.mMin);t("m_size",TX.mSize);t("du",TX.btnDl);t("dx",TX.btnClose);
+ if(APPS.length)render();}
+function applySite(x){applyCard(x);t("sn",x.siteName);if(x.tagline&&!/^Kumpulan\b/i.test(x.tagline.trim()))$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
  t("katalog",x.secCatalog);t("sr",x.secReviews);t("srp",x.reviewsText);t("si",x.secInfo);t("sk",x.secCommunity);t("skp",x.communityText);t("allbtn",x.allBtn);t("jg",x.btnGroup);t("jc",x.btnChannel);
  if("statNum" in x){t("snum",x.statNum);t("slbl",x.statLabel);$("snum").parentNode.hidden=!x.statNum}
  if(x.stars!==undefined&&x.stars!=="")stars(Number(x.stars));
@@ -359,7 +364,7 @@ const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();rende
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
 const track=id=>{if(!db)return;const w=(p,o)=>F.setDoc(F.doc(db,...p),o,{merge:true}).catch(()=>{});w(["apps",id],{clicks:F.increment(1)});w(["stats","global"],{downloads:F.increment(1)});w(["stats","day-"+day],{downloads:F.increment(1)});};
 const EM=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
-const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1].replace(EM,"").trim())+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}const hc=l.replace(EM,"").replace(/[:：]\s*$/,"").trim();if(/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)){h+='<h3 class="ft">Fitur dan Keunggulan</h3>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
+const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1].replace(EM,"").trim())+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}const hc=l.replace(EM,"").replace(/[:：]\s*$/,"").trim();if(/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)){h+='<h3 class="ft">'+esc(TX.mFeat)+'</h3>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
 function showAbout(a){if(!a)return;$("di").innerHTML=ico(a,false);$("dt").textContent=a.name||"";$("dc").innerHTML=GP+esc(a.cat||"");$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";$("du").href=a.url||"#";$("du").dataset.id=a.id;$("dlg").showModal();$("dlg").scrollTop=0;}
 $("dx").onclick=()=>$("dlg").close();
 $("dx2").onclick=()=>$("dlg").close();
