@@ -18,6 +18,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
 .ac button{width:100%;margin:0}
 @media(min-width:560px){.i{grid-template-columns:44px minmax(0,1fr) auto}.ac{grid-column:auto;grid-template-columns:90px 90px}}
 .ph{width:48px;height:48px;border-radius:12px;object-fit:cover;display:none;margin:6px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style><link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
 <h1>Admin Agen Aplikasi</h1>
 <div id="login" class="c"><input id="em" type="email" placeholder="Email admin" autocomplete="username"><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"><button id="go">Masuk</button> <small id="err"></small></div>
 <div id="panel" hidden>
- <div class="tabs" id="tabs"><button class="on" data-t="t1">Ringkasan</button><button data-t="tl">Daftar Aplikasi</button><button data-t="tf" id="tabf">Tambah Aplikasi</button><button data-t="t3">Pengaturan Situs</button><button data-t="t5">Tampilan Beranda</button><button data-t="t4">Menu Navigasi</button></div>
+ <div class="tabs" id="tabs"><button class="on" data-t="t1">Ringkasan</button><button data-t="tl">Daftar Aplikasi</button><button data-t="tf" id="tabf">Tambah Aplikasi</button><button data-t="t3">Pengaturan Situs</button><button data-t="t5">Tampilan Beranda</button><button data-t="t6">Kartu &amp; Jendela</button><button data-t="t4">Menu Navigasi</button></div>
 
  <div class="tab on" id="t1">
   <div class="s"><div class="c"><small>Pengunjung hari ini</small><b id="vt">0</b></div><div class="c"><small>Unduhan hari ini</small><b id="dt">0</b></div><div class="c"><small>Total pengunjung</small><b id="vg">0</b></div><div class="c"><small>Total unduhan</small><b id="dg">0</b></div></div>
@@ -37,7 +38,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
  </div>
 
  <div class="tab" id="tf">
-  <div class="c"><h2 id="ft">Tambah Aplikasi</h2><input id="n" placeholder="Nama aplikasi"><input id="k" list="kat" placeholder="Kategori (contoh: Game)"><datalist id="kat"></datalist><small>Ikon aplikasi (unggah gambar)</small><input id="if" type="file" accept="image/*"><img id="ip" class="ph" alt=""><input id="d" placeholder="Deskripsi singkat (boleh dikosongkan)"><small>Jika dikosongkan, otomatis diisi: Akses cepat unduh dan informasi versi terbaru.</small><textarea id="ab" rows="8" placeholder="Tentang aplikasi ini (deskripsi lengkap: fungsi, fitur, catatan)"></textarea><small>Tekan Enter untuk baris baru. Baris kosong memisahkan paragraf, dan baris yang diawali <b>* </b> atau <b>- </b> tampil sebagai poin.</small><br><small>Terakhir diperbarui</small><input id="up" type="date"><input id="vr" placeholder="Versi (contoh: 1.2.3)"><input id="mo" placeholder="Android minimum (contoh: Android 8.0)"><input id="sz" placeholder="Ukuran file (contoh: 120 MB)"><input id="u" placeholder="Link unduhan (https://...)">
+  <div class="c"><h2 id="ft">Tambah Aplikasi</h2><input id="n" placeholder="Nama aplikasi"><input id="k" list="kat" placeholder="Kategori (contoh: Game)"><datalist id="kat"></datalist><small>Ikon aplikasi (unggah gambar persegi, otomatis dipotong 1:1)</small><input id="if" type="file" accept="image/*"><img id="ip" class="ph" alt=""><textarea id="ab" rows="10" placeholder="Tentang aplikasi ini (deskripsi lengkap: fungsi, catatan, lalu daftar fitur)"></textarea><button type="button" class="g" id="ins">Sisipkan format Fitur dan Keunggulan</button><br><small>Tekan Enter untuk baris baru. Baris kosong memisahkan paragraf. Tulis baris <b>Fitur dan Keunggulan:</b> lalu daftar fitur dengan awalan <b>* </b> atau <b>- </b>; di jendela aplikasi akan tampil sebagai judul tebal dengan poin emas. Emoji pada judul dan poin fitur dihapus otomatis.</small><br><input id="d" placeholder="Deskripsi singkat (opsional, cadangan)"><small>Deskripsi singkat tidak lagi tampil di kartu katalog. Hanya dipakai jika kolom deskripsi lengkap di atas kosong, dan untuk pencarian serta SEO. Jika dikosongkan, otomatis diisi: Akses cepat unduh dan informasi versi terbaru.</small><br><small>Terakhir diperbarui</small><input id="up" type="date"><input id="vr" placeholder="Versi (contoh: 1.2.3)"><input id="mo" placeholder="Android minimum (contoh: Android 8.0)"><input id="sz" placeholder="Ukuran file (contoh: 120 MB)"><input id="u" placeholder="Link unduhan (https://...)"><small>Tanggal, versi, Android minimum, dan ukuran tampil di empat kotak jendela aplikasi. Link unduhan dibuka dari tombol Unduh di jendela aplikasi (domain sumber tidak ditampilkan).</small><br>
   <button id="sv">Simpan</button> <button class="g" id="cl">Batal</button> <small id="msg"></small></div>
  </div>
 
@@ -54,7 +55,7 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
  <div class="tab" id="t5">
   <div class="c"><h2>Tampilan Beranda</h2>
   <small>Ubah judul bagian, teks, tombol, bintang, dan statistik di beranda. Huruf kapital diatur otomatis oleh situs.</small>
-  <h3>Katalog</h3><small>Judul katalog</small><input id="h_cat"><small>Teks tombol menuju semua aplikasi</small><input id="h_all">
+  <h3>Katalog</h3><small>Judul katalog</small><input id="h_cat"><small>Teks tombol menuju semua aplikasi</small><input id="h_all"><small>Teks kolom pencarian</small><input id="h_sph">
   <h3>Ulasan Pengguna</h3><small>Judul bagian</small><input id="h_rev">
   <small>Teks penjelasan</small><textarea id="h_revtxt" rows="4"></textarea>
   <small>Bintang yang ditampilkan</small><select id="h_stars"></select><small>Isi sesuai ulasan nyata. Pilih 0 jika belum ada ulasan, agar bintang tampil kosong.</small>
@@ -62,6 +63,17 @@ button.g{background:#1a1607;color:#f4f1e8;border:1px solid #3a3017}button.r{back
   <h3>Informasi &amp; Bantuan</h3><small>Judul bagian</small><input id="h_info">
   <h3>Komunitas</h3><small>Judul bagian</small><input id="h_comm"><small>Teks penjelasan</small><textarea id="h_commtxt" rows="3"></textarea><small>Teks tombol grup</small><input id="h_grp"><small>Teks tombol saluran</small><input id="h_chn"><small>Link grup dan saluran diatur di tab Pengaturan Situs.</small>
   <br><button id="sh">Simpan tampilan beranda</button> <button class="g" id="hd">Pakai teks bawaan</button> <small id="hm"></small></div>
+ </div>
+
+ <div class="tab" id="t6">
+  <div class="c"><h2>Kartu &amp; Jendela Aplikasi</h2>
+  <small>Atur teks pada kartu katalog dan jendela informasi yang muncul saat tombol Unduh ditekan. Kosongkan kolom untuk memakai teks bawaan. Huruf kapital pada tombol diatur otomatis oleh situs.</small>
+  <h3>Kartu katalog</h3><small>Teks tombol pada kartu</small><input id="h_bcard">
+  <h3>Jendela informasi aplikasi</h3><small>Judul bagian deskripsi</small><input id="h_mabout"><small>Judul daftar fitur</small><input id="h_mfeat"><small>Judul ini menggantikan baris "Fitur dan Keunggulan:" pada deskripsi aplikasi.</small>
+  <div class="g2"><div><small>Label kotak tanggal</small><input id="h_mupd"></div><div><small>Label kotak versi</small><input id="h_mver"></div><div><small>Label kotak Android</small><input id="h_mmin"></div><div><small>Label kotak ukuran</small><input id="h_msize"></div></div>
+  <div class="g2"><div><small>Teks tombol unduh</small><input id="h_bdl"></div><div><small>Teks tombol tutup</small><input id="h_bclose"></div></div>
+  <small>Nama aplikasi, ikon, kategori, deskripsi, fitur, tanggal, versi, Android minimum, ukuran, dan link unduhan diambil dari tab Daftar Aplikasi.</small>
+  <br><button id="sc">Simpan kartu &amp; jendela</button> <button class="g" id="cd">Pakai teks bawaan</button> <small id="cm"></small></div>
  </div>
 
  <div class="tab" id="t4">
@@ -82,14 +94,16 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let editId=null,items=[],started=false;
 const dirty={},jam=()=>new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":");
 const saved=m=>{dirty[m]=0;$(m).textContent="Tersimpan "+jam();};
-const mark=e=>{const id=e.target.id||"";let m=null;if(["sn","st","fi","fd","fc","lf"].includes(id))m="sm";else if(id==="lc"||id==="lg")m="lm";else if(id.startsWith("h_"))m="hm";else if(/^[tb]_/.test(id))m="pm";if(m){dirty[m]=1;$(m).textContent="Belum disimpan. Tekan tombol simpan.";}};
+const CARDIDS=["h_bcard","h_mabout","h_mfeat","h_mupd","h_mver","h_mmin","h_msize","h_bdl","h_bclose"];
+const mark=e=>{const id=e.target.id||"";let m=null;if(["sn","st","fi","fd","fc","lf"].includes(id))m="sm";else if(id==="lc"||id==="lg")m="lm";else if(CARDIDS.includes(id))m="cm";else if(id.startsWith("h_"))m="hm";else if(/^[tb]_/.test(id))m="pm";if(m){dirty[m]=1;$(m).textContent="Belum disimpan. Tekan tombol simpan.";}};
 $("panel").addEventListener("input",mark);$("panel").addEventListener("change",mark);
 addEventListener("beforeunload",e=>{if(Object.values(dirty).some(Boolean)){e.preventDefault();e.returnValue="";}});
 let linksLoaded=false,siteLoaded=false,pagesLoaded=false,logoData="",iconData="",oldIcon="";
 const DEF={siteName:"Agen Aplikasi",tagline:"Pusat direktori aplikasi dan game populer, lengkap dengan informasi, ukuran, versi terbaru dan tautan unduhan.",footerIntro:"Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!",disclaimer:"Disclaimer: Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.",copyright:"\u00a9 2026 Agen Aplikasi. Hak cipta dilindungi."};
-/* Tampilan beranda */
-const HD={secCatalog:"Katalog Aplikasi",allBtn:"Aplikasi yang Tersedia",secReviews:"Ulasan Pengguna",reviewsText:"Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.",stars:"4.5",statNum:"70K+",statLabel:"Pengguna Aktif",secInfo:"Informasi & Bantuan",secCommunity:"Bergabung dengan Komunitas",communityText:"Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.",btnGroup:"Grup",btnChannel:"Saluran"};
-const HF=[["secCatalog","h_cat"],["allBtn","h_all"],["secReviews","h_rev"],["reviewsText","h_revtxt"],["statNum","h_num"],["statLabel","h_lbl"],["secInfo","h_info"],["secCommunity","h_comm"],["communityText","h_commtxt"],["btnGroup","h_grp"],["btnChannel","h_chn"]];
+/* Tampilan beranda, kartu, dan jendela aplikasi */
+const HD={secCatalog:"Katalog Aplikasi",allBtn:"Aplikasi yang Tersedia",searchPh:"Cari aplikasi atau game",secReviews:"Ulasan Pengguna",reviewsText:"Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.",stars:"4.5",statNum:"70K+",statLabel:"Pengguna Aktif",secInfo:"Informasi & Bantuan",secCommunity:"Bergabung dengan Komunitas",communityText:"Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.",btnGroup:"Grup",btnChannel:"Saluran",btnCard:"Unduh",mAbout:"Tentang Aplikasi",mFeat:"Fitur dan Keunggulan",mUpd:"Diperbarui",mVer:"Versi",mMin:"Minimum",mSize:"Ukuran",btnDl:"Unduh",btnClose:"Tutup"};
+const HF=[["secCatalog","h_cat"],["allBtn","h_all"],["searchPh","h_sph"],["secReviews","h_rev"],["reviewsText","h_revtxt"],["statNum","h_num"],["statLabel","h_lbl"],["secInfo","h_info"],["secCommunity","h_comm"],["communityText","h_commtxt"],["btnGroup","h_grp"],["btnChannel","h_chn"]];
+const CF=[["btnCard","h_bcard"],["mAbout","h_mabout"],["mFeat","h_mfeat"],["mUpd","h_mupd"],["mVer","h_mver"],["mMin","h_mmin"],["mSize","h_msize"],["btnDl","h_bdl"],["btnClose","h_bclose"]];
 $("h_stars").innerHTML=Array.from({length:11},(_,i)=>'<option value="'+i/2+'">'+i/2+' dari 5</option>').join("");
 const KEYS=[["about","Tentang Kami"],["download","Panduan Unduh"],["install","Panduan Instal"],["privacy","Kebijakan Privasi"],["faq","Pertanyaan Umum"],["reviews","Ulasan Pengguna"]];
 $("pg").innerHTML=KEYS.map(([k,n])=>'<h3>'+n+'</h3><small>Teks tombol</small><input id="t_'+k+'" placeholder="'+n+'"><small>Isi halaman</small><textarea id="b_'+k+'" rows="9"></textarea>').join("");
@@ -111,7 +125,7 @@ function start(){
  onSnapshot(doc(db,"stats","global"),s=>{const x=s.data()||{};$("vg").textContent=x.visits||0;$("dg").textContent=x.downloads||0;});
  onSnapshot(doc(db,"stats","day-"+day),s=>{const x=s.data()||{};$("vt").textContent=x.visits||0;$("dt").textContent=x.downloads||0;});
  onSnapshot(doc(db,"settings","site"),s=>{if(siteLoaded)return;siteLoaded=true;const raw=s.data()||{},x={...DEF,...raw},y={...HD,...raw};$("sn").value=x.siteName;$("st").value=/^Kumpulan\b/i.test(String(x.tagline).trim())?DEF.tagline:x.tagline;$("fi").value=x.footerIntro;$("fd").value=x.disclaimer;$("fc").value=x.copyright;if(x.logo){logoData=x.logo;$("lp").src=x.logo;$("lp").style.display="block";}
-  HF.forEach(([k,i])=>{$(i).value=y[k]==null?"":y[k];});$("h_stars").value=String(y.stars);});
+  HF.concat(CF).forEach(([k,i])=>{$(i).value=y[k]==null?"":y[k];});$("h_stars").value=String(y.stars);});
  onSnapshot(doc(db,"settings","links"),s=>{if(linksLoaded)return;linksLoaded=true;const x=s.data()||{};$("lc").value=x.community||"";$("lg").value=x.group||"";});
  onSnapshot(doc(db,"settings","pages"),s=>{if(pagesLoaded)return;pagesLoaded=true;const x=s.data()||{};KEYS.forEach(([k])=>{$("t_"+k).value=x["t_"+k]||"";$("b_"+k).value=x["b_"+k]||"";});});
  onSnapshot(collection(db,"apps"),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));
@@ -121,13 +135,17 @@ function start(){
 const toURI=(file,size)=>new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,size,size);res(c.toDataURL("image/png"));};im.src=r.result;};r.readAsDataURL(file);});
 const prev=()=>{if(iconData){$("ip").src=iconData;$("ip").style.display="block";}else{$("ip").removeAttribute("src");$("ip").style.display="none";}};
 $("lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logoData=await toURI(f,128);$("lp").src=logoData;$("lp").style.display="block";}catch(x){$("sm").textContent="Gambar tidak bisa dibaca.";}};
-$("if").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{iconData=await toURI(f,96);prev();$("msg").textContent="Gambar ikon siap. Tekan Simpan.";}catch(x){$("msg").textContent="Gambar tidak bisa dibaca.";}};
+$("if").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{iconData=await toURI(f,128);prev();$("msg").textContent="Gambar ikon siap. Tekan Simpan.";}catch(x){$("msg").textContent="Gambar tidak bisa dibaca.";}};
+$("ins").onclick=()=>{const t=$("ab");const v=t.value.replace(/\s+$/,"");t.value=(v?v+"\n\n":"")+"Fitur dan Keunggulan:\n* \n* \n* ";t.focus();};
 $("df").onclick=()=>{$("sn").value=DEF.siteName;$("st").value=DEF.tagline;$("fi").value=DEF.footerIntro;$("fd").value=DEF.disclaimer;$("fc").value=DEF.copyright;$("sm").textContent="Teks bawaan dimuat. Tekan Simpan pengaturan situs.";};
 $("ss").onclick=async()=>{const d={siteName:$("sn").value.trim(),tagline:$("st").value.trim(),footerIntro:$("fi").value.trim(),disclaimer:$("fd").value.trim(),copyright:$("fc").value.trim(),logo:logoData};
  try{await setDoc(doc(db,"settings","site"),d,{merge:true});saved("sm");}catch(e){$("sm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
 $("sh").onclick=async()=>{const d={};HF.forEach(([k,i])=>{d[k]=$(i).value.trim();});d.stars=Number($("h_stars").value);
  try{await setDoc(doc(db,"settings","site"),d,{merge:true});saved("hm");}catch(e){$("hm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
 $("hd").onclick=()=>{HF.forEach(([k,i])=>{$(i).value=HD[k];});$("h_stars").value=HD.stars;$("hm").textContent="Teks bawaan dimuat. Tekan Simpan tampilan beranda.";};
+$("sc").onclick=async()=>{const d={};CF.forEach(([k,i])=>{d[k]=$(i).value.trim();});
+ try{await setDoc(doc(db,"settings","site"),d,{merge:true});saved("cm");}catch(e){$("cm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
+$("cd").onclick=()=>{CF.forEach(([k,i])=>{$(i).value=HD[k];});$("cm").textContent="Teks bawaan dimuat. Tekan Simpan kartu & jendela.";};
 $("sl").onclick=async()=>{const c=$("lc").value.trim(),g=$("lg").value.trim();
  if((c&&!/^https:\/\//.test(c))||(g&&!/^https:\/\//.test(g))){$("lm").textContent="Link harus diawali https://";return;}
  try{await setDoc(doc(db,"settings","links"),{community:c,group:g});saved("lm");}catch(e){$("lm").textContent="Gagal menyimpan. Periksa aturan Firestore.";}};
