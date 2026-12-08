@@ -53,7 +53,7 @@ async function getApps(ctx) {
 
 const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}" alt="Ikon ${esc(a.name)}" width="48" height="48" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
 
-const card = a => `<article class="card"><div class="top"><div class="ico">${iconHtml(a)}</div><div><h3>${esc(a.name)}</h3><div class="cat">${esc(a.cat)}</div></div></div><p class="desc">${esc(a.desc)}</p><div class="row"><a class="btn alt" href="/app/${esc(a.slug)}">Tentang</a><a class="btn" data-d="${esc(a.id)}" href="${esc(safe(a.url))}" target="_blank" rel="noopener noreferrer">Unduh Sekarang</a></div></article>`;
+const card = a => `<article class="card"><div class="top"><div class="ico">${iconHtml(a)}</div><div><h3>${esc(a.name)}</h3><div class="cat">${esc(a.cat)}</div></div></div><p class="desc">${esc(a.desc)}</p><div class="row"><a class="btn alt" href="/app/${esc(a.slug)}">Tentang</a><a class="btn" data-d="${esc(a.id)}" href="${esc(safe(a.url))}" target="_blank" rel="noopener noreferrer">Unduh</a></div></article>`;
 
 const fa = t => {
   let h = "", ul = false;
@@ -87,7 +87,6 @@ async function home(request, env, ctx) {
 
   const out = new HTMLRewriter()
     .on("#grid", { element(e) { e.setInnerContent(apps.slice(0, HOME_COUNT).map(card).join(""), { html: true }); } })
-    .on("#count", { element(e) { e.setInnerContent("Menampilkan " + Math.min(apps.length, HOME_COUNT) + " aplikasi"); } })
     .on("head", { element(e) { e.append(`<script type="application/ld+json">${json(ld)}</script>`, { html: true }); } })
     .transform(res);
 
@@ -163,6 +162,10 @@ export default {
     try {
       if (p === "/") return await home(request, env, ctx);
       if (p.startsWith("/icon/")) return await iconResp(p.slice(6), ctx);
+      if (p === "/api/apps") {
+        const apps = await getApps(ctx);
+        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
       if (p === "/sitemap.xml") {
         const apps = await getApps(ctx);
         const urls = [`<url><loc>${SITE}/</loc></url>`].concat(apps.map(a => `<url><loc>${SITE}/app/${esc(a.slug)}</loc>${validDate(a.updated) ? `<lastmod>${a.updated}</lastmod>` : ""}</url>`));
