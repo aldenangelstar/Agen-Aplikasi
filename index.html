@@ -317,7 +317,7 @@ function render(){
 const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
 function stars(n){n=Math.max(0,Math.min(5,Math.round((n||0)*2)/2));let h="";for(let i=1;i<=5;i++){const f=n>=i?"var(--accent)":n>=i-.5?"url(#hs)":"none";h+='<svg viewBox="0 0 24 24">'+(n===i-.5?'<defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs>':"")+'<path fill="'+f+'" d="'+SP+'"/></svg>'}$("stars").innerHTML=h}
 const t=(i,v)=>{if(v)$(i).textContent=v};
-function applySite(x){t("sn",x.siteName);if(x.tagline&&x.tagline.trim()!=="Kumpulan link aplikasi dan game pilihan")$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
+function applySite(x){t("sn",x.siteName);if(x.tagline&&!/^Kumpulan\b/i.test(x.tagline.trim()))$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
  t("katalog",x.secCatalog);t("sr",x.secReviews);t("srp",x.reviewsText);t("si",x.secInfo);t("sk",x.secCommunity);t("skp",x.communityText);t("allbtn",x.allBtn);t("jg",x.btnGroup);t("jc",x.btnChannel);
  if("statNum" in x){t("snum",x.statNum);t("slbl",x.statLabel);$("snum").parentNode.hidden=!x.statNum}
  if(x.stars!==undefined&&x.stars!=="")stars(Number(x.stars));
@@ -330,7 +330,7 @@ const fmt=(tx,faq)=>{const L=esc(tx||"").split("\n");let h="",ul=false,p=[],open
   if(l.startsWith("## ")){fp();fu();if(faq){if(open)h+="</details>";h+="<details><summary>"+lk(l.slice(3))+"</summary>";open=true}else h+="<h3>"+lk(l.slice(3))+"</h3>";return}
   if(l.startsWith("- ")){fp();if(!ul){h+="<ul>";ul=true}h+="<li>"+lk(l.slice(2))+"</li>";return}
   fu();p.push(l)});fp();fu();if(open)h+="</details>";return h};
-function applyPages(x){["about","download","install","privacy","faq","reviews"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];const body=(x["b_"+k]||"").trim();if(body)e.innerHTML="<h2>"+esc(x["t_"+k]||b.textContent)+"</h2>"+fmt(body,k==="faq");});}
+function applyPages(x){["about","download","install","privacy","faq","reviews"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];let body=(x["b_"+k]||"").trim(),ti=x["t_"+k]||b.textContent;const m=body.match(/^#[ \t]+([^\n]+)\n?/);if(m){ti=m[1].trim();body=body.slice(m[0].length).trim()}if(body)e.innerHTML="<h2>"+esc(ti)+"</h2>"+fmt(body,k==="faq");});}
 /* tampilkan data tersimpan di perangkat lebih dulu */
 const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();render();}
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
