@@ -153,8 +153,6 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     <p>Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.</p>
     <div class="stats">
       <div><b>70K+</b><small>Pengguna Aktif</small></div>
-      <div hidden><b id="sd">–</b><small>Total Unduhan</small></div>
-      <div hidden><b id="sv">–</b><small>Kunjungan</small></div>
     </div>
     <a class="btn alt" href="#komunitas">Sampaikan Masukan</a>
   </section>
@@ -336,7 +334,7 @@ const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim(
 function showAbout(a){if(!a)return;$("di").innerHTML=ico(a);$("dt").textContent=a.name;$("dc").textContent=a.cat;$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";try{$("ih").textContent=new URL(a.url).hostname.replace(/^www\./,"")}catch(e){$("ih").textContent="—"}$("du").href=a.url;$("du").dataset.id=a.id;$("dlg").showModal();}
 $("dx").onclick=()=>$("dlg").close();
 $("du").addEventListener("click",()=>{if($("du").dataset.id)track($("du").dataset.id)});
-$("allbtn").addEventListener("click",e=>{e.preventDefault();cat="All";fav=false;$("favOnly").setAttribute("aria-pressed","false");$("q").value="";limit=PAGE;chips();render();$("katalog").scrollIntoView({behavior:"smooth"})});
+$("allbtn").addEventListener("click",e=>{e.preventDefault();cat="All";fav=false;$("favOnly").setAttribute("aria-pressed","false");$("q").value="";limit=1e6;chips();render();$("katalog").scrollIntoView({behavior:"smooth"})});
 $("dall").addEventListener("click",()=>{$("dlg").close();$("allbtn").click()});
 $("q").addEventListener("input",()=>{limit=PAGE;render()});
 $("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");if(c){cat=c;limit=PAGE;chips();render()}});
@@ -362,7 +360,6 @@ setTimeout(()=>{if(!loaded&&!APPS.length)rest()},4000);
   fs.onSnapshot(fs.doc(db,"settings","links"),s=>{const x=s.data()||{};LS.s("aa_links2",x);applyLinks(x);});
   fs.onSnapshot(fs.doc(db,"settings","site"),s=>{const x=s.data()||{};LS.s("aa_site2",x);applySite(x);});
   fs.onSnapshot(fs.doc(db,"settings","pages"),s=>{const x=s.data()||{};LS.s("aa_pages2",x);applyPages(x);});
-  fs.onSnapshot(fs.doc(db,"stats","global"),s=>{const x=s.data()||{};[["sv",x.visits],["sd",x.downloads]].forEach(([i,n])=>{if(typeof n==="number"&&n>0){$(i).textContent=n.toLocaleString("id-ID");$(i).parentNode.hidden=false}})},()=>{});
   if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");
    fs.setDoc(fs.doc(db,"stats","global"),{visits:fs.increment(1)},{merge:true}).catch(()=>{});
    fs.setDoc(fs.doc(db,"stats","day-"+day),{visits:fs.increment(1)},{merge:true}).catch(()=>{});}
