@@ -148,17 +148,17 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   <div class="vid"><iframe data-src="video-promo" title="Video Agen Aplikasi" allow="autoplay"></iframe></div>
 
   <section class="box" id="kepercayaan">
-    <h2>Ulasan Pengguna</h2>
-    <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs><path fill="url(#hs)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
-    <p>Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.</p>
+    <h2 id="sr">Ulasan Pengguna</h2>
+    <div class="stars" id="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs><path fill="url(#hs)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+    <p id="srp">Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.</p>
     <div class="stats">
-      <div><b>70K+</b><small>Pengguna Aktif</small></div>
+      <div><b id="snum">70K+</b><small id="slbl">Pengguna Aktif</small></div>
     </div>
     <a class="btn alt" href="#komunitas">Sampaikan Masukan</a>
   </section>
 
   <section class="box" id="informasi">
-    <h2>Informasi &amp; Bantuan</h2>
+    <h2 id="si">Informasi &amp; Bantuan</h2>
     <nav class="nav infogrid" aria-label="Informasi">
       <button class="chip" data-i="about">Tentang Kami</button>
       <button class="chip" data-i="download">Panduan Unduh</button>
@@ -170,8 +170,8 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   </section>
 
   <section class="box" id="komunitas">
-    <h2>Bergabung dengan Komunitas</h2>
-    <p>Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.</p>
+    <h2 id="sk">Bergabung dengan Komunitas</h2>
+    <p id="skp">Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.</p>
     <div class="join"><a class="btn alt" id="jg" href="#" target="_blank" rel="noopener noreferrer" hidden>Grup</a><a class="btn" id="jc" href="#" target="_blank" rel="noopener noreferrer" hidden>Saluran</a></div>
   </section>
 
@@ -314,8 +314,13 @@ function render(){
   return '<article class="card"><div class="top"><div class="ico" aria-hidden="true">'+ico(a)+'</div><div><h3>'+esc(a.name||"")+'</h3><div class="cat">'+esc(a.cat||"")+'</div></div></div><p class="desc">'+esc(a.desc||"")+'</p><div class="row"><button class="btn alt" data-a="'+esc(a.id)+'">Tentang</button><a class="btn" data-d="'+esc(a.id)+'" href="'+esc(a.url||"#")+'" target="_blank" rel="noopener noreferrer">Unduh Sekarang</a><button class="fav" data-f="'+esc(a.id)+'" aria-label="Favoritkan '+esc(a.name||"")+'" aria-pressed="'+on+'">'+(on?"♥":"♡")+'</button></div></article>';}).join("");
  $("count").textContent="Menampilkan "+list.length+" aplikasi";$("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
  setTimeout(vid,400);}
+const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
+function stars(n){n=Math.max(0,Math.min(5,Math.round((n||0)*2)/2));let h="";for(let i=1;i<=5;i++){const f=n>=i?"var(--accent)":n>=i-.5?"url(#hs)":"none";h+='<svg viewBox="0 0 24 24">'+(n===i-.5?'<defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs>':"")+'<path fill="'+f+'" d="'+SP+'"/></svg>'}$("stars").innerHTML=h}
 const t=(i,v)=>{if(v)$(i).textContent=v};
-function applySite(x){t("sn",x.siteName);if(x.tagline)$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
+function applySite(x){t("sn",x.siteName);if(x.tagline&&x.tagline.trim()!=="Kumpulan link aplikasi dan game pilihan")$("st").innerHTML=String(x.tagline).split("|").map(l=>"<span>"+esc(l.trim())+"</span>").join("");t("fh",x.siteName);t("fi",x.footerIntro);t("fd",x.disclaimer);t("fc",x.copyright);
+ t("katalog",x.secCatalog);t("sr",x.secReviews);t("srp",x.reviewsText);t("si",x.secInfo);t("sk",x.secCommunity);t("skp",x.communityText);t("allbtn",x.allBtn);t("jg",x.btnGroup);t("jc",x.btnChannel);
+ if("statNum" in x){t("snum",x.statNum);t("slbl",x.statLabel);$("snum").parentNode.hidden=!x.statNum}
+ if(x.stars!==undefined&&x.stars!=="")stars(Number(x.stars));
  if(x.logo&&x.logo.startsWith("data:image/")){$("lg").src=x.logo;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.href=x.logo);}}
 function applyLinks(x){[["jc",x.community],["jg",x.group]].forEach(([i,u])=>{const a=$(i);a.hidden=!u;if(u)a.href=u;});}
 const fmt=(tx,faq)=>{const L=esc(tx||"").split("\n");let h="",ul=false,p=[],open=false;
@@ -325,7 +330,7 @@ const fmt=(tx,faq)=>{const L=esc(tx||"").split("\n");let h="",ul=false,p=[],open
   if(l.startsWith("## ")){fp();fu();if(faq){if(open)h+="</details>";h+="<details><summary>"+lk(l.slice(3))+"</summary>";open=true}else h+="<h3>"+lk(l.slice(3))+"</h3>";return}
   if(l.startsWith("- ")){fp();if(!ul){h+="<ul>";ul=true}h+="<li>"+lk(l.slice(2))+"</li>";return}
   fu();p.push(l)});fp();fu();if(open)h+="</details>";return h};
-function applyPages(x){["about","download","install","privacy","faq"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];const body=(x["b_"+k]||"").trim();if(body)e.innerHTML="<h2>"+esc(x["t_"+k]||b.textContent)+"</h2>"+fmt(body,k==="faq");});}
+function applyPages(x){["about","download","install","privacy","faq","reviews"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];const body=(x["b_"+k]||"").trim();if(body)e.innerHTML="<h2>"+esc(x["t_"+k]||b.textContent)+"</h2>"+fmt(body,k==="faq");});}
 /* tampilkan data tersimpan di perangkat lebih dulu */
 const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();render();}
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
