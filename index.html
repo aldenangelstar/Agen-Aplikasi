@@ -45,7 +45,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .card h3{font-size:clamp(.62rem,2.8vw,.82rem);font-weight:900;text-transform:uppercase;line-height:1.25;margin:0;width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .btn{flex:1;text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;border:1px solid var(--accent);background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;cursor:pointer}
 .btn.alt{background:transparent;color:var(--accent)}
-.card .btn{width:100%;flex:none;margin-top:auto;padding:9px 4px;border-radius:999px;font-weight:900;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;min-height:38px}
+.card .btn{width:100%;flex:none;margin-top:auto;padding:9px 4px;border-radius:999px;font-weight:900;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;min-height:38px;display:flex;align-items:center;justify-content:center}
 .row{display:flex;gap:8px;margin-top:auto}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:520px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{margin:0 0 2px}dialog h3{font-size:.95rem;margin:16px 0 4px}dialog .row{margin-top:16px}
@@ -326,9 +326,14 @@ let APPS=[],cat="All",limit=PAGE,loaded=false,db=null,F=null;
 try{localStorage.removeItem("aa_fav")}catch(e){}
 const GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
 const hv=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
-const ico=(a,lz)=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+(a.iv||i.startsWith("data:image/")?'?v='+(a.iv||hv(i)):'')+'" alt="" width="72" height="72"'+(lz?' loading="lazy"':'')+' decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
+const ico=(a,lz)=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+(a.iv||i.startsWith("data:image/")?'?v='+(a.iv||hv(i)):'')+'" alt="Ikon '+esc(a.name||"")+'" width="72" height="72"'+(lz?' loading="lazy"':'')+' decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
 const vid=()=>{const f=document.querySelector(".vid iframe");if(f&&!f.getAttribute("src"))f.src=f.dataset.src};
 setTimeout(vid,8000);
+const RES=new Set(["admin","api","app","icon","kategori","sitemap","sitemap-pages","sitemap-apps","sitemap-categories","robots","video-promo","logo","favicon","apple-touch-icon","manifest","sw","worker","firebase-config","assets","index"]);
+const slg=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"app";
+function assign(L){const seen=new Set(RES);L.forEach(a=>{a._s=a.slug?slg(a.slug):""});[true,false].forEach(ex=>L.forEach(a=>{if(!!a._s!==ex)return;let s=a._s||slg(a.name);if(seen.has(s))s+="-"+String(a.id).slice(0,4).toLowerCase();seen.add(s);a.slug=s}));return L}
+const pathSlug=()=>{try{const s=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"");return s&&!s.includes("/")&&!s.includes(".")?s.toLowerCase():""}catch(e){return""}};
+const byPath=()=>{const s=pathSlug();return s?APPS.find(x=>x.slug===s):null};
 function chips(){const cs=["All"];APPS.forEach(a=>{if(a.cat&&!cs.includes(a.cat))cs.push(a.cat)});
  $("chips").innerHTML=cs.map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c==="All"?"Semua":c)+'</button>').join("");
 }
@@ -336,9 +341,9 @@ function render(){
  if(!APPS.length&&!loaded)return;
  const q=$("q").value.trim().toLowerCase();
  const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
- $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><button class="btn" data-a="'+esc(a.id)+'">'+esc(TX.btnCard)+'</button></article>').join("");
+ $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><a class="btn" data-a="'+esc(a.id)+'" href="/'+esc(a.slug)+'">'+esc(TX.btnCard)+'</a></article>').join("");
  $("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
- setTimeout(vid,400);}
+ setTimeout(vid,400);syncPath();}
 const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
 function stars(n){n=Math.max(0,Math.min(5,Math.round((n||0)*2)/2));let h="";for(let i=1;i<=5;i++){const f=n>=i?"var(--accent)":n>=i-.5?"url(#hs)":"none";h+='<svg viewBox="0 0 24 24">'+(n===i-.5?'<defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs>':"")+'<path fill="'+f+'" d="'+SP+'"/></svg>'}$("stars").innerHTML=h}
 const t=(i,v)=>{if(v)$(i).textContent=v};
@@ -361,12 +366,19 @@ const fmt=(tx,faq)=>{const L=esc(tx||"").split("\n");let h="",ul=false,p=[],open
   fu();p.push(l)});fp();fu();if(open)h+="</details>";return h};
 function applyPages(x){["about","download","install","privacy","faq","reviews"].forEach(k=>{const b=document.querySelector('.nav [data-i="'+k+'"]'),e=$("i-"+k);if(x["t_"+k])b.textContent=x["t_"+k];let body=(x["b_"+k]||"").trim(),ti=x["t_"+k]||b.textContent;const m=body.match(/^#[ \t]+([^\n]+)\n?/);if(m){ti=m[1].trim();body=body.slice(m[0].length).trim()}if(body)e.innerHTML="<h2>"+esc(ti)+"</h2>"+fmt(body,k==="faq");});}
 /* tampilkan data tersimpan di perangkat lebih dulu */
-const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=ca;chips();render();}
+const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=assign(ca);chips();render();}
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
 const track=id=>{if(!db)return;const w=(p,o)=>F.setDoc(F.doc(db,...p),o,{merge:true}).catch(()=>{});w(["apps",id],{clicks:F.increment(1)});w(["stats","global"],{downloads:F.increment(1)});w(["stats","day-"+day],{downloads:F.increment(1)});};
 const EM=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
 const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1].replace(EM,"").trim())+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}const hc=l.replace(EM,"").replace(/[:：]\s*$/,"").trim();if(/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)){h+='<h3 class="ft">'+esc(TX.mFeat)+'</h3>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
-function showAbout(a){if(!a)return;$("di").innerHTML=ico(a,false);$("dt").textContent=a.name||"";$("dc").innerHTML=GP+esc(a.cat||"");$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";$("du").href=a.url||"#";$("du").dataset.id=a.id;$("dlg").showModal();$("dlg").scrollTop=0;}
+const HT=$("dlg").dataset.ht||document.title;
+function fill(a){$("di").innerHTML=ico(a,false);$("dt").textContent=a.name||"";$("dc").innerHTML=GP+esc(a.cat||"");$("da").innerHTML=fa(a.about||a.desc);$("iu").textContent=a.updated?new Date(a.updated+"T00:00:00").toLocaleDateString("id-ID",{year:"numeric",month:"short",day:"numeric"}):"—";$("iv").textContent=a.version||"—";$("io").textContent=a.minOs||"—";$("is").textContent=a.size||"—";$("du").href=a.url||"#";$("du").dataset.id=a.id;}
+function showAbout(a,push){if(!a)return;fill(a);document.title=(a.seoTitle||a.name+" - Informasi Aplikasi dan Unduh | Agen Aplikasi");if(!$("dlg").open)$("dlg").showModal();$("dlg").scrollTop=0;if(push&&location.pathname!=="/"+a.slug)history.pushState({aa:1},"","/"+a.slug);}
+function syncPath(){if($("dlg").open||!pathSlug())return;const a=byPath();if(a)showAbout(a,false)}
+/* tutup (tombol, Esc, klik latar): kembali ke URL sebelumnya, atau ke beranda bila halaman dibuka langsung */
+$("dlg").addEventListener("close",()=>{document.title=HT;if(!pathSlug())return;if(history.state&&history.state.aa)history.back();else history.replaceState(null,"","/")});
+/* tombol Back/Forward browser */
+addEventListener("popstate",()=>{const a=byPath();if(a)showAbout(a,false);else if(!pathSlug()&&$("dlg").open)$("dlg").close()});
 $("dx").onclick=()=>$("dlg").close();
 $("dx2").onclick=()=>$("dlg").close();
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
@@ -375,14 +387,15 @@ $("allbtn").addEventListener("click",e=>{e.preventDefault();cat="All";$("q").val
 $("q").addEventListener("input",()=>{limit=PAGE;render()});
 $("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");if(c){cat=c;limit=PAGE;chips();render()}});
 $("more").addEventListener("click",()=>{limit+=PAGE;render()});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=APPS.find(x=>x.id===b.getAttribute("data-a"));if(a){e.preventDefault();showAbout(a)}});
-const sortA=a=>a.sort((x,y)=>(x.name||"").localeCompare(y.name||""));
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=APPS.find(x=>x.id===b.getAttribute("data-a"));if(a){e.preventDefault();showAbout(a,true)}});
+const sortA=a=>assign(a.sort((x,y)=>(x.name||"").localeCompare(y.name||"")||String(x.id).localeCompare(String(y.id))).filter(a=>a.active!==false));
 function rest(){
  fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?pageSize=300&mask.fieldPaths=name&mask.fieldPaths=cat&mask.fieldPaths=desc&mask.fieldPaths=url&mask.fieldPaths=about&mask.fieldPaths=version&mask.fieldPaths=size&mask.fieldPaths=minOs&mask.fieldPaths=updated&mask.fieldPaths=icon").then(r=>r.json()).then(j=>{if(loaded||!j.documents)return;
   APPS=sortA(j.documents.map(d=>{const o={id:d.name.split("/").pop()};for(const k in d.fields){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue!==undefined?v.booleanValue:""}return o}));
   loaded=true;chips();render()}).catch(()=>{});}
 setTimeout(()=>{if(!loaded&&!APPS.length)rest()},4000);
 const apiP=fetch("/api/apps").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(Array.isArray(j)&&j.length){APPS=sortA(j);loaded=true;LS.s("aa_apps2",APPS);chips();render();return true}return false});
+if($("dlg").dataset.slug&&!$("dlg").open){$("dlg").showModal();$("dlg").scrollTop=0}
 (async function boot(){
  try{
   const [cfg,fs]=await Promise.all([import("./firebase-config.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]);
