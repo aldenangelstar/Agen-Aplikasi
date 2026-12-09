@@ -5,6 +5,12 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/app/*", "/icon/*", "/sitemap.xml"]
+    // Worker menangani semua jalur (/slug aplikasi, /icon, /api, sitemap).
+    // Berkas statis berikut dilewati Worker supaya langsung dilayani dari aset (hemat kuota Worker).
+    "run_worker_first": [
+      "/*",
+      "!/*.png", "!/*.jpg", "!/*.jpeg", "!/*.webp", "!/*.ico", "!/*.svg",
+      "!/*.js", "!/*.css", "!/*.json", "!/*.txt", "!/*.html", "!/*.webmanifest"
+    ]
   }
 }
