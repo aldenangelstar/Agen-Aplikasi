@@ -9,6 +9,7 @@ const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\
 const json = o => JSON.stringify(o).replace(/</g, "\\u003c");
 const safe = u => (/^https?:\/\//i.test(u || "") ? u : "#");
 const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
+const hv = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
 
 async function getApps(ctx) {
@@ -34,6 +35,7 @@ async function getApps(ctx) {
       o[k] = v.stringValue !== undefined ? v.stringValue : v.integerValue !== undefined ? Number(v.integerValue) : "";
     }
     o.img = /^data:image\/(png|jpeg|webp|gif);base64,/.test(o.icon || "");
+    o.iv = o.img ? hv(o.icon) : "";
     o.emoji = o.img ? "" : String(o.icon || "");
     delete o.icon;
     return o;
@@ -47,11 +49,11 @@ async function getApps(ctx) {
     a.slug = s;
   });
 
-  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(apps), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } })));
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(apps), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } })));
   return apps;
 }
 
-const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}" alt="Ikon ${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
+const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}${a.iv ? "?v=" + a.iv : ""}" alt="Ikon ${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
 
 /* Kartu katalog baru: ikon, nama, tombol UNDUH (membuka modal; tanpa JavaScript menuju halaman /app/) */
 const card = (a, i) => `<article class="card"><div class="ico">${i < 6 ? iconHtml(a).replace('loading="lazy" ', "") : iconHtml(a)}</div><h3>${esc(a.name)}</h3><a class="btn" data-a="${esc(a.id)}" href="/app/${esc(a.slug)}">Unduh</a></article>`;
@@ -101,7 +103,7 @@ function appPage(a, apps) {
   const url = `${SITE}/app/${a.slug}`;
   const d = String(a.desc || a.about || "").replace(/\s+/g, " ").trim().slice(0, 155);
   const title = `Unduh ${a.name} – Agen Aplikasi`;
-  const image = a.img ? `${SITE}/icon/${a.id}` : `${SITE}/logo.png`;
+  const image = a.img ? `${SITE}/icon/${a.id}${a.iv ? "?v=" + a.iv : ""}` : `${SITE}/logo.png`;
   const info = [["Versi", a.version], ["Ukuran file", a.size], ["Android minimum", a.minOs], ["Diperbarui", a.updated], ["Sumber unduhan", host(a.url)]].filter(x => x[1]);
   const ld = {
     "@context": "https://schema.org",
@@ -136,10 +138,10 @@ function notFound() {
   return htmlResp(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Halaman tidak ditemukan – Agen Aplikasi</title></head><body style="background:#050505;color:#f4f1e8;font-family:system-ui;padding:40px 16px;text-align:center"><h1>Halaman tidak ditemukan</h1><p><a href="/" style="color:#e6b422">Kembali ke Agen Aplikasi</a></p></body></html>`, 404, "public, max-age=60");
 }
 
-async function iconResp(id, ctx) {
+async function iconResp(id, ctx, v) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return new Response("Not found", { status: 404 });
   const cache = caches.default;
-  const key = new Request("https://cache.local/icon-v1/" + id);
+  const key = new Request("https://cache.local/icon-v1/" + id + "/" + v);
   const hit = await cache.match(key);
   if (hit) return hit;
   const r = await fetch(`${API}/${id}?mask.fieldPaths=icon`);
@@ -150,7 +152,7 @@ async function iconResp(id, ctx) {
   const bin = atob(m[2]);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const res = new Response(bytes, { headers: { "Content-Type": m[1], "Cache-Control": "public, max-age=86400" } });
+  const res = new Response(bytes, { headers: { "Content-Type": m[1], "Cache-Control": v ? "public, max-age=31536000, immutable" : "public, max-age=300" } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
@@ -162,10 +164,10 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
     try {
       if (p === "/") return await home(request, env, ctx);
-      if (p.startsWith("/icon/")) return await iconResp(p.slice(6), ctx);
+      if (p.startsWith("/icon/")) return await iconResp(p.slice(6), ctx, /^[a-z0-9]{1,12}$/.test(url.searchParams.get("v") || "") ? url.searchParams.get("v") : "");
       if (p === "/api/apps") {
         const apps = await getApps(ctx);
-        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
       }
       if (p === "/sitemap.xml") {
         const apps = await getApps(ctx);
