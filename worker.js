@@ -172,7 +172,7 @@ export default {
       if (p === "/sitemap.xml") {
         const apps = await getApps(ctx);
         const urls = [`<url><loc>${SITE}/</loc></url>`].concat(apps.map(a => `<url><loc>${SITE}/app/${esc(a.slug)}</loc>${validDate(a.updated) ? `<lastmod>${a.updated}</lastmod>` : ""}</url>`));
-        return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+        return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("\n")}</urlset>`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
       if (p.startsWith("/app/")) {
         const slug = decodeURIComponent(p.slice(5)).replace(/\/$/, "");
