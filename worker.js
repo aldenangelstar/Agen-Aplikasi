@@ -1,8 +1,12 @@
 const PROJECT = "agen-aplikasi";
 const SITE = "https://agenaplikasi.site";
 const API = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/apps`;
-const FIELDS = ["name", "cat", "desc", "about", "version", "size", "minOs", "updated", "url", "icon"];
+const FIELDS = ["name", "cat", "desc", "about", "version", "size", "minOs", "updated", "url", "icon", "slug", "active", "seoTitle", "seoDesc"];
 const HOME_COUNT = 24;
+const HOME_TITLE = "Agen Aplikasi – Apk Gacor";
+
+/* Slug yang tidak boleh dipakai aplikasi (bentrok dengan endpoint/berkas sistem) */
+const RESERVED = new Set(["admin", "api", "app", "icon", "kategori", "sitemap", "sitemap-pages", "sitemap-apps", "sitemap-categories", "robots", "video-promo", "logo", "favicon", "apple-touch-icon", "manifest", "sw", "worker", "firebase-config", "assets", "index"]);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "app";
@@ -10,11 +14,13 @@ const json = o => JSON.stringify(o).replace(/</g, "\\u003c");
 const safe = u => (/^https?:\/\//i.test(u || "") ? u : "#");
 const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 const hv = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+const EM = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
+
+const GP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
 
 async function getApps(ctx) {
   const cache = caches.default;
-  const key = new Request("https://cache.local/apps-v1");
+  const key = new Request("https://cache.local/apps-v2");
   const hit = await cache.match(key);
   if (hit) return hit.json();
 
@@ -32,111 +38,160 @@ async function getApps(ctx) {
     const o = { id: d.name.split("/").pop() };
     for (const k in d.fields) {
       const v = d.fields[k];
-      o[k] = v.stringValue !== undefined ? v.stringValue : v.integerValue !== undefined ? Number(v.integerValue) : "";
+      o[k] = v.stringValue !== undefined ? v.stringValue : v.integerValue !== undefined ? Number(v.integerValue) : v.booleanValue !== undefined ? v.booleanValue : "";
     }
     o.img = /^data:image\/(png|jpeg|webp|gif);base64,/.test(o.icon || "");
     o.iv = o.img ? hv(o.icon) : "";
     o.emoji = o.img ? "" : String(o.icon || "");
     delete o.icon;
     return o;
-  }).filter(a => a.name).sort((x, y) => String(x.name).localeCompare(String(y.name)) || x.id.localeCompare(y.id));
+  })
+    /* aplikasi dengan active === false dianggap nonaktif: tidak tampil, tidak masuk sitemap, URL = 404 */
+    .filter(a => a.name && a.active !== false)
+    .sort((x, y) => String(x.name).localeCompare(String(y.name)) || x.id.localeCompare(y.id));
 
-  const seen = {};
-  apps.forEach(a => {
-    let s = slugify(a.name);
-    if (seen[s]) s += "-" + a.id.slice(0, 4).toLowerCase();
-    seen[s] = 1;
+  /* Slug: yang diisi admin (field "slug") didahulukan; sisanya dibuat dari nama. Harus unik. */
+  const seen = new Set(RESERVED);
+  const sfx = a => "-" + a.id.slice(0, 4).toLowerCase();
+  apps.forEach(a => { a._s = a.slug ? slugify(a.slug) : ""; });
+  [true, false].forEach(explicit => apps.forEach(a => {
+    if (!!a._s !== explicit) return;
+    let s = a._s || slugify(a.name);
+    if (seen.has(s)) s += sfx(a);
+    seen.add(s);
     a.slug = s;
-  });
+  }));
+  apps.forEach(a => { delete a._s; });
 
   ctx.waitUntil(cache.put(key, new Response(JSON.stringify(apps), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } })));
   return apps;
 }
 
 const iconHtml = a => a.img ? `<img src="/icon/${esc(a.id)}${a.iv ? "?v=" + a.iv : ""}" alt="Ikon ${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async">` : esc(a.emoji || "📱");
+const iconNow = a => iconHtml(a).replace('loading="lazy" ', "");
+const iconUrl = a => a.img ? `${SITE}/icon/${a.id}${a.iv ? "?v=" + a.iv : ""}` : `${SITE}/logo.png`;
 
-/* Kartu katalog baru: ikon, nama, tombol UNDUH (membuka modal; tanpa JavaScript menuju halaman /app/) */
-const card = (a, i) => `<article class="card"><div class="ico">${i < 6 ? iconHtml(a).replace('loading="lazy" ', "") : iconHtml(a)}</div><h3>${esc(a.name)}</h3><a class="btn" data-a="${esc(a.id)}" href="/app/${esc(a.slug)}">Unduh</a></article>`;
+/* Kartu katalog: tautan asli ke /slug. Dengan JavaScript, klik membuka popup dan URL berubah (pushState). */
+const card = (a, i) => `<article class="card"><div class="ico">${i < 6 ? iconNow(a) : iconHtml(a)}</div><h3>${esc(a.name)}</h3><a class="btn" data-a="${esc(a.id)}" href="/${esc(a.slug)}">Unduh</a></article>`;
 
+/* Sama dengan fungsi fa() di index.html agar isi popup dari server identik dengan popup di browser */
 const fa = t => {
   let h = "", ul = false;
   String(t || "").split("\n").forEach(l => {
     l = l.trim();
     const m = l.match(/^[*\-•]\s+(.*)$/);
-    if (m) { if (!ul) { h += "<ul>"; ul = true; } h += `<li>${esc(m[1])}</li>`; return; }
+    if (m) { if (!ul) { h += "<ul>"; ul = true; } h += `<li>${esc(m[1].replace(EM, "").trim())}</li>`; return; }
     if (ul) { h += "</ul>"; ul = false; }
-    if (l) h += `<p>${esc(l)}</p>`;
+    if (!l) { h += '<div class="sp"></div>'; return; }
+    const hc = l.replace(EM, "").replace(/[:：]\s*$/, "").trim();
+    if (/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)) { h += '<h3 class="ft">Fitur dan Keunggulan</h3>'; return; }
+    h += `<div>${esc(l)}</div>`;
   });
   if (ul) h += "</ul>";
   return h;
 };
 
-function htmlResp(body, status = 200, cc = "public, max-age=300") {
+const fmtDate = d => validDate(d) ? new Date(d + "T00:00:00Z").toLocaleDateString("id-ID", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "—";
+
+function htmlResp(body, status = 200, cc = "public, max-age=60") {
   return new Response(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": cc } });
 }
 
-async function home(request, env, ctx) {
-  const res = await env.ASSETS.fetch(request);
-  let apps;
-  try { apps = await getApps(ctx); } catch (e) { return res; }
-  if (!apps.length) return res;
+/* Ambil index.html dari aset statis (tanpa header kondisional agar body selalu ada) */
+async function homeAsset(request, env) {
+  const h = new Headers(request.headers);
+  h.delete("if-none-match"); h.delete("if-modified-since"); h.delete("range");
+  return env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET", headers: h }));
+}
 
-  /* WebSite dan Organization sudah ada di index.html; di sini hanya daftar aplikasi */
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "ItemList", "name": "Daftar Aplikasi", "numberOfItems": apps.length,
-    "itemListElement": apps.map((a, i) => ({ "@type": "ListItem", "position": i + 1, "url": `${SITE}/app/${a.slug}`, "name": a.name }))
-  };
-
-  const out = new HTMLRewriter()
-    .on("#grid", { element(e) { e.setInnerContent(apps.slice(0, HOME_COUNT).map(card).join(""), { html: true }); } })
-    .on("head", { element(e) { e.append(`<script type="application/ld+json">${json(ld)}</script>`, { html: true }); } })
-    .transform(res);
-
+function finish(out) {
   const r = new Response(out.body, out);
   r.headers.delete("ETag");
   r.headers.set("Cache-Control", "public, max-age=60");
   return r;
 }
 
-function appPage(a, apps) {
-  const url = `${SITE}/app/${a.slug}`;
-  const d = String(a.desc || a.about || "").replace(/\s+/g, " ").trim().slice(0, 155);
-  const title = `Unduh ${a.name} – Agen Aplikasi`;
-  const image = a.img ? `${SITE}/icon/${a.id}${a.iv ? "?v=" + a.iv : ""}` : `${SITE}/logo.png`;
-  const info = [["Versi", a.version], ["Ukuran file", a.size], ["Android minimum", a.minOs], ["Diperbarui", a.updated], ["Sumber unduhan", host(a.url)]].filter(x => x[1]);
+async function home(request, env, ctx) {
+  const res = await homeAsset(request, env);
+  let apps;
+  try { apps = await getApps(ctx); } catch (e) { return res; }
+  if (!apps.length) return res;
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "ItemList", "name": "Daftar Aplikasi", "numberOfItems": apps.length,
+    "itemListElement": apps.map((a, i) => ({ "@type": "ListItem", "position": i + 1, "url": `${SITE}/${a.slug}`, "name": a.name }))
+  };
+
+  return finish(new HTMLRewriter()
+    .on("#grid", { element(e) { e.setInnerContent(apps.slice(0, HOME_COUNT).map(card).join(""), { html: true }); } })
+    .on("head", { element(e) { e.append(`<script type="application/ld+json">${json(ld)}</script>`, { html: true }); } })
+    .transform(res));
+}
+
+/* Halaman /slug: tampilan sama dengan beranda (katalog di belakang), popup aplikasi sudah terisi di HTML dan dibuka oleh JavaScript. */
+async function appPage(request, env, apps, a) {
+  const res = await homeAsset(request, env);
+  const url = `${SITE}/${a.slug}`;
+  const title = (a.seoTitle || `${a.name} - Informasi Aplikasi dan Unduh | Agen Aplikasi`).slice(0, 120);
+  const d = (a.seoDesc || `Temukan informasi ${a.name} di Agen Aplikasi, termasuk deskripsi, fitur, versi terbaru, ukuran file, persyaratan Android, dan informasi unduhan.`).replace(/\s+/g, " ").trim().slice(0, 300);
+  const image = iconUrl(a);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "SoftwareApplication", "name": a.name, "description": d, "url": url, "image": image,
-        "applicationCategory": "MobileApplication", "operatingSystem": "Android" + (a.minOs ? " " + a.minOs : ""),
+      { "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": d, "inLanguage": "id-ID",
+        "isPartOf": { "@id": SITE + "/#website" }, "breadcrumb": { "@id": url + "#breadcrumb" }, "primaryImageOfPage": image },
+      { "@type": "SoftwareApplication", "name": a.name, "description": String(a.desc || a.about || d).replace(/\s+/g, " ").trim().slice(0, 300), "url": url, "image": image,
+        "applicationCategory": /game/i.test(a.cat || "") ? "GameApplication" : "MobileApplication",
+        "operatingSystem": "Android" + (a.minOs ? " " + a.minOs : ""),
         ...(a.version ? { "softwareVersion": a.version } : {}), ...(a.size ? { "fileSize": a.size } : {}),
-        ...(validDate(a.updated) ? { "dateModified": a.updated } : {}), "inLanguage": "id" },
-      { "@type": "BreadcrumbList", "itemListElement": [
+        ...(validDate(a.updated) ? { "dateModified": a.updated } : {}), "inLanguage": "id-ID" },
+      { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Agen Aplikasi", "item": SITE + "/" },
         { "@type": "ListItem", "position": 2, "name": a.name, "item": url } ] }
     ]
   };
-  return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(d)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>:root{color-scheme:dark}body{margin:0;background:#050505;color:#f4f1e8;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}.w{max-width:720px;margin:0 auto;padding:20px 16px 48px}a{color:#e6b422}.top{display:flex;gap:14px;align-items:center;margin:16px 0}.ico{width:72px;height:72px;border-radius:16px;overflow:hidden;background:#1a1607;display:grid;place-items:center;font-size:34px;flex:none}.ico img{width:100%;height:100%;object-fit:cover}h1{font-size:1.5rem;margin:0;line-height:1.2}.cat{color:#a7a79f;font-size:.9rem}h2{font-size:1.05rem;color:#e6b422}.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.info div{background:#1a1607;border-radius:10px;padding:8px 10px;font-size:.9rem}.info small{display:block;color:#a7a79f;font-size:.75rem}.btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:#0a0a0a;margin:20px 0}.btn.alt{background:transparent;border:1px solid #e6b422;color:#e6b422}p,li{color:#c9c9c0}.f{margin-top:32px;color:#a7a79f;font-size:.8rem;border-top:1px solid #2e2711;padding-top:14px}</style>
-<script type="application/ld+json">${json(ld)}</script></head><body><div class="w">
-<nav aria-label="Breadcrumb"><a href="/">Agen Aplikasi</a> › ${esc(a.name)}</nav>
-<div class="top"><div class="ico">${iconHtml(a).replace('loading="lazy" ', "")}</div><div><h1>${esc(a.name)}</h1><div class="cat">${esc(a.cat)}</div></div></div>
-<a class="btn" href="${esc(safe(a.url))}" target="_blank" rel="noopener noreferrer">Unduh Sekarang</a>
-<h2>Tentang aplikasi ini</h2>${fa(a.about || a.desc)}
-${info.length ? `<div class="info">${info.map(x => `<div><small>${esc(x[0])}</small>${esc(x[1])}</div>`).join("")}</div>` : ""}
-<a class="btn alt" href="/#katalog">Jelajahi Semua Aplikasi</a>
-<p><a href="/">← Kembali ke beranda Agen Aplikasi</a></p>
-<div class="f">Agen Aplikasi adalah direktori pihak ketiga yang independen dan tidak berafiliasi dengan pengembang aplikasi mana pun. Tombol unduh mengarah ke sumber pihak ketiga; periksa file sebelum memasangnya. Semua merek dagang dan hak cipta adalah milik pemiliknya masing-masing.</div>
-</div></body></html>`;
+  const meta = (sel, attr, val) => ({ sel, attr, val });
+  const metas = [
+    meta('meta[name="description"]', "content", d),
+    meta('link[rel="canonical"]', "href", url),
+    meta('meta[property="og:title"]', "content", title),
+    meta('meta[property="og:description"]', "content", d),
+    meta('meta[property="og:url"]', "content", url),
+    meta('meta[property="og:image"]', "content", image),
+    meta('meta[property="og:image:alt"]', "content", "Ikon " + a.name),
+    meta('meta[name="twitter:title"]', "content", title),
+    meta('meta[name="twitter:description"]', "content", d),
+    meta('meta[name="twitter:image"]', "content", image)
+  ];
+  const grid = apps.slice(0, HOME_COUNT).map(card).join("");
+  const set = (sel, fn) => ({ sel, fn });
+  const rw = new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(title); } })
+    .on("#grid", { element(e) { e.setInnerContent(grid, { html: true }); } })
+    .on("dialog#dlg", { element(e) { e.setAttribute("data-slug", a.slug); e.setAttribute("data-ht", HOME_TITLE); } })
+    .on("#di", { element(e) { e.setInnerContent(iconNow(a), { html: true }); } })
+    .on("#dt", { element(e) { e.setInnerContent(a.name); } })
+    .on("#dc", { element(e) { e.setInnerContent(GP + esc(a.cat || ""), { html: true }); } })
+    .on("#da", { element(e) { e.setInnerContent(fa(a.about || a.desc), { html: true }); } })
+    .on("#iu", { element(e) { e.setInnerContent(fmtDate(a.updated)); } })
+    .on("#iv", { element(e) { e.setInnerContent(a.version || "—"); } })
+    .on("#io", { element(e) { e.setInnerContent(a.minOs || "—"); } })
+    .on("#is", { element(e) { e.setInnerContent(a.size || "—"); } })
+    .on("#du", { element(e) { e.setAttribute("href", safe(a.url)); e.setAttribute("data-id", a.id); } })
+    .on("head", { element(e) {
+      e.append(`<script type="application/ld+json">${json(ld)}</script><noscript><style>#dlg{display:block!important;position:static;margin:16px auto}</style></noscript>`, { html: true });
+    } });
+  metas.forEach(m => rw.on(m.sel, { element(e) { e.setAttribute(m.attr, m.val); } }));
+  return finish(rw.transform(res));
 }
 
 function notFound() {
-  return htmlResp(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Halaman tidak ditemukan – Agen Aplikasi</title></head><body style="background:#050505;color:#f4f1e8;font-family:system-ui;padding:40px 16px;text-align:center"><h1>Halaman tidak ditemukan</h1><p><a href="/" style="color:#e6b422">Kembali ke Agen Aplikasi</a></p></body></html>`, 404, "public, max-age=60");
+  return htmlResp(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Halaman tidak ditemukan – Agen Aplikasi</title></head><body style="background:#050505;color:#f4f1e8;font-family:system-ui;padding:40px 16px;text-align:center"><h1>Halaman tidak ditemukan</h1><p><a href="/" style="color:#e6b422">Kembali ke Agen Aplikasi</a></p></body></html>`, 404);
 }
+
+const redirect = to => new Response(null, { status: 301, headers: { "Location": to, "Cache-Control": "public, max-age=300" } });
+const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>${body}`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
 
 async function iconResp(id, ctx, v) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return new Response("Not found", { status: 404 });
@@ -162,28 +217,56 @@ export default {
     const url = new URL(request.url);
     const p = url.pathname;
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
+
+    let seg = "";
+    try { seg = decodeURIComponent(p).replace(/^\/+|\/+$/g, ""); } catch (e) { return notFound(); }
+    const single = seg && !seg.includes("/") && !seg.includes(".");
+
     try {
       if (p === "/") return await home(request, env, ctx);
       if (p.startsWith("/icon/")) return await iconResp(p.slice(6), ctx, /^[a-z0-9]{1,12}$/.test(url.searchParams.get("v") || "") ? url.searchParams.get("v") : "");
+
       if (p === "/api/apps") {
         const apps = await getApps(ctx);
-        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, slug: a.slug, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
       }
+
+      /* Sitemap dinamis: indeks + halaman + aplikasi */
       if (p === "/sitemap.xml") {
-        const apps = await getApps(ctx);
-        const urls = [`<url><loc>${SITE}/</loc></url>`].concat(apps.map(a => `<url><loc>${SITE}/app/${esc(a.slug)}</loc>${validDate(a.updated) ? `<lastmod>${a.updated}</lastmod>` : ""}</url>`));
-        return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("\n")}</urlset>`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+        return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${SITE}/sitemap-pages.xml</loc></sitemap><sitemap><loc>${SITE}/sitemap-apps.xml</loc></sitemap></sitemapindex>`);
       }
-      if (p.startsWith("/app/")) {
-        const slug = decodeURIComponent(p.slice(5)).replace(/\/$/, "");
+      if (p === "/sitemap-pages.xml") {
+        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>`);
+      }
+      if (p === "/sitemap-apps.xml") {
         const apps = await getApps(ctx);
-        const a = apps.find(x => x.slug === slug);
-        return a ? htmlResp(appPage(a, apps)) : notFound();
+        const urls = apps.map(a => `<url><loc>${SITE}/${esc(a.slug)}</loc>${validDate(a.updated) ? `<lastmod>${a.updated}</lastmod>` : ""}${a.img ? `<image:image><image:loc>${esc(iconUrl(a))}</image:loc><image:title>${esc(a.name)}</image:title></image:image>` : ""}</url>`);
+        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.join("")}</urlset>`);
+      }
+
+      /* URL lama /app/slug diarahkan permanen ke /slug */
+      if (p.startsWith("/app/")) {
+        const apps = await getApps(ctx);
+        const a = apps.find(x => x.slug === seg.slice(4).toLowerCase());
+        return a ? redirect("/" + a.slug) : notFound();
+      }
+
+      /* URL aplikasi: /slug */
+      if (single && !RESERVED.has(seg.toLowerCase())) {
+        const apps = await getApps(ctx);
+        const a = apps.find(x => x.slug === seg.toLowerCase());
+        if (a) {
+          if (p !== "/" + a.slug) return redirect("/" + a.slug + url.search);
+          return await appPage(request, env, apps, a);
+        }
       }
     } catch (e) {
       if (p === "/") return env.ASSETS.fetch(request);
       return new Response("Layanan sementara tidak tersedia", { status: 503, headers: { "Retry-After": "60" } });
     }
-    return env.ASSETS.fetch(request);
+
+    const r = await env.ASSETS.fetch(request);
+    if (r.status === 404 && single) return notFound();
+    return r;
   }
 };
