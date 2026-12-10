@@ -4,6 +4,7 @@ const API = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(
 const FIELDS = ["name", "cat", "desc", "about", "version", "size", "minOs", "updated", "url", "icon", "slug", "active", "seoTitle", "seoDesc"];
 const HOME_COUNT = 24;
 const HOME_TITLE = "Agen Aplikasi – Apk Gacor";
+const APPS_KEY = "https://cache.local/apps-v2";
 
 /* Slug yang tidak boleh dipakai aplikasi (bentrok dengan endpoint/berkas sistem) */
 const RESERVED = new Set(["admin", "api", "app", "icon", "kategori", "sitemap", "sitemap-pages", "sitemap-apps", "sitemap-categories", "robots", "video-promo", "logo", "favicon", "apple-touch-icon", "manifest", "sw", "worker", "firebase-config", "assets", "index"]);
@@ -20,7 +21,7 @@ const GP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M1
 
 async function getApps(ctx) {
   const cache = caches.default;
-  const key = new Request("https://cache.local/apps-v2");
+  const key = new Request(APPS_KEY);
   const hit = await cache.match(key);
   if (hit) return hit.json();
 
@@ -193,6 +194,25 @@ function notFound() {
 const redirect = to => new Response(null, { status: 301, headers: { "Location": to, "Cache-Control": "public, max-age=300" } });
 const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>${body}`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
 
+/* Invalidasi cache: hanya untuk admin. Token login Firebase diteruskan ke Firestore REST; aturan Firestore
+   hanya mengizinkan admin menulis settings/site, jadi pemanggil non-admin ditolak di sini sebelum cache disentuh.
+   Catatan: Cache API bersifat per lokasi data center, jadi yang dihapus hanya cache lokasi yang melayani permintaan ini.
+   Lokasi lain menyegarkan sendiri paling lama 60 detik (TTL). */
+async function purge(request) {
+  const h = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+  const m = (request.headers.get("Authorization") || "").match(/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/);
+  const origin = request.headers.get("Origin");
+  if (!m || (origin && origin !== SITE)) return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: h });
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/settings/site?updateMask.fieldPaths=cachePurgedAt`, {
+    method: "PATCH",
+    headers: { "Authorization": "Bearer " + m[1], "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: { cachePurgedAt: { integerValue: String(Date.now()) } } })
+  });
+  if (!r.ok) return new Response(JSON.stringify({ ok: false, error: "forbidden" }), { status: 403, headers: h });
+  await caches.default.delete(new Request(APPS_KEY));
+  return new Response(JSON.stringify({ ok: true, scope: "this-datacenter", maxStaleSeconds: 60 }), { headers: h });
+}
+
 async function iconResp(id, ctx, v) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return new Response("Not found", { status: 404 });
   const cache = caches.default;
@@ -216,6 +236,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const p = url.pathname;
+    if (p === "/api/purge") {
+      if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "POST" } });
+      try { return await purge(request); } catch (e) { return new Response(JSON.stringify({ ok: false, error: "failed" }), { status: 502, headers: { "Content-Type": "application/json" } }); }
+    }
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
 
     let seg = "";
