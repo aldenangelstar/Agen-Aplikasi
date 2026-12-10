@@ -3,7 +3,7 @@ const SITE = "https://agenaplikasi.site";
 const API = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/apps`;
 const FIELDS = ["name", "cat", "desc", "about", "version", "size", "minOs", "updated", "url", "icon", "slug", "active", "seoTitle", "seoDesc"];
 const HOME_COUNT = 24;
-const HOME_TITLE = "Agen Aplikasi – Apk Gacor";
+const HOME_TITLE = "Agen Aplikasi – Download Apk";
 const APPS_KEY = "https://cache.local/apps-v2";
 
 /* Slug yang tidak boleh dipakai aplikasi (bentrok dengan endpoint/berkas sistem) */
