@@ -6,19 +6,19 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Agen Aplikasi">
-<meta property="og:title" content="Agen Aplikasi – Download Apk">
-<meta property="og:description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan.">
+<meta property="og:title" content="Agen Aplikasi">
+<meta property="og:description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.">
 <meta property="og:url" content="https://agenaplikasi.site/">
 <meta property="og:image" content="https://agenaplikasi.site/logo.png">
 <meta property="og:image:alt" content="Logo Agen Aplikasi">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Agen Aplikasi – Download Apk">
-<meta name="twitter:description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan.">
+<meta name="twitter:title" content="Agen Aplikasi">
+<meta name="twitter:description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.">
 <meta name="twitter:image" content="https://agenaplikasi.site/logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agen Aplikasi – Download Apk</title>
-<meta name="description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://agenaplikasi.site/#website","url":"https://agenaplikasi.site/","name":"Agen Aplikasi","description":"Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan.","inLanguage":"id-ID","publisher":{"@id":"https://agenaplikasi.site/#org"}},{"@type":"Organization","@id":"https://agenaplikasi.site/#org","name":"Agen Aplikasi","url":"https://agenaplikasi.site/","logo":"https://agenaplikasi.site/logo.png","sameAs":["https://t.me/agenaplikasi","https://t.me/komunitaspemain"]}]}</script>
+<title>Agen Aplikasi</title>
+<meta name="description" content="Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://agenaplikasi.site/#website","url":"https://agenaplikasi.site/","name":"Agen Aplikasi","description":"Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.","inLanguage":"id-ID","publisher":{"@id":"https://agenaplikasi.site/#org"}},{"@type":"Organization","@id":"https://agenaplikasi.site/#org","name":"Agen Aplikasi","url":"https://agenaplikasi.site/","logo":"https://agenaplikasi.site/logo.png","sameAs":["https://t.me/agenaplikasi","https://t.me/komunitaspemain"]}]}</script>
 <style>
 :root{--bg:#050505;--surface:#111111;--ink:#f4f1e8;--muted:#a7a79f;--line:#2e2711;--accent:#e6b422;--accent-ink:#0a0a0a;--chip:#1a1607;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -120,6 +120,22 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 #dlg .row{margin-top:18px}
 #dlg .row .btn{padding:12px 8px;font-weight:900;text-transform:uppercase;border-radius:12px;letter-spacing:.04em}
 #dlg .row .btn.alt{background:#000;border-color:var(--accent);color:var(--accent)}
+
+/* Kartu informasi bergeser pada halaman utama */
+.feature-slider{position:relative;min-height:220px;margin:20px 0 24px;padding:30px 24px 48px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#302508 0,transparent 48%),linear-gradient(135deg,#111 0%,#090909 100%);box-shadow:0 0 28px rgba(230,180,34,.12)}
+.feature-slide{display:none;max-width:620px}
+.feature-slide.is-active{display:block;animation:featureIn .35s ease both}
+.feature-kicker{display:inline-flex;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#f6d365,#e6b422);color:#090909;font-size:.78rem;font-weight:800}
+.feature-slide h2{margin:0 0 10px;font-size:clamp(1.35rem,5vw,2rem);line-height:1.2;font-weight:900;letter-spacing:-.025em}
+.feature-slide h2 em{font-style:normal;color:#f0c43b}
+.feature-slide p{margin:0;color:var(--muted);font-size:.95rem;max-width:520px}
+.feature-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.feature-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer}
+.feature-dots button[aria-pressed=true]{background:var(--accent);transform:scale(1.12)}
+@keyframes featureIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.stats{margin-top:16px}
+@media(min-width:700px){.feature-slider{min-height:250px;padding:42px 40px 54px}.feature-slide p{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){.feature-slide.is-active{animation:none}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -138,16 +154,16 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     <img class="logo" id="lg" src="logo.png" alt="Logo Agen Aplikasi" width="40" height="40">
     <div>
       <h1 id="sn">Agen Aplikasi</h1>
-      <p class="sub" id="st"><span>Temukan aplikasi dan game terbaru.</span></p>
+      <p class="sub" id="st"><span>Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.</span></p>
     </div>
   </header>
 
   <div class="tools" id="kategori">
-    <input type="search" id="q" placeholder="Cari aplikasi atau game" aria-label="Cari aplikasi atau game">
+    <input type="search" id="q" placeholder="Cari aplikasi dan game" aria-label="Cari aplikasi dan game">
     <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
   </div>
 
-  <div class="meta"><h2 class="sec" id="katalog">Katalog Aplikasi</h2></div>
+  <div class="meta"><h2 class="sec" id="katalog">Aplikasi dan Game</h2></div>
   <div class="grid" id="grid">
     <article class="card sk" aria-hidden="true"><div class="ico"></div><div class="l"></div><div class="l" style="height:30px;width:100%"></div></article>
     <article class="card sk" aria-hidden="true"><div class="ico"></div><div class="l"></div><div class="l" style="height:30px;width:100%"></div></article>
@@ -156,16 +172,43 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   <div class="more"><button class="btn alt" id="more" hidden>Muat lebih banyak</button></div>
   <p class="empty" id="empty" hidden>Tidak ada hasil. Coba kata kunci atau kategori lain.</p>
 
-  <div class="allbox"><a class="btn" id="allbtn" href="#katalog">Aplikasi yang Tersedia</a></div>
+  <div class="allbox"><a class="btn" id="allbtn" href="#katalog">Semua Aplikasi yang Tersedia</a></div>
 
-  <div class="vid"><iframe data-src="video-promo" title="Video Agen Aplikasi" allow="autoplay" loading="lazy"></iframe></div>
+  <section class="feature-slider" aria-label="Informasi Agen Aplikasi">
+    <article class="feature-slide is-active">
+      <span class="feature-kicker">Kenali agen aplikasi</span>
+      <h2>Semua aplikasi dan game <em>dalam satu tempat</em></h2>
+      <p>Tak perlu cari link ke mana - mana lagi. Buka, pilih, unduh, lalu langsung main.</p>
+    </article>
+    <article class="feature-slide">
+      <span class="feature-kicker">Koleksi pilihan</span>
+      <h2>Temukan aplikasi dan game <em>pilihan</em></h2>
+      <p>Jelajahi katalog berdasarkan kategori dan temukan aplikasi yang sesuai kebutuhan.</p>
+    </article>
+    <article class="feature-slide">
+      <span class="feature-kicker">Informasi aplikasi</span>
+      <h2>Kenali detail sebelum <em>mengunduh</em></h2>
+      <p>Baca deskripsi, fitur, versi, ukuran file, dan persyaratan Android pada halaman informasi.</p>
+    </article>
+    <article class="feature-slide">
+      <span class="feature-kicker">Pembaruan berkala</span>
+      <h2>Informasi koleksi yang <em>selalu diperbarui</em></h2>
+      <p>Periksa informasi aplikasi dan game untuk mengetahui pembaruan yang tersedia.</p>
+    </article>
+    <div class="feature-dots" role="group" aria-label="Pilih informasi">
+      <button type="button" aria-label="Informasi 1" aria-pressed="true"></button>
+      <button type="button" aria-label="Informasi 2" aria-pressed="false"></button>
+      <button type="button" aria-label="Informasi 3" aria-pressed="false"></button>
+      <button type="button" aria-label="Informasi 4" aria-pressed="false"></button>
+    </div>
+  </section>
 
   <section class="box" id="kepercayaan">
-    <h2 id="sr">Ulasan Pengguna</h2>
+    <h2 id="sr">Ulasan Aplikasi dan Game</h2>
     <div class="stars" id="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs><path fill="url(#hs)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
-    <p id="srp">Agen Aplikasi terus mengembangkan direktori aplikasi dan game dengan memperhatikan informasi, masukan, serta pengalaman komunitas untuk memberikan pengalaman pencarian yang lebih baik. Rating dan ulasan akan ditampilkan setelah feedback pengguna terkumpul.</p>
+    <p id="srp">Agen Aplikasi menyajikan ulasan aplikasi dan game berdasarkan riset dan penelusuran informasi dari berbagai sumber yang relevan. Setiap ulasan disusun dengan mempertimbangkan informasi mengenai fitur, fungsi, keunggulan, serta karakteristik masing-masing aplikasi dan game. Kami juga terbuka terhadap masukan, pendapat, dan pengalaman pengguna dari komunitas sebagai bahan pertimbangan untuk melengkapi dan meningkatkan kualitas informasi. Dengan demikian, pengunjung dapat memperoleh gambaran yang lebih jelas sebelum mengunduh aplikasi atau game sesuai kebutuhan.</p>
     <div class="stats">
-      <div><b id="snum">70K+</b><small id="slbl">Pengguna Aktif</small></div>
+      <div><b id="snum">37.252</b><small id="slbl">Member Komunitas</small></div>
     </div>
     <a class="btn alt" href="#komunitas">Sampaikan Masukan</a>
   </section>
@@ -184,11 +227,11 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 
   <section class="box" id="komunitas">
     <h2 id="sk">Bergabung dengan Komunitas</h2>
-    <p id="skp">Komunitas kami digunakan untuk berbagi informasi, pembaruan, dan diskusi seputar aplikasi serta game.</p>
+    <p id="skp">Terhubung bersama komunitas untuk berbagi pengalaman, memberikan ulasan, bertukar informasi, dan menemukan rekomendasi aplikasi serta game menarik. Nikmati kesempatan untuk berdiskusi, menyampaikan saran, membantu pengguna lain, dan mengikuti informasi terbaru bersama anggota komunitas. Setiap kontribusi anda turut membangun lingkungan berbagi informasi yang lebih aktif, informatif, dan bermanfaat.</p>
     <div class="join"><a class="btn alt" id="jg" href="#" target="_blank" rel="noopener noreferrer" hidden>Grup</a><a class="btn" id="jc" href="#" target="_blank" rel="noopener noreferrer" hidden>Saluran</a></div>
   </section>
 
-  <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Direktori aplikasi dan game pilihan, lengkap dengan ulasan independen, rekomendasi, dan link unduhan untuk membantu Anda menemukan hiburan digital. Jelajahi sekarang dan temukan aplikasi gratis!</p></div></div><p id="fd"><strong>Disclaimer:</strong> Agen Aplikasi adalah direktori pihak ketiga yang independen. Kami tidak berafiliasi, didukung, atau bermitra dengan pengembang aplikasi atau game mana pun yang tercantum di situs ini. Semua merek dagang, logo, dan hak cipta adalah milik pemiliknya masing-masing. Kami hanya menyediakan ulasan informatif dan link ke sumber unduhan pihak ketiga sebagai referensi.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
+  <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Agen Aplikasi menyediakan berbagai pilihan aplikasi dan game dengan informasi lengkap, ulasan komunitas, rekomendasi, serta tautan unduh dari sumber terpercaya untuk membantu anda menemukan aplikasi sesuai kebutuhan.</p></div></div><p id="fd"><strong>Disclaimer:</strong> Agen Aplikasi merupakan layanan penyedia informasi aplikasi dan game, ulasan komunitas, serta tautan unduh dari sumber pihak ketiga. Kami tidak berafiliasi dengan pengembang maupun pemilik aplikasi yang tercantum. Seluruh merek dan hak cipta tetap menjadi milik masing-masing pemiliknya. Pengguna bertanggung jawab untuk memeriksa keamanan dan ketentuan aplikasi sebelum mengunduh atau menginstalnya.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
 
   <dialog id="dlg" aria-labelledby="dt">
     <button class="x" id="dx2" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -252,46 +295,70 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     </div>
     <div class="isec" id="i-privacy" hidden>
       <h2>Kebijakan Privasi</h2>
-      <p>Terakhir diperbarui: Desember 2026</p>
-      <p>Kebijakan ini menjelaskan bagaimana Agen Aplikasi menangani informasi saat Anda menggunakan situs ini. Dengan menggunakan situs, Anda menyetujui kebijakan ini.</p>
-      <h3>1. Data yang kami kumpulkan</h3>
-      <p>Anda tidak perlu membuat akun. Kami memakai Google Analytics melalui Firebase untuk mengumpulkan data penggunaan anonim, seperti halaman yang dibuka, jenis perangkat dan browser, perkiraan lokasi, dan asal kunjungan. Situs juga menghitung jumlah kunjungan dan klik tombol Unduh secara agregat. Kami tidak meminta atau menyimpan nama, nomor telepon, alamat email, atau data pembayaran Anda.</p>
-      <h3>2. Penyimpanan di perangkat Anda</h3>
-      <p>Untuk mempercepat pemuatan, browser Anda menyimpan salinan daftar aplikasi dan pengaturan situs di penyimpanan lokal. Data ini tidak berisi informasi pribadi dan dapat dihapus kapan saja lewat pengaturan browser.</p>
-      <h3>3. Cara kami menggunakan data</h3>
-      <p>Data dipakai hanya untuk memahami penggunaan situs, memperbaiki tampilan dan koleksi, serta menjaga situs tetap berjalan. Kami tidak menjual data Anda.</p>
-      <h3>4. Layanan pihak ketiga</h3>
-      <p>Situs memakai layanan Google (Firebase dan Google Analytics) dan memuat font dari Google Fonts, yang dapat memproses data teknis seperti alamat IP sesuai kebijakan privasi Google. Situs juga memuat link ke aplikasi, halaman unduh, dan Telegram milik pihak ketiga. Mereka memiliki kebijakan privasi sendiri, dan kami tidak bertanggung jawab atas praktik mereka.</p>
-      <h3>5. Penyimpanan dan keamanan</h3>
-      <p>Data analitik disimpan sesuai ketentuan layanan Google. Konten situs dikelola lewat panel admin yang dilindungi kata sandi pada hosting yang aman. Tidak ada sistem yang sepenuhnya bebas risiko, tetapi kami berupaya menjaga keamanannya. Jangan pernah membagikan kata sandi atau data pribadi kepada siapa pun yang mengaku mewakili Agen Aplikasi.</p>
-      <h3>6. Anak-anak</h3>
-      <p>Situs ini tidak ditujukan bagi anak di bawah umur. Orang tua atau wali sebaiknya mendampingi penggunaan internet oleh anak.</p>
-      <h3>7. Pilihan dan hak Anda</h3>
-      <p>Anda dapat memblokir analitik lewat pengaturan privasi browser atau pemblokir konten, dan menghapus data browser kapan saja. Untuk pertanyaan atau permintaan terkait data, hubungi kami melalui <a href="https://t.me/agenaplikasi" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
-      <h3>8. Perubahan kebijakan</h3>
-      <p>Kebijakan ini dapat diperbarui sewaktu-waktu. Tanggal pembaruan terbaru tercantum di bagian atas.</p>
+      <p>Terakhir diperbarui : Desember 2026</p>
+      <p>Kebijakan Privasi ini menjelaskan bagaimana Agen Aplikasi mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pengunjung saat mengakses situs kami. Kami berkomitmen untuk menjaga transparansi dalam pengelolaan data serta menghormati privasi setiap pengunjung.</p>
+      <h3>Data Yang Kami Kumpulkan</h3>
+      <p>Pengunjung tidak diwajibkan membuat akun atau memberikan informasi pribadi untuk menggunakan layanan kami. Namun, kami menggunakan google analytics melalui firebase untuk memahami aktivitas penggunaan situs secara umum.</p>
+      <p>Informasi yang dapat dikumpulkan meliputi :</p>
+      <ul>
+        <li>Halaman dan konten yang dikunjungi.</li>
+        <li>Jenis perangkat, sistem operasi, dan browser yang digunakan.</li>
+        <li>Perkiraan lokasi geografis berdasarkan informasi jaringan atau perangkat.</li>
+        <li>Sumber kunjungan dan aktivitas navigasi pengunjung.</li>
+        <li>Jumlah kunjungan serta interaksi dengan tombol unduhan secara agregat.</li>
+      </ul>
+      <p>Kami tidak secara langsung meminta nama lengkap, nomor telepon, alamat email, maupun informasi pembayaran untuk mengakses layanan utama situs.</p>
+      <h3>Penyimpanan Data di Perangkat</h3>
+      <p>Fitur daftar favorit menggunakan penyimpanan lokal browser untuk menyimpan pilihan aplikasi atau game pengunjung.</p>
+      <p>Data tersebut tersimpan di perangkat masing-masing dan tidak dikirimkan ke server Agen Aplikasi melalui fitur favorit. Menghapus data situs atau penyimpanan browser dapat mengakibatkan daftar favorit yang tersimpan ikut terhapus.</p>
+      <h3>Penggunaan Data</h3>
+      <ul>
+        <li>Memahami pola penggunaan dan aktivitas pengunjung.</li>
+        <li>Mengevaluasi serta meningkatkan kualitas layanan dan navigasi situs.</li>
+        <li>Mengembangkan koleksi aplikasi dan game agar lebih relevan dan bermanfaat.</li>
+        <li>Memantau jumlah kunjungan serta interaksi pengunjung.</li>
+        <li>Menjaga stabilitas dan meningkatkan pengalaman penggunaan situs.</li>
+      </ul>
+      <p>Kami tidak menjual informasi pengunjung kepada pihak lain. Data analitik digunakan sebagai bahan evaluasi dan pengembangan.</p>
+      <h3>Layanan dan Tautan Pihak Ketiga</h3>
+      <p>Agen Aplikasi menyediakan informasi dan tautan menuju aplikasi maupun layanan pihak ketiga. Ketika pengunjung mengakses tautan tersebut, mereka dapat diarahkan ke situs atau platform lain yang memiliki kebijakan privasi dan ketentuan penggunaan masing - masing.</p>
+      <p>Kami tidak memiliki kendali langsung atas pengumpulan data, pengelolaan informasi, maupun kebijakan privasi layanan pihak ketiga. Pengunjung disarankan membaca kebijakan privasi dari setiap layanan sebelum menggunakannya atau mengunduh aplikasi.</p>
+      <p>Pastikan pula bahwa pengunduhan dan penggunaan aplikasi sesuai dengan ketentuan hukum yang berlaku di wilayah masing - masing.</p>
+      <h3>Keamanan Informasi</h3>
+      <p>Kami berupaya menjaga pengelolaan situs dan informasi pengunjung melalui langkah - langkah yang sesuai dengan kebutuhan operasional layanan. Agen Aplikasi tidak pernah meminta kata sandi, kode verifikasi, informasi perbankan, atau data pribadi sensitif melalui pesan pribadi maupun pihak yang mengatasnamakan tim kami. Selalu waspada terhadap penipuan, tautan mencurigakan, dan pihak yang mengaku sebagai perwakilan resmi Agen Aplikasi.</p>
+      <h3>Perlindungan Anak di Bawah Umur</h3>
+      <p>Agen Aplikasi tidak secara khusus ditujukan kepada anak - anak. Penggunaan situs dan akses terhadap aplikasi maupun game yang tersedia harus disesuaikan dengan batas usia dan ketentuan masing - masing layanan.</p>
+      <p>Orang tua atau wali disarankan untuk mendampingi serta mengawasi aktivitas internet anak di bawah umur.</p>
+      <h3>Pilihan dan Hak Pengunjung</h3>
+      <p>Pengunjung dapat mengelola penggunaan data melalui beberapa cara, antara lain :</p>
+      <ul>
+        <li>Mengatur atau membatasi pengumpulan data analitik melalui pengaturan privasi browser dan perangkat.</li>
+        <li>Menggunakan pemblokir konten untuk membatasi layanan analitik tertentu.</li>
+        <li>Menghapus data situs, termasuk daftar favorit yang tersimpan di browser.</li>
+        <li>Menghubungi tim Agen Aplikasi melalui grup komunitas resmi telegram untuk menyampaikan pertanyaan atau permintaan terkait privasi.</li>
+      </ul>
+      <p>Perlu diketahui bahwa pembatasan analitik melalui browser atau perangkat tidak selalu menghentikan seluruh proses pengumpulan data oleh layanan pihak ketiga.</p>
+      <h3>Perubahan Kebijakan Privasi</h3>
+      <p>Agen Aplikasi dapat memperbarui Kebijakan Privasi ini sewaktu - waktu untuk menyesuaikan perubahan fitur, layanan, teknologi, maupun ketentuan yang berlaku. Setiap perubahan akan ditampilkan melalui halaman ini dengan pembaruan tanggal terakhir diperbarui. Pengunjung disarankan untuk memeriksa halaman ini secara berkala agar mengetahui informasi terbaru mengenai kebijakan privasi.</p>
     </div>
     <div class="isec" id="i-faq" hidden>
       <h2>Pertanyaan Umum</h2>
-      <details><summary>Apa itu Agen Aplikasi?</summary><p>Direktori link aplikasi dan game yang dikelompokkan per kategori, lengkap dengan pencarian dan informasi dasar tiap aplikasi.</p></details>
-      <details><summary>Bagaimana cara mencari aplikasi?</summary><p>Ketik nama aplikasi di kolom pencarian, atau pilih kategori di bawahnya.</p></details>
-      <details><summary>Bagaimana cara mengunduh aplikasi?</summary><p>Tekan Unduh pada aplikasi pilihan, baca informasinya di jendela yang muncul, lalu tekan Unduh lagi dan ikuti petunjuk dari penyedia unduhan. Lihat juga Panduan Unduh.</p></details>
-      <details><summary>Apakah semua aplikasi tersedia secara gratis?</summary><p>Menjelajahi situs ini gratis. Namun, masing-masing aplikasi bisa punya harga atau pembelian dalam aplikasi sendiri.</p></details>
-      <details><summary>Apakah Agen Aplikasi menyediakan file APK sendiri?</summary><p>Tidak. Kami hanya direktori dan mengarahkan Anda ke sumber unduhan pihak ketiga. Aplikasi dibuat dan dimiliki oleh pengembangnya masing-masing.</p></details>
-      <details><summary>Bagaimana cara memeriksa keamanan aplikasi?</summary><p>Kami tidak bisa menjamin keamanan aplikasi pihak ketiga. Unduh hanya dari sumber tepercaya, periksa izin yang diminta, dan pertimbangkan memindai file dengan aplikasi keamanan sebelum memasangnya.</p></details>
-      <details><summary>Mengapa tautan unduhan mengarah ke website lain?</summary><p>File aplikasi disediakan oleh pihak ketiga, bukan oleh kami.</p></details>
-      <details><summary>Bisakah dipasang di iPhone?</summary><p>Tidak. File APK hanya untuk perangkat Android.</p></details>
-      <details><summary>Mengapa harus mengizinkan instal dari sumber tidak dikenal?</summary><p>File APK dipasang di luar toko aplikasi resmi, sehingga Android meminta izin. Aktifkan hanya saat memasang, lalu matikan kembali.</p></details>
-      <details><summary>Aplikasi gagal terinstal, bagaimana?</summary><p>Pastikan unduhan lengkap, penyimpanan cukup, versi Android didukung, dan izin instal sudah diaktifkan. Lihat juga bagian “Jika gagal terinstal” di Panduan Instal.</p></details>
-      <details><summary>Bagaimana cara melaporkan tautan yang rusak?</summary><p>Beri tahu kami lewat <a href="https://t.me/agenaplikasi" target="_blank" rel="noopener noreferrer">channel Telegram</a> atau <a href="https://t.me/komunitaspemain" target="_blank" rel="noopener noreferrer">grup komunitas</a> agar bisa kami periksa dan perbarui.</p></details>
+      <details><summary>Apa itu Agen Aplikasi?</summary><p>Agen Aplikasi merupakan kumpulan tautan aplikasi dan game pilihan dari berbagai kategori. Kami menyediakan informasi pendukung seperti versi, ukuran file, deskripsi, ulasan, dan tautan unduhan yang diperbarui secara berkala untuk membantu pengguna menemukan aplikasi sesuai kebutuhan.</p></details>
+      <details><summary>Apakah Agen Aplikasi mendukung perangkat android?</summary><p>Ya, Agen Aplikasi menyediakan berbagai pilihan aplikasi dan game untuk perangkat android. Namun, kompatibilitas setiap aplikasi dapat berbeda tergantung versi android, spesifikasi perangkat, dan persyaratan dari pengembang. Periksa informasi pada setiap halaman aplikasi sebelum mengunduh.</p></details>
+      <details><summary>Apakah menggunakan Agen Aplikasi gratis tanpa iklan?</summary><p>Ya, pengunjung dapat menjelajahi dan menggunakan fitur secara gratis. Namun, beberapa aplikasi atau game pihak ketiga mungkin memiliki biaya berlangganan, pembelian dalam aplikasi, atau ketentuan pembayaran tersendiri.</p></details>
+      <details><summary>Seberapa sering koleksi aplikasi diperbarui?</summary><p>Kami berupaya memperbarui koleksi dan informasi aplikasi secara berkala, termasuk tautan unduhan, versi, dan deskripsi. Informasi terbaru serta pengumuman pembaruan juga dapat dibagikan melalui grup komunitas resmi kami.</p></details>
+      <details><summary>Apakah aplikasi yang tersedia aman?</summary><p>Kami berupaya menyajikan informasi dan tautan aplikasi dari sumber yang relevan. Namun, kami tidak dapat menjamin keamanan, keaslian, maupun kualitas seluruh aplikasi pihak ketiga. Utamakan mengunduh melalui toko aplikasi resmi apabila tersedia, periksa izin aplikasi, dan lakukan pemindaian keamanan sebelum instalasi.</p></details>
+      <details><summary>Mengapa android meminta izin instalasi dari sumber tidak dikenal?</summary><p>Android menerapkan pembatasan instalasi untuk file yang berasal dari luar toko aplikasi resmi. Jika diperlukan, perangkat mungkin meminta izin instalasi melalui pengaturan keamanan. Berikan izin hanya untuk sumber yang Anda percaya dan nonaktifkan kembali setelah proses instalasi selesai.</p></details>
+      <details><summary>Mengapa aplikasi gagal diinstal?</summary><p>Kegagalan instalasi dapat disebabkan oleh file unduhan yang tidak lengkap, ruang penyimpanan yang terbatas, versi android yang tidak kompatibel, atau masalah pada file aplikasi. Periksa kembali persyaratan perangkat, pastikan file telah diunduh dengan sempurna, dan ikuti panduan instalasi yang tersedia.</p></details>
+      <details><summary>Bagaimana jika tautan unduhan tidak dapat dibuka?</summary><p>Periksa koneksi internet dan coba buka kembali tautan menggunakan browser yang berbeda. Jika terdapat pembatasan jaringan, Anda dapat mencoba layanan WARP dari cloudflare melalui aplikasi 1.1.1.1 yang tersedia di play store dan app store. Apabila masalah masih terjadi, sampaikan kendala melalui grup komunitas resmi kami.</p></details>
+      <details><summary>Apakah ada batasan usia atau wilayah?</summary><p>Beberapa aplikasi dan game memiliki batasan usia, wilayah, atau persyaratan penggunaan tertentu. Pastikan Anda memenuhi ketentuan pengembang serta memahami peraturan hukum yang berlaku di wilayah Anda sebelum mengunduh dan menggunakan aplikasi.</p></details>
+      <details><summary>Bagaimana cara menghubungi tim Agen Aplikasi?</summary><p>Anda dapat bergabung melalui grup komunitas resmi yang kami sediakan. Di sana, pengunjung dapat menyampaikan pertanyaan, melaporkan kendala, berbagi pengalaman, serta berdiskusi dengan anggota komunitas lainnya.</p></details>
+      <details><summary>Mengapa halaman website tidak menampilkan daftar aplikasi?</summary><p>Halaman yang kosong atau daftar aplikasi yang tidak muncul dapat disebabkan oleh koneksi internet yang tidak stabil, gangguan browser, cache yang bermasalah, atau kendala pemuatan konten. Coba muat ulang halaman, bersihkan cache browser, atau gunakan jaringan internet yang berbeda.</p></details>
+      <details><summary>Apa saja jenis aplikasi dan game yang tersedia?</summary><p>Agen Aplikasi menyediakan direktori berbagai kategori aplikasi dan game, khususnya konten hiburan dan permainan interaktif. Setiap koleksi dilengkapi informasi pendukung, deskripsi, ulasan, serta tautan unduhan apabila tersedia. Pengunjung juga dapat memanfaatkan panduan unduh, panduan instalasi, dan komunitas untuk memperoleh informasi tambahan.</p></details>
     </div>
     <div class="isec" id="i-reviews" hidden>
-      <h2>Ulasan Pengguna</h2>
-      <p>Kami ingin tahu bagaimana pengalaman Anda memakai Agen Aplikasi. Penilaian dan ulasan akan ditampilkan di sini setelah feedback dari pengguna benar-benar terkumpul.</p>
-      <h3>Status saat ini</h3>
-      <p>Belum ada ulasan yang ditampilkan. Kami tidak memajang rating atau testimoni yang tidak berasal dari pengguna sungguhan.</p>
-      <h3>Cara memberi ulasan</h3>
-      <ul><li>Ceritakan pengalaman Anda memakai Agen Aplikasi di <a href="https://t.me/komunitaspemain" target="_blank" rel="noopener noreferrer">grup Telegram</a>.</li><li>Kirim saran dan laporan link bermasalah lewat <a href="https://t.me/agenaplikasi" target="_blank" rel="noopener noreferrer">channel Telegram</a>.</li><li>Sebutkan hal yang sudah membantu dan hal yang perlu kami perbaiki.</li></ul>
+      <h2>Ulasan</h2>
+      <p>Temukan informasi dan ulasan berbagai aplikasi serta game berdasarkan riset dan penelusuran informasi yang relevan. Kami juga mempertimbangkan masukan, pendapat, dan pengalaman komunitas untuk melengkapi informasi dan memberikan gambaran tambahan kepada pengunjung sebelum memilih aplikasi atau game. Bagikan pendapat dan pengalaman anda melalui komunitas untuk membantu pengguna lain memperoleh referensi serta mendukung pengembangan kualitas informasi.</p>
     </div>
     <div class="row"><button class="btn alt" id="ix">Tutup</button></div>
   </dialog>
@@ -410,6 +477,29 @@ if($("dlg").dataset.slug&&!$("dlg").open){$("dlg").showModal();$("dlg").scrollTo
    fs.setDoc(fs.doc(db,"stats","day-"+day),{visits:fs.increment(1)},{merge:true}).catch(()=>{});}
  }catch(e){rest();}
 })();
+})();
+</script>
+
+<script>
+(function(){
+  const root=document.querySelector(".feature-slider");
+  if(!root)return;
+  const slides=[...root.querySelectorAll(".feature-slide")];
+  const dots=[...root.querySelectorAll(".feature-dots button")];
+  if(!slides.length||slides.length!==dots.length)return;
+  let active=0,timer=null;
+  function show(i){
+    active=(i+slides.length)%slides.length;
+    slides.forEach((el,n)=>el.classList.toggle("is-active",n===active));
+    dots.forEach((el,n)=>el.setAttribute("aria-pressed",String(n===active)));
+  }
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);restart()}));
+  function restart(){
+    if(timer)clearInterval(timer);
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      timer=setInterval(()=>show(active+1),5500);
+  }
+  restart();
 })();
 </script>
 </body>
