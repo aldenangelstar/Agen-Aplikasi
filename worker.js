@@ -192,7 +192,7 @@ function notFound() {
 }
 
 const redirect = to => new Response(null, { status: 301, headers: { "Location": to, "Cache-Control": "public, max-age=300" } });
-const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>${body}`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
+const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/sitemap"?>\n${body}\n`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
 
 /* Invalidasi cache: hanya untuk admin. Token login Firebase diteruskan ke Firestore REST; aturan Firestore
    hanya mengizinkan admin menulis settings/site, jadi pemanggil non-admin ditolak di sini sebelum cache disentuh.
@@ -255,17 +255,22 @@ export default {
         return new Response(JSON.stringify(apps.map(a => ({ id: a.id, slug: a.slug, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
       }
 
+      /* Tampilan rapi sitemap di browser (satu URL per baris). Crawler mengabaikannya. */
+      if (p === "/sitemap") {
+        return new Response("urlset,sitemapindex{display:block;padding:12px;font:14px/1.5 monospace;background:#fff;color:#111}url,sitemap{display:block;margin:0 0 12px}loc{display:block;font-weight:700;word-break:break-all}lastmod{display:block;color:#666}image{display:block;margin-left:16px;color:#666}title{display:block}", { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+      }
+
       /* Sitemap dinamis: indeks + halaman + aplikasi */
       if (p === "/sitemap.xml") {
-        return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${SITE}/sitemap-pages.xml</loc></sitemap><sitemap><loc>${SITE}/sitemap-apps.xml</loc></sitemap></sitemapindex>`);
+        return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>${SITE}/sitemap-pages.xml</loc></sitemap>\n<sitemap><loc>${SITE}/sitemap-apps.xml</loc></sitemap>\n</sitemapindex>`);
       }
       if (p === "/sitemap-pages.xml") {
-        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>`);
+        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n</urlset>`);
       }
       if (p === "/sitemap-apps.xml") {
         const apps = await getApps(ctx);
         const urls = apps.map(a => `<url><loc>${SITE}/${esc(a.slug)}</loc>${validDate(a.updated) ? `<lastmod>${a.updated}</lastmod>` : ""}${a.img ? `<image:image><image:loc>${esc(iconUrl(a))}</image:loc><image:title>${esc(a.name)}</image:title></image:image>` : ""}</url>`);
-        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.join("")}</urlset>`);
+        return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>`);
       }
 
       /* URL lama /app/slug diarahkan permanen ke /slug */
