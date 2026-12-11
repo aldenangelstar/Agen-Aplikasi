@@ -1,21 +1,28 @@
 const PROJECT = "agen-aplikasi";
 const SITE = "https://agenaplikasi.site";
-const API = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/apps`;
+const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+const API = `${FS}/apps`;
 const FIELDS = ["name", "cat", "desc", "about", "version", "size", "minOs", "updated", "url", "icon", "slug", "active", "seoTitle", "seoDesc"];
-const HOME_COUNT = 24;
+const HOME_COUNT = 1e6;
 const HOME_TITLE = "Agen Aplikasi";
 const APPS_KEY = "https://cache.local/apps-v2";
+const SITE_KEY = "https://cache.local/site-v1";
+/* Daftar aplikasi dibaca dari Firestore paling sering sekali per APPS_TTL detik per lokasi server (menghemat kuota baca). */
+const APPS_TTL = 300;
+const SITE_TTL = 60;
 
-/* Slug yang tidak boleh dipakai aplikasi (bentrok dengan endpoint/berkas sistem) */
+/* Slug yang tidak boleh dipakai aplikasi (bentrok dengan endpoint/berkas sistem).
+   Harus sama dengan RES di admin.html dan index.html. */
 const RESERVED = new Set(["admin", "api", "app", "icon", "kategori", "sitemap", "sitemap-pages", "sitemap-apps", "sitemap-categories", "robots", "video-promo", "logo", "favicon", "apple-touch-icon", "manifest", "sw", "worker", "firebase-config", "assets", "index"]);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "app";
+const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "app";
 const json = o => JSON.stringify(o).replace(/</g, "\\u003c");
 const safe = u => (/^https?:\/\//i.test(u || "") ? u : "#");
 const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 const hv = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const EM = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
+const JSON_H = { "Content-Type": "application/json; charset=utf-8" };
 
 const GP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
 
@@ -64,7 +71,7 @@ async function getApps(ctx) {
   }));
   apps.forEach(a => { delete a._s; });
 
-  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(apps), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } })));
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(apps), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + APPS_TTL } })));
   return apps;
 }
 
@@ -134,7 +141,7 @@ async function appPage(request, env, apps, a) {
   const res = await homeAsset(request, env);
   const url = `${SITE}/${a.slug}`;
   const title = (a.seoTitle || `${a.name} - Informasi Aplikasi dan Unduh | Agen Aplikasi`).slice(0, 120);
-  const d = (a.seoDesc || `Temukan informasi ${a.name} di Agen Aplikasi, termasuk deskripsi, fitur, versi terbaru, ukuran file, persyaratan Android, dan informasi unduhan.`).replace(/\s+/g, " ").trim().slice(0, 300);
+  const d = (a.seoDesc || `Temukan informasi ${a.name} di Agen Aplikasi, termasuk deskripsi, fitur, versi terbaru, ukuran file, persyaratan android, dan informasi unduhan.`).replace(/\s+/g, " ").trim().slice(0, 300);
   const image = iconUrl(a);
   const ld = {
     "@context": "https://schema.org",
@@ -151,21 +158,19 @@ async function appPage(request, env, apps, a) {
         { "@type": "ListItem", "position": 2, "name": a.name, "item": url } ] }
     ]
   };
-  const meta = (sel, attr, val) => ({ sel, attr, val });
   const metas = [
-    meta('meta[name="description"]', "content", d),
-    meta('link[rel="canonical"]', "href", url),
-    meta('meta[property="og:title"]', "content", title),
-    meta('meta[property="og:description"]', "content", d),
-    meta('meta[property="og:url"]', "content", url),
-    meta('meta[property="og:image"]', "content", image),
-    meta('meta[property="og:image:alt"]', "content", "Ikon " + a.name),
-    meta('meta[name="twitter:title"]', "content", title),
-    meta('meta[name="twitter:description"]', "content", d),
-    meta('meta[name="twitter:image"]', "content", image)
+    ['meta[name="description"]', "content", d],
+    ['link[rel="canonical"]', "href", url],
+    ['meta[property="og:title"]', "content", title],
+    ['meta[property="og:description"]', "content", d],
+    ['meta[property="og:url"]', "content", url],
+    ['meta[property="og:image"]', "content", image],
+    ['meta[property="og:image:alt"]', "content", "Ikon " + a.name],
+    ['meta[name="twitter:title"]', "content", title],
+    ['meta[name="twitter:description"]', "content", d],
+    ['meta[name="twitter:image"]', "content", image]
   ];
   const grid = apps.slice(0, HOME_COUNT).map(card).join("");
-  const set = (sel, fn) => ({ sel, fn });
   const rw = new HTMLRewriter()
     .on("title", { element(e) { e.setInnerContent(title); } })
     .on("#grid", { element(e) { e.setInnerContent(grid, { html: true }); } })
@@ -182,7 +187,7 @@ async function appPage(request, env, apps, a) {
     .on("head", { element(e) {
       e.append(`<script type="application/ld+json">${json(ld)}</script><noscript><style>#dlg{display:block!important;position:static;margin:16px auto}</style></noscript>`, { html: true });
     } });
-  metas.forEach(m => rw.on(m.sel, { element(e) { e.setAttribute(m.attr, m.val); } }));
+  metas.forEach(([sel, attr, val]) => rw.on(sel, { element(e) { e.setAttribute(attr, val); } }));
   return finish(rw.transform(res));
 }
 
@@ -192,6 +197,7 @@ function notFound() {
 
 const redirect = to => new Response(null, { status: 301, headers: { "Location": to, "Cache-Control": "public, max-age=300" } });
 const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/sitemap"?>\n${body}\n`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
+
 /* Konversi nilai Firestore REST ke objek JavaScript. */
 function fromValue(v) {
   if (!v) return null;
@@ -209,13 +215,8 @@ function fromFields(fields) {
   for (const [k, v] of Object.entries(fields || {})) out[k] = fromValue(v);
   return out;
 }
-function toValue(v) {
-  if (typeof v === "boolean") return { booleanValue: v };
-  if (typeof v === "number" && Number.isFinite(v)) return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
-  return { stringValue: String(v ?? "") };
-}
 async function getDocument(path) {
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${path}`);
+  const r = await fetch(`${FS}/${path}`);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("firestore read " + r.status);
   return fromFields((await r.json()).fields || {});
@@ -226,15 +227,24 @@ async function getSiteData() {
   ]);
   return { site: site || {}, links: links || {}, pages: pages || {} };
 }
+/* Pengaturan situs di-cache sebentar agar setiap pengunjung tidak memicu 3 pembacaan Firestore. */
+async function getSiteCached(ctx) {
+  const cache = caches.default;
+  const key = new Request(SITE_KEY);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  const data = await getSiteData();
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + SITE_TTL } })));
+  return data;
+}
+
+/* Membuat dokumen statistik kosong. Hanya dipanggil jika increment pertama gagal (dokumen belum ada). */
 async function ensureStatsDocument(path) {
-  const parts = path.split("/");
-  const collection = parts[0];
-  const id = parts[1];
-  const createUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${collection}?documentId=${encodeURIComponent(id)}`;
-  const r = await fetch(createUrl, {
+  const [collection, id] = path.split("/");
+  const r = await fetch(`${FS}/${collection}?documentId=${encodeURIComponent(id)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ fields: { visits: toValue(0), downloads: toValue(0) } })
+    body: JSON.stringify({ fields: { visits: { integerValue: "0" }, downloads: { integerValue: "0" } } })
   });
   if (!r.ok && r.status !== 409) throw new Error("firestore create stats " + r.status);
 }
@@ -245,14 +255,14 @@ async function commitIncrements(items) {
       fieldTransforms: [{ fieldPath: item.field, increment: { integerValue: "1" } }]
     }
   }));
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:commit`, {
+  const r = await fetch(`${FS}:commit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ writes })
   });
   if (!r.ok) throw new Error("firestore increment " + r.status);
 }
-async function trackPublic(request) {
+async function trackPublic(request, ctx) {
   const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   const origin = request.headers.get("Origin");
   if (origin && origin !== SITE) return new Response(JSON.stringify({ ok: false }), { status: 403, headers: h });
@@ -265,17 +275,22 @@ async function trackPublic(request) {
     const field = type === "visit" ? "visits" : "downloads";
     const day = new Date().toISOString().slice(0, 10);
     const paths = ["stats/global", "stats/day-" + day];
-    let appPath = "";
+    const increments = paths.map(path => ({ path, field }));
 
+    /* Cek aplikasi lewat daftar yang sudah di-cache (aplikasi nonaktif/tidak ada diabaikan), tanpa pembacaan Firestore tambahan. */
     if (type === "download" && typeof body.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(body.id)) {
-      const app = await getDocument("apps/" + body.id);
-      if (app && app.active !== false) appPath = "apps/" + body.id;
+      try {
+        const apps = await getApps(ctx);
+        if (apps.some(a => a.id === body.id)) increments.push({ path: "apps/" + body.id, field: "clicks" });
+      } catch (e) { /* hitung unduhan tanpa clicks per aplikasi */ }
     }
 
-    await Promise.all(paths.map(ensureStatsDocument));
-    const increments = paths.map(path => ({ path, field }));
-    if (appPath) increments.push({ path: appPath, field: "clicks" });
-    await commitIncrements(increments);
+    try { await commitIncrements(increments); }
+    catch (e) {
+      /* Kemungkinan dokumen statistik belum ada: buat lalu ulangi sekali. */
+      await Promise.all(paths.map(ensureStatsDocument));
+      await commitIncrements(increments);
+    }
     return new Response(JSON.stringify({ ok: true }), { headers: h });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: "tracking_failed" }), { status: 502, headers: h });
@@ -284,20 +299,20 @@ async function trackPublic(request) {
 /* Invalidasi cache: hanya untuk admin. Token login Firebase diteruskan ke Firestore REST; aturan Firestore
    hanya mengizinkan admin menulis settings/site, jadi pemanggil non-admin ditolak di sini sebelum cache disentuh.
    Catatan: Cache API bersifat per lokasi data center, jadi yang dihapus hanya cache lokasi yang melayani permintaan ini.
-   Lokasi lain menyegarkan sendiri paling lama 60 detik (TTL). */
+   Lokasi lain menyegarkan sendiri paling lama APPS_TTL detik. */
 async function purge(request) {
   const h = { "Content-Type": "application/json", "Cache-Control": "no-store" };
   const m = (request.headers.get("Authorization") || "").match(/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/);
   const origin = request.headers.get("Origin");
   if (!m || (origin && origin !== SITE)) return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: h });
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/settings/site?updateMask.fieldPaths=cachePurgedAt`, {
+  const r = await fetch(`${FS}/settings/site?updateMask.fieldPaths=cachePurgedAt`, {
     method: "PATCH",
     headers: { "Authorization": "Bearer " + m[1], "Content-Type": "application/json" },
     body: JSON.stringify({ fields: { cachePurgedAt: { integerValue: String(Date.now()) } } })
   });
   if (!r.ok) return new Response(JSON.stringify({ ok: false, error: "forbidden" }), { status: 403, headers: h });
-  await caches.default.delete(new Request(APPS_KEY));
-  return new Response(JSON.stringify({ ok: true, scope: "this-datacenter", maxStaleSeconds: 60 }), { headers: h });
+  await Promise.all([caches.default.delete(new Request(APPS_KEY)), caches.default.delete(new Request(SITE_KEY))]);
+  return new Response(JSON.stringify({ ok: true, scope: "this-datacenter", maxStaleSeconds: APPS_TTL }), { headers: h });
 }
 
 async function iconResp(id, ctx, v) {
@@ -329,12 +344,12 @@ export default {
     }
     if (p === "/api/site") {
       if (request.method !== "GET") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "GET" } });
-      try { return new Response(JSON.stringify(await getSiteData()), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } }); }
-      catch (e) { return new Response(JSON.stringify({ site: {}, links: {}, pages: {} }), { status: 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } }); }
+      try { return new Response(JSON.stringify(await getSiteCached(ctx)), { headers: { ...JSON_H, "Cache-Control": "public, max-age=60" } }); }
+      catch (e) { return new Response(JSON.stringify({ site: {}, links: {}, pages: {} }), { status: 502, headers: { ...JSON_H, "Cache-Control": "no-store" } }); }
     }
     if (p === "/api/track") {
       if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "POST" } });
-      return await trackPublic(request);
+      return await trackPublic(request, ctx);
     }
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
 
@@ -348,7 +363,7 @@ export default {
 
       if (p === "/api/apps") {
         const apps = await getApps(ctx);
-        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, slug: a.slug, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+        return new Response(JSON.stringify(apps.map(a => ({ id: a.id, slug: a.slug, name: a.name, cat: a.cat, desc: a.desc, about: a.about, version: a.version, size: a.size, minOs: a.minOs, updated: a.updated, url: a.url, icon: a.img ? "img" : a.emoji, iv: a.iv }))), { headers: { ...JSON_H, "Cache-Control": "public, max-age=60" } });
       }
 
       /* Tampilan rapi sitemap di browser (satu URL per baris). Crawler mengabaikannya. */
