@@ -23,14 +23,16 @@
 :root{--bg:#050505;--surface:#111111;--ink:#f4f1e8;--muted:#a7a79f;--line:#2e2711;--accent:#e6b422;--accent-ink:#0a0a0a;--chip:#1a1607;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+body{margin:0;background:radial-gradient(ellipse at top,#1d1706 0,#050505 60%) fixed,#050505;color:var(--ink);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:960px;margin:0 auto;padding:14px 14px 48px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .logo{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
-h1,h2,h3{font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}h1{font-weight:900;font-size:1.25rem;margin:0;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,h3{font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700}
+h1{font-weight:900;font-size:1.25rem;margin:0;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#f7f7f7 0,#d5d9df 40%,#f2c744 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.35}
 .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 input[type=search]{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit}
+input[type=search]::placeholder{color:var(--muted)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .chip{flex:none;border:1px solid #5a4713;background:var(--chip);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
@@ -49,9 +51,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .row{display:flex;gap:8px;margin-top:auto}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:520px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{margin:0 0 2px}dialog h3{font-size:.95rem;margin:16px 0 4px}dialog .row{margin-top:16px}
-body{background:radial-gradient(ellipse at top,#1d1706 0,#050505 60%) fixed,#050505}
-h1{background:linear-gradient(90deg,#f7f7f7 0,#d5d9df 40%,#f2c744 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-input[type=search]::placeholder{color:var(--muted)}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}footer .fb{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#f6d365,#e6b422 55%,#b8860b);color:var(--accent-ink);border-radius:18px;padding:20px;margin-bottom:20px}footer .fb .logo{background:var(--accent-ink);color:var(--accent);width:52px;height:52px;font-size:24px}footer h2{margin:0 0 4px;font-size:1.2rem;color:inherit}footer .fb p{margin:0;color:inherit;max-width:none}footer p{margin:0 0 12px;max-width:720px}footer .cp{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem}
 .nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
 #idlg{max-height:85vh;overflow:auto}
@@ -59,10 +58,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 #idlg h3{color:var(--accent)}
 #idlg p,#idlg li{font-size:.9rem;color:var(--muted)}
 #idlg a{color:var(--accent)}
-.st{display:flex;gap:10px;background:var(--chip);border-radius:10px;padding:10px;margin-bottom:8px;font-size:.88rem}
-.st i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;display:grid;place-items:center}
-.st b{display:block;color:var(--ink)}
-.st span{color:var(--muted)}
 #idlg details{background:var(--chip);border-radius:10px;padding:10px;margin-bottom:8px}
 #idlg summary{cursor:pointer;color:var(--ink);font-weight:500}
 .chips,.nav{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
@@ -70,7 +65,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 #da .sp{height:10px}#da ul{margin:0 0 4px;padding-left:20px}#da li{margin:4px 0}#da li::marker{color:var(--accent)}
 .sk{pointer-events:none}.sk .ico,.sk .l{background:linear-gradient(90deg,#1a1607 25%,#2a220c 50%,#1a1607 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}.sk .l{height:12px;border-radius:6px;width:70%}@keyframes sh{to{background-position:-200% 0}}
 .more{display:flex;justify-content:center;margin-top:14px}.more .btn{flex:none;padding:10px 28px}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #beranda,#kategori,#katalog,#komunitas,#informasi,#kepercayaan{scroll-margin-top:12px}
 h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 12px}
@@ -82,7 +76,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 .allbox .btn{display:inline-block;flex:none;padding:12px 30px;font-weight:900;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
 .stars{display:flex;gap:4px;color:var(--accent);font-size:1.5rem;line-height:1;margin-bottom:10px}
 .stars svg{width:26px;height:26px;fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:16px 0 14px}
 .stats div{background:var(--chip);border-radius:12px;padding:10px;text-align:center}
 .stats b{display:block;font-size:1.3rem;color:var(--accent)}
 .stats small{color:var(--muted);font-size:.75rem}
@@ -125,13 +119,12 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 .feature-kicker{display:inline-flex;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#f6d365,#e6b422);color:#090909;font-size:.78rem;font-weight:800}
 .feature-slide h2{margin:0 0 10px;font-size:clamp(1.35rem,5vw,2rem);line-height:1.2;font-weight:900;letter-spacing:-.025em}
 .feature-slide p{margin:0;color:var(--muted);font-size:.95rem;max-width:520px}
-.stats{margin-top:16px}
 @media(min-width:700px){.feature-slider{min-height:0;padding:18px 30px}.feature-slide p{font-size:1.05rem}}
 </style>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -140,7 +133,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 <body>
 <div class="wrap">
   <header id="beranda">
-    <img class="logo" id="lg" src="logo.png" alt="Logo Agen Aplikasi" width="40" height="40">
+    <img class="logo" id="lg" src="/logo.png" alt="Logo Agen Aplikasi" width="40" height="40">
     <div>
       <h1 id="sn">Agen Aplikasi</h1>
       <p class="sub" id="st"><span>Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.</span></p>
@@ -175,7 +168,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   <section class="box" id="kepercayaan">
     <h2 id="sr">Ulasan Aplikasi dan Game</h2>
     <div class="stars" id="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs><path fill="url(#hs)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
-    <p id="srp">Agen Aplikasi menyajikan ulasan aplikasi dan game berdasarkan riset dan penelusuran informasi dari berbagai sumber yang relevan. Setiap ulasan disusun dengan mempertimbangkan informasi mengenai fitur, fungsi, keunggulan, serta karakteristik masing - masing aplikasi dan game. Kami juga terbuka terhadap masukan, pendapat, dan pengalaman pengguna dari komunitas sebagai bahan pertimbangan untuk melengkapi dan meningkatkan kualitas informasi. Dengan demikian, pengunjung dapat memperoleh gambaran yang lebih jelas sebelum mengunduh aplikasi atau game sesuai kebutuhan.</p>
+    <p id="srp">Agen Aplikasi menyajikan ulasan aplikasi dan game berdasarkan riset dan penelusuran informasi dari berbagai sumber yang relevan. Setiap ulasan disusun dengan mempertimbangkan informasi mengenai fitur, fungsi, keunggulan, serta karakteristik masing-masing aplikasi dan game. Kami juga terbuka terhadap masukan, pendapat, dan pengalaman pengguna dari komunitas sebagai bahan pertimbangan untuk melengkapi dan meningkatkan kualitas informasi. Dengan demikian, pengunjung dapat memperoleh gambaran yang lebih jelas sebelum mengunduh aplikasi atau game sesuai kebutuhan.</p>
     <div class="stats">
       <div><b id="snum">37.252</b><small id="slbl">Member Komunitas</small></div>
     </div>
@@ -200,7 +193,7 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     <div class="join"><a class="btn alt" id="jg" href="#" target="_blank" rel="noopener noreferrer" hidden>Whatsapp</a><a class="btn" id="jc" href="#" target="_blank" rel="noopener noreferrer" hidden>Telegram</a></div>
   </section>
 
-  <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Agen Aplikasi menyediakan berbagai pilihan aplikasi dan game dengan informasi lengkap, ulasan komunitas, rekomendasi, serta tautan unduh dari sumber terpercaya untuk membantu anda menemukan aplikasi sesuai kebutuhan.</p></div></div><p id="fd">Disclaimer : Agen Aplikasi merupakan layanan penyedia informasi aplikasi dan game, ulasan komunitas, serta tautan unduh dari sumber terpercaya yang telah melalui proses riset dan peninjauan. Kami tidak berafiliasi dengan pengembang maupun pemilik aplikasi yang tercantum. Seluruh merek dan hak cipta tetap menjadi milik masing - masing pemiliknya. Pengguna bertanggung jawab untuk memeriksa keamanan dan ketentuan aplikasi sebelum mengunduh atau menginstalnya.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
+  <footer><div class="fb"><div><h2 id="fh">Agen Aplikasi</h2><p id="fi">Agen Aplikasi menyediakan berbagai pilihan aplikasi dan game dengan informasi lengkap, ulasan komunitas, rekomendasi, serta tautan unduh dari sumber terpercaya untuk membantu anda menemukan aplikasi sesuai kebutuhan.</p></div></div><p id="fd">Disclaimer: Agen Aplikasi merupakan layanan penyedia informasi aplikasi dan game, ulasan komunitas, serta tautan unduh dari sumber terpercaya yang telah melalui proses riset dan peninjauan. Kami tidak berafiliasi dengan pengembang maupun pemilik aplikasi yang tercantum. Seluruh merek dan hak cipta tetap menjadi milik masing-masing pemiliknya. Pengguna bertanggung jawab untuk memeriksa keamanan dan ketentuan aplikasi sebelum mengunduh atau menginstalnya.</p><p class="cp" id="fc">© 2026 Agen Aplikasi. Hak cipta dilindungi.</p></footer>
 
   <dialog id="dlg" aria-labelledby="dt">
     <button class="x" id="dx2" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -219,10 +212,10 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
   <dialog id="idlg" aria-label="Informasi">
     <div class="isec" id="i-about" hidden>
       <h2>Tentang Kami</h2>
-      <p>Agen Aplikasi adalah penyedia tautan aplikasi dan game pilihan yang dihimpun dan diperbarui secara berkala. Kami menyediakan akses ke berbagai aplikasi dan game untuk beragam kebutuhan perangkat, lewat navigasi yang praktis dan mudah digunakan. Dengan koleksi yang tertata, informasi yang jelas, dan pengalaman menjelajah tanpa iklan pihak ketiga yang mengganggu, kami berupaya membantu anda menemukan aplikasi dan game yang dibutuhkan dengan lebih mudah.</p>
-      <h3>Misi Kami</h3>
+      <p>Agen Aplikasi adalah penyedia tautan aplikasi dan game pilihan yang dihimpun dan diperbarui secara berkala. Kami menyediakan akses ke berbagai aplikasi dan game untuk beragam kebutuhan perangkat, lewat navigasi yang praktis dan mudah digunakan. Dengan koleksi yang tertata, informasi yang jelas, dan tampilan yang sederhana, kami berupaya membantu anda menemukan aplikasi dan game yang dibutuhkan dengan lebih mudah.</p>
+      <h3>Misi kami</h3>
       <p>Membuat pencarian aplikasi dan game menjadi lebih mudah, praktis, dan terorganisir bagi semua orang. Kami mengumpulkan berbagai tautan dalam satu tempat, dilengkapi kategori, fitur pencarian, serta informasi pendukung seperti versi, ukuran, dan deskripsi. Kami juga menyediakan ruang komunitas untuk berdiskusi, berbagi informasi, dan menyampaikan pengalaman pengguna. Masukan dari komunitas menjadi bahan pertimbangan kami dalam mengevaluasi dan mengembangkan Agen Aplikasi agar semakin informatif, bermanfaat, dan mudah digunakan pengunjung.</p>
-      <h3>Yang Kami Lakukan</h3>
+      <h3>Yang kami lakukan</h3>
       <ul>
         <li>Mengumpulkan dan mengelola tautan aplikasi dan game dari berbagai sumber.</li>
         <li>Memperbarui koleksi dan informasi aplikasi secara berkala, termasuk versi, tautan unduhan, kebutuhan minimum android, ukuran, deskripsi, dan ulasan.</li>
@@ -230,46 +223,46 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
         <li>Menyajikan deskripsi aplikasi berdasarkan riset kami, dengan mempertimbangkan masukan dari komunitas.</li>
         <li>Mengembangkan fitur dan navigasi situs agar pencarian semakin praktis.</li>
       </ul>
-      <h3>Yang Perlu Anda Ketahui</h3>
-      <p>Agen Aplikasi adalah penyedia informasi dan tautan aplikasi serta game. Kami bukan pengembang atau pemilik aplikasi yang tercantum di situs ini, dan kami tidak berafiliasi langsung dengan pengembang atau penerbit aplikasi mana pun. Seluruh fitur, konten, harga, ketentuan penggunaan, dan kebijakan masing - masing aplikasi adalah tanggung jawab pengembang atau penerbitnya. Kami berupaya menjaga informasi dan tautan tetap relevan lewat pembaruan berkala. Namun, kami tidak dapat menjamin keamanan, keaslian, ketersediaan, maupun kualitas setiap aplikasi pihak ketiga. Periksa sumber unduhan dan pahami izin aplikasi sebelum mengunduh atau memasangnya.</p>
+      <h3>Yang perlu anda ketahui</h3>
+      <p>Agen Aplikasi adalah penyedia informasi dan tautan aplikasi serta game. Kami bukan pengembang atau pemilik aplikasi yang tercantum di situs ini, dan kami tidak berafiliasi langsung dengan pengembang atau penerbit aplikasi mana pun. Seluruh fitur, konten, harga, ketentuan penggunaan, dan kebijakan masing-masing aplikasi adalah tanggung jawab pengembang atau penerbitnya. Kami berupaya menjaga informasi dan tautan tetap relevan lewat pembaruan berkala. Namun, kami tidak dapat menjamin keamanan, keaslian, ketersediaan, maupun kualitas setiap aplikasi pihak ketiga. Periksa sumber unduhan dan pahami izin aplikasi sebelum mengunduh atau memasangnya.</p>
     </div>
     <div class="isec" id="i-download" hidden>
       <h2>Panduan Unduh</h2>
       <p>Ikuti langkah berikut agar proses unduh berjalan aman dan lancar tanpa ribet.</p>
-      <h3>Sebelum Mengunduh</h3>
+      <h3>Sebelum mengunduh</h3>
       <ul>
         <li>Pastikan perangkat anda memenuhi syarat minimum versi android yang tercantum pada informasi setiap aplikasi.</li>
         <li>Periksa versi android minimum dan ukuran file aplikasi dahulu.</li>
         <li>Pastikan ruang penyimpanan cukup dan koneksi internet stabil agar unduhan berjalan lancar.</li>
         <li>Periksa informasi aplikasi dan sumber tautan unduhan sebelum melanjutkan.</li>
       </ul>
-      <h3>Cara Mengunduh</h3>
+      <h3>Cara mengunduh</h3>
       <ul>
         <li>Pilih aplikasi atau game yang ingin diunduh, lalu tekan tombol unduh sekarang.</li>
         <li>Anda akan diarahkan ke halaman atau sumber unduhan yang tersedia.</li>
         <li>Ikuti petunjuk di halaman tersebut untuk memulai pengunduhan.</li>
-        <li>Jika browser meminta konfirmasi, pilih Simpan atau unduh agar file tersimpan di perangkat.</li>
+        <li>Jika browser meminta konfirmasi, pilih simpan atau unduh agar file tersimpan di perangkat.</li>
         <li>Tunggu sampai unduhan selesai sebelum menutup browser atau halaman</li>
       </ul>
     </div>
     <div class="isec" id="i-install" hidden>
       <h2>Panduan Instal</h2>
-      <h3>Cara Instal Mudah</h3>
+      <h3>Cara instal mudah</h3>
       <ul>
         <li>Buka file aplikasi lewat notifikasi unduhan atau folder unduhan di perangkat.</li>
-        <li>Jika muncul permintaan izin instalasi, buka Setelan dan aktifkan opsi Izinkan dari sumber ini untuk browser atau aplikasi pengelola file yang Anda gunakan.</li>
-        <li>Kembali ke file, lalu tekan Instal dan tunggu sampai proses pemasangan selesai.</li>
+        <li>Jika muncul permintaan izin instalasi, buka setelan dan aktifkan opsi izinkan dari sumber ini untuk browser atau aplikasi pengelola file yang anda gunakan.</li>
+        <li>Kembali ke file, lalu tekan instal dan tunggu sampai proses pemasangan selesai.</li>
         <li>Setelah berhasil, tekan buka atau cari ikon aplikasi di layar utama maupun daftar aplikasi.</li>
         <li>Setelah selesai, nonaktifkan kembali izin instalasi dari sumber tidak dikenal lewat pengaturan perangkat.</li>
       </ul>
-      <h3>Persiapan Sebelum Instalasi</h3>
+      <h3>Persiapan sebelum instalasi</h3>
       <ul>
         <li>Pastikan file sudah selesai diunduh dan tidak rusak.</li>
         <li>Periksa ruang penyimpanan dan pastikan versi android perangkat memenuhi syarat minimum aplikasi.</li>
         <li>Pastikan file berasal dari sumber yang dapat dipercaya dan sesuai dengan aplikasi yang ingin dipasang.</li>
         <li>Jika sudah ada versi lama dengan nama aplikasi yang sama, periksa kompatibilitasnya dan cadangkan data penting sebelum menghapus atau memperbaruinya.</li>
       </ul>
-      <h3>Pemeriksaan Keamanan</h3>
+      <h3>Pemeriksaan keamanan</h3>
       <ul>
         <li>Jika muncul peringatan, baca dan pahami informasinya sebelum mengambil keputusan.</li>
         <li>Jangan lanjutkan instalasi jika perangkat mendeteksi aplikasi berbahaya atau sumber file tidak dapat dipercaya.</li>
@@ -281,20 +274,18 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     </div>
     <div class="isec" id="i-privacy" hidden>
       <h2>Kebijakan Privasi</h2>
-      <p>Terakhir diperbarui : Desember 2026</p>
+      <p>Terakhir diperbarui: desember 2026</p>
       <p>Kebijakan Privasi ini menjelaskan bagaimana Agen Aplikasi mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pengunjung saat mengakses situs kami. Kami berkomitmen untuk menjaga transparansi dalam pengelolaan data serta menghormati privasi setiap pengunjung.</p>
-      <h3>Data Yang Kami Kumpulkan</h3>
-      <p>Pengunjung tidak diwajibkan membuat akun atau memberikan informasi pribadi untuk menggunakan layanan utama situs. Situs menggunakan Firebase Firestore untuk memuat informasi aplikasi serta mencatat jumlah kunjungan dan interaksi unduhan secara agregat untuk keperluan operasional dan evaluasi layanan. Kami tidak menggunakan fitur Google Analytics pada kode situs ini.</p>
-      <p>Informasi yang dapat dikumpulkan meliputi :</p>
+      <h3>Data yang kami kumpulkan</h3>
+      <p>Pengunjung tidak diwajibkan membuat akun atau memberikan informasi pribadi untuk menggunakan layanan utama situs. Situs mencatat jumlah kunjungan dan jumlah klik tombol unduh secara agregat, tanpa menyimpan identitas pengunjung. Data aplikasi dan pengaturan situs dimuat dari firebase firestore. Kami tidak menggunakan google analytics pada kode situs ini.</p>
+      <p>Informasi yang dapat dikumpulkan atau diproses meliputi:</p>
       <ul>
-        <li>Halaman dan konten yang dikunjungi.</li>
-        <li>Jenis perangkat, sistem operasi, dan browser yang digunakan.</li>
-        <li>Perkiraan lokasi geografis berdasarkan informasi jaringan atau perangkat.</li>
-        <li>Sumber kunjungan dan aktivitas navigasi pengunjung.</li>
-        <li>Jumlah kunjungan serta interaksi dengan tombol unduhan secara agregat.</li>
+        <li>Jumlah kunjungan serta klik tombol unduh secara agregat, per hari dan per aplikasi.</li>
+        <li>Data teknis yang diproses penyedia hosting (cloudflare) saat situs dibuka, seperti alamat IP, jenis perangkat, browser, dan perkiraan negara, sebagai bagian dari log server.</li>
+        <li>Data aplikasi dan pengaturan situs yang disimpan sementara di penyimpanan lokal browser agar halaman dimuat lebih cepat.</li>
       </ul>
       <p>Kami tidak secara langsung meminta nama lengkap, nomor telepon, alamat email, maupun informasi pembayaran untuk mengakses layanan utama situs.</p>
-      <h3>Penggunaan Data</h3>
+      <h3>Penggunaan data</h3>
       <ul>
         <li>Memahami pola penggunaan dan aktivitas pengunjung.</li>
         <li>Mengevaluasi serta meningkatkan kualitas layanan dan navigasi situs.</li>
@@ -303,17 +294,18 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
         <li>Menjaga stabilitas dan meningkatkan pengalaman penggunaan situs.</li>
       </ul>
       <p>Kami tidak menjual informasi pengunjung kepada pihak lain. Data analitik digunakan sebagai bahan evaluasi dan pengembangan.</p>
-      <h3>Layanan dan Tautan Pihak Ketiga</h3>
-      <p>Agen Aplikasi menyediakan informasi dan tautan menuju aplikasi maupun layanan pihak ketiga. Ketika pengunjung mengakses tautan tersebut, mereka dapat diarahkan ke situs atau platform lain yang memiliki kebijakan privasi dan ketentuan penggunaan masing - masing.</p>
+      <h3>Layanan dan tautan pihak ketiga</h3>
+      <p>Agen Aplikasi menyediakan informasi dan tautan menuju aplikasi maupun layanan pihak ketiga. Ketika pengunjung mengakses tautan tersebut, mereka dapat diarahkan ke situs atau platform lain yang memiliki kebijakan privasi dan ketentuan penggunaan masing-masing.</p>
       <p>Kami tidak memiliki kendali langsung atas pengumpulan data, pengelolaan informasi, maupun kebijakan privasi layanan pihak ketiga. Pengunjung disarankan membaca kebijakan privasi dari setiap layanan sebelum menggunakannya atau mengunduh aplikasi.</p>
-      <p>Pastikan pula bahwa pengunduhan dan penggunaan aplikasi sesuai dengan ketentuan hukum yang berlaku di wilayah masing - masing.</p>
-      <h3>Keamanan Informasi</h3>
-      <p>Kami berupaya menjaga pengelolaan situs dan informasi pengunjung melalui langkah - langkah yang sesuai dengan kebutuhan operasional layanan. Agen Aplikasi tidak pernah meminta kata sandi, kode verifikasi, informasi perbankan, atau data pribadi sensitif melalui pesan pribadi maupun pihak yang mengatasnamakan tim kami. Selalu waspada terhadap penipuan, tautan mencurigakan, dan pihak yang mengaku sebagai perwakilan resmi Agen Aplikasi.</p>
-      <h3>Perlindungan Anak di Bawah Umur</h3>
-      <p>Agen Aplikasi tidak secara khusus ditujukan kepada anak - anak. Penggunaan situs dan akses terhadap aplikasi maupun game yang tersedia harus disesuaikan dengan batas usia dan ketentuan masing - masing layanan.</p>
+      <p>Pastikan pula bahwa pengunduhan dan penggunaan aplikasi sesuai dengan ketentuan hukum yang berlaku di wilayah masing-masing.</p>
+      <p>Situs memuat font dari google fonts, sehingga google dapat menerima alamat IP pengunjung. Apabila situs menampilkan iklan, jaringan iklan pihak ketiga dapat menggunakan cookie atau pengenal perangkat untuk menayangkan dan mengukur iklan. Kebijakan ini akan diperbarui sebelum iklan ditayangkan.</p>
+      <h3>Keamanan informasi</h3>
+      <p>Kami berupaya menjaga pengelolaan situs dan informasi pengunjung melalui langkah-langkah yang sesuai dengan kebutuhan operasional layanan. Agen Aplikasi tidak pernah meminta kata sandi, kode verifikasi, informasi perbankan, atau data pribadi sensitif melalui pesan pribadi maupun pihak yang mengatasnamakan tim kami. Selalu waspada terhadap penipuan, tautan mencurigakan, dan pihak yang mengaku sebagai perwakilan resmi Agen Aplikasi.</p>
+      <h3>Perlindungan anak di bawah umur</h3>
+      <p>Agen Aplikasi tidak secara khusus ditujukan kepada anak-anak. Penggunaan situs dan akses terhadap aplikasi maupun game yang tersedia harus disesuaikan dengan batas usia dan ketentuan masing-masing layanan.</p>
       <p>Orang tua atau wali disarankan untuk mendampingi serta mengawasi aktivitas internet anak di bawah umur.</p>
-      <h3>Pilihan dan Hak Pengunjung</h3>
-      <p>Pengunjung dapat mengelola penggunaan data melalui beberapa cara, antara lain :</p>
+      <h3>Pilihan dan hak pengunjung</h3>
+      <p>Pengunjung dapat mengelola penggunaan data melalui beberapa cara, antara lain:</p>
       <ul>
         <li>Mengatur atau membatasi pengumpulan data analitik melalui pengaturan privasi browser dan perangkat.</li>
         <li>Menggunakan pemblokir konten untuk membatasi layanan analitik tertentu.</li>
@@ -321,20 +313,20 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
         <li>Menghubungi tim Agen Aplikasi melalui grup komunitas resmi telegram untuk menyampaikan pertanyaan atau permintaan terkait privasi.</li>
       </ul>
       <p>Perlu diketahui bahwa pembatasan analitik melalui browser atau perangkat tidak selalu menghentikan seluruh proses pengumpulan data oleh layanan pihak ketiga.</p>
-      <h3>Perubahan Kebijakan Privasi</h3>
-      <p>Agen Aplikasi dapat memperbarui Kebijakan Privasi ini sewaktu - waktu untuk menyesuaikan perubahan fitur, layanan, teknologi, maupun ketentuan yang berlaku. Setiap perubahan akan ditampilkan melalui halaman ini dengan pembaruan tanggal terakhir diperbarui. Pengunjung disarankan untuk memeriksa halaman ini secara berkala agar mengetahui informasi terbaru mengenai kebijakan privasi.</p>
+      <h3>Perubahan kebijakan privasi</h3>
+      <p>Agen Aplikasi dapat memperbarui Kebijakan Privasi ini sewaktu-waktu untuk menyesuaikan perubahan fitur, layanan, teknologi, maupun ketentuan yang berlaku. Setiap perubahan akan ditampilkan melalui halaman ini dengan pembaruan tanggal terakhir diperbarui. Pengunjung disarankan untuk memeriksa halaman ini secara berkala agar mengetahui informasi terbaru mengenai kebijakan privasi.</p>
     </div>
     <div class="isec" id="i-faq" hidden>
       <h2>Pertanyaan Umum</h2>
       <details><summary>Apa itu Agen Aplikasi?</summary><p>Agen Aplikasi merupakan kumpulan tautan aplikasi dan game pilihan dari berbagai kategori. Kami menyediakan informasi pendukung seperti versi, ukuran file, deskripsi, ulasan, dan tautan unduhan yang diperbarui secara berkala untuk membantu pengguna menemukan aplikasi sesuai kebutuhan.</p></details>
       <details><summary>Apakah Agen Aplikasi mendukung perangkat android?</summary><p>Ya, Agen Aplikasi menyediakan berbagai pilihan aplikasi dan game untuk perangkat android. Namun, kompatibilitas setiap aplikasi dapat berbeda tergantung versi android, spesifikasi perangkat, dan persyaratan dari pengembang. Periksa informasi pada setiap halaman aplikasi sebelum mengunduh.</p></details>
-      <details><summary>Apakah menggunakan Agen Aplikasi gratis tanpa iklan?</summary><p>Ya, pengunjung dapat menjelajahi dan menggunakan fitur secara gratis. Namun, beberapa aplikasi atau game pihak ketiga mungkin memiliki biaya berlangganan, pembelian dalam aplikasi, atau ketentuan pembayaran tersendiri.</p></details>
+      <details><summary>Apakah menggunakan Agen Aplikasi gratis?</summary><p>Ya, pengunjung dapat menjelajahi dan menggunakan fitur secara gratis. Situs dapat menampilkan iklan, dan beberapa aplikasi atau game pihak ketiga mungkin memiliki biaya berlangganan, pembelian dalam aplikasi, atau ketentuan pembayaran tersendiri.</p></details>
       <details><summary>Seberapa sering koleksi aplikasi diperbarui?</summary><p>Kami berupaya memperbarui koleksi dan informasi aplikasi secara berkala, termasuk tautan unduhan, versi, dan deskripsi. Informasi terbaru serta pengumuman pembaruan juga dapat dibagikan melalui grup komunitas resmi kami.</p></details>
       <details><summary>Apakah aplikasi yang tersedia aman?</summary><p>Kami berupaya menyajikan informasi dan tautan aplikasi dari sumber yang relevan. Namun, kami tidak dapat menjamin keamanan, keaslian, maupun kualitas seluruh aplikasi pihak ketiga. Utamakan mengunduh melalui toko aplikasi resmi apabila tersedia, periksa izin aplikasi, dan lakukan pemindaian keamanan sebelum instalasi.</p></details>
-      <details><summary>Mengapa android meminta izin instalasi dari sumber tidak dikenal?</summary><p>Android menerapkan pembatasan instalasi untuk file yang berasal dari luar toko aplikasi resmi. Jika diperlukan, perangkat mungkin meminta izin instalasi melalui pengaturan keamanan. Berikan izin hanya untuk sumber yang Anda percaya dan nonaktifkan kembali setelah proses instalasi selesai.</p></details>
+      <details><summary>Mengapa android meminta izin instalasi dari sumber tidak dikenal?</summary><p>Android menerapkan pembatasan instalasi untuk file yang berasal dari luar toko aplikasi resmi. Jika diperlukan, perangkat mungkin meminta izin instalasi melalui pengaturan keamanan. Berikan izin hanya untuk sumber yang anda percaya dan nonaktifkan kembali setelah proses instalasi selesai.</p></details>
       <details><summary>Mengapa aplikasi gagal diinstal?</summary><p>Kegagalan instalasi dapat disebabkan oleh file unduhan yang tidak lengkap, ruang penyimpanan yang terbatas, versi android yang tidak kompatibel, atau masalah pada file aplikasi. Periksa kembali persyaratan perangkat, pastikan file telah diunduh dengan sempurna, dan ikuti panduan instalasi yang tersedia.</p></details>
-      <details><summary>Bagaimana jika tautan unduhan tidak dapat dibuka?</summary><p>Periksa koneksi internet dan coba buka kembali tautan menggunakan browser yang berbeda. Jika terdapat pembatasan jaringan, Anda dapat mencoba layanan WARP dari cloudflare melalui aplikasi 1.1.1.1 yang tersedia di play store dan app store. Apabila masalah masih terjadi, sampaikan kendala melalui grup komunitas resmi kami.</p></details>
-      <details><summary>Apakah ada batasan usia atau wilayah?</summary><p>Beberapa aplikasi dan game memiliki batasan usia, wilayah, atau persyaratan penggunaan tertentu. Pastikan Anda memenuhi ketentuan pengembang serta memahami peraturan hukum yang berlaku di wilayah Anda sebelum mengunduh dan menggunakan aplikasi.</p></details>
+      <details><summary>Bagaimana jika tautan unduhan tidak dapat dibuka?</summary><p>Periksa koneksi internet dan coba buka kembali tautan menggunakan browser yang berbeda. Jika terdapat pembatasan jaringan, anda dapat mencoba layanan warp dari cloudflare melalui aplikasi 1.1.1.1 yang tersedia di play store dan app store. Apabila masalah masih terjadi, sampaikan kendala melalui grup komunitas resmi kami.</p></details>
+      <details><summary>Apakah ada batasan usia atau wilayah?</summary><p>Beberapa aplikasi dan game memiliki batasan usia, wilayah, atau persyaratan penggunaan tertentu. Pastikan anda memenuhi ketentuan pengembang serta memahami peraturan hukum yang berlaku di wilayah anda sebelum mengunduh dan menggunakan aplikasi.</p></details>
       <details><summary>Bagaimana cara menghubungi tim Agen Aplikasi?</summary><p>Anda dapat bergabung melalui grup komunitas resmi yang kami sediakan. Di sana, pengunjung dapat menyampaikan pertanyaan, melaporkan kendala, berbagi pengalaman, serta berdiskusi dengan anggota komunitas lainnya.</p></details>
       <details><summary>Mengapa halaman website tidak menampilkan daftar aplikasi?</summary><p>Halaman yang kosong atau daftar aplikasi yang tidak muncul dapat disebabkan oleh koneksi internet yang tidak stabil, gangguan browser, cache yang bermasalah, atau kendala pemuatan konten. Coba muat ulang halaman, bersihkan cache browser, atau gunakan jaringan internet yang berbeda.</p></details>
       <details><summary>Apa saja jenis aplikasi dan game yang tersedia?</summary><p>Agen Aplikasi menyediakan direktori berbagai kategori aplikasi dan game, khususnya konten hiburan dan permainan interaktif. Setiap koleksi dilengkapi informasi pendukung, deskripsi, ulasan, serta tautan unduhan apabila tersedia. Pengunjung juga dapat memanfaatkan panduan unduh, panduan instalasi, dan komunitas untuk memperoleh informasi tambahan.</p></details>
@@ -370,14 +362,15 @@ addEventListener("scroll",function(){if(!tk)tk=requestAnimationFrame(act)},{pass
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{localStorage.removeItem(k)}catch(_){}}}};
-const PAGE=24,day=new Date().toISOString().slice(0,10);
+const PAGE=1e6;
 const TX={btnCard:"Unduh",mAbout:"Tentang Aplikasi",mFeat:"Fitur dan Keunggulan",mUpd:"Diperbarui",mVer:"Versi",mMin:"Minimum",mSize:"Ukuran",btnDl:"Unduh",btnClose:"Tutup"};
-let APPS=[],cat="All",limit=PAGE,loaded=false,db=null,F=null;
+let APPS=[],cat="All",limit=PAGE,loaded=false;
 const GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
 const hv=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 const ico=(a,lz)=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+(a.iv||i.startsWith("data:image/")?'?v='+(a.iv||hv(i)):'')+'" alt="Ikon '+esc(a.name||"")+'" width="72" height="72"'+(lz?' loading="lazy"':'')+' decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
+/* Daftar slug yang dicadangkan: harus sama dengan RESERVED di worker.js dan RES di admin.html */
 const RES=new Set(["admin","api","app","icon","kategori","sitemap","sitemap-pages","sitemap-apps","sitemap-categories","robots","video-promo","logo","favicon","apple-touch-icon","manifest","sw","worker","firebase-config","assets","index"]);
-const slg=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"app";
+const slg=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/,"")||"app";
 function assign(L){const seen=new Set(RES);L.forEach(a=>{a._s=a.slug?slg(a.slug):""});[true,false].forEach(ex=>L.forEach(a=>{if(!!a._s!==ex)return;let s=a._s||slg(a.name);if(seen.has(s))s+="-"+String(a.id).slice(0,4).toLowerCase();seen.add(s);a.slug=s}));return L}
 const pathSlug=()=>{try{const s=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"");return s&&!s.includes("/")&&!s.includes(".")?s.toLowerCase():""}catch(e){return""}};
 const byPath=()=>{const s=pathSlug();return s?APPS.find(x=>x.slug===s):null};
@@ -443,11 +436,9 @@ const apiP=fetch("/api/apps",{cache:"no-store"}).then(r=>r.ok?r.json():null).cat
 });
 if($("dlg").dataset.slug&&!$("dlg").open){$("dlg").showModal();$("dlg").scrollTop=0}
 (async function boot(){
- try{
-  await apiP;
-  fetch("/api/site").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const l=j.links||{},st=j.site||{},pg=j.pages||{};
-   LS.s("aa_links2",l);applyLinks(l);LS.s("aa_site2",st);applySite(st);LS.s("aa_pages2",pg);applyPages(pg)}).catch(()=>{});
- }catch(e){console.warn("API situs gagal dimuat",e);}
+ await apiP;
+ fetch("/api/site").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const l=j.links||{},st=j.site||{},pg=j.pages||{};
+  LS.s("aa_links2",l);applyLinks(l);LS.s("aa_site2",st);applySite(st);LS.s("aa_pages2",pg);applyPages(pg)}).catch(()=>{});
  try{if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");setTimeout(()=>post({t:"visit"}),3000)}}catch(e){}
 })();
 })();
