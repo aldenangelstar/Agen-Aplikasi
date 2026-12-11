@@ -111,7 +111,6 @@ function finish(out) {
   r.headers.set("Cache-Control", "public, max-age=60");
   return r;
 }
-
 async function home(request, env, ctx) {
   const res = await homeAsset(request, env);
   let apps;
@@ -193,7 +192,95 @@ function notFound() {
 
 const redirect = to => new Response(null, { status: 301, headers: { "Location": to, "Cache-Control": "public, max-age=300" } });
 const xml = (body, cc = "public, max-age=300") => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/sitemap"?>\n${body}\n`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": cc } });
+/* Konversi nilai Firestore REST ke objek JavaScript. */
+function fromValue(v) {
+  if (!v) return null;
+  if (v.stringValue !== undefined) return v.stringValue;
+  if (v.integerValue !== undefined) return Number(v.integerValue);
+  if (v.doubleValue !== undefined) return Number(v.doubleValue);
+  if (v.booleanValue !== undefined) return v.booleanValue;
+  if (v.nullValue !== undefined) return null;
+  if (v.arrayValue) return (v.arrayValue.values || []).map(fromValue);
+  if (v.mapValue) return fromFields(v.mapValue.fields || {});
+  return null;
+}
+function fromFields(fields) {
+  const out = {};
+  for (const [k, v] of Object.entries(fields || {})) out[k] = fromValue(v);
+  return out;
+}
+function toValue(v) {
+  if (typeof v === "boolean") return { booleanValue: v };
+  if (typeof v === "number" && Number.isFinite(v)) return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  return { stringValue: String(v ?? "") };
+}
+async function getDocument(path) {
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${path}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("firestore read " + r.status);
+  return fromFields((await r.json()).fields || {});
+}
+async function getSiteData() {
+  const [site, links, pages] = await Promise.all([
+    getDocument("settings/site"), getDocument("settings/links"), getDocument("settings/pages")
+  ]);
+  return { site: site || {}, links: links || {}, pages: pages || {} };
+}
+async function ensureStatsDocument(path) {
+  const parts = path.split("/");
+  const collection = parts[0];
+  const id = parts[1];
+  const createUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${collection}?documentId=${encodeURIComponent(id)}`;
+  const r = await fetch(createUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: { visits: toValue(0), downloads: toValue(0) } })
+  });
+  if (!r.ok && r.status !== 409) throw new Error("firestore create stats " + r.status);
+}
+async function commitIncrements(items) {
+  const writes = items.map(item => ({
+    transform: {
+      document: `projects/${PROJECT}/databases/(default)/documents/${item.path}`,
+      fieldTransforms: [{ fieldPath: item.field, increment: { integerValue: "1" } }]
+    }
+  }));
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:commit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ writes })
+  });
+  if (!r.ok) throw new Error("firestore increment " + r.status);
+}
+async function trackPublic(request) {
+  const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== SITE) return new Response(JSON.stringify({ ok: false }), { status: 403, headers: h });
+  let body;
+  try { body = await request.json(); } catch { return new Response(JSON.stringify({ ok: false }), { status: 400, headers: h }); }
+  const type = body && body.t;
+  if (type !== "visit" && type !== "download") return new Response(JSON.stringify({ ok: false }), { status: 400, headers: h });
 
+  try {
+    const field = type === "visit" ? "visits" : "downloads";
+    const day = new Date().toISOString().slice(0, 10);
+    const paths = ["stats/global", "stats/day-" + day];
+    let appPath = "";
+
+    if (type === "download" && typeof body.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(body.id)) {
+      const app = await getDocument("apps/" + body.id);
+      if (app && app.active !== false) appPath = "apps/" + body.id;
+    }
+
+    await Promise.all(paths.map(ensureStatsDocument));
+    const increments = paths.map(path => ({ path, field }));
+    if (appPath) increments.push({ path: appPath, field: "clicks" });
+    await commitIncrements(increments);
+    return new Response(JSON.stringify({ ok: true }), { headers: h });
+  } catch (e) {
+    return new Response(JSON.stringify({ ok: false, error: "tracking_failed" }), { status: 502, headers: h });
+  }
+}
 /* Invalidasi cache: hanya untuk admin. Token login Firebase diteruskan ke Firestore REST; aturan Firestore
    hanya mengizinkan admin menulis settings/site, jadi pemanggil non-admin ditolak di sini sebelum cache disentuh.
    Catatan: Cache API bersifat per lokasi data center, jadi yang dihapus hanya cache lokasi yang melayani permintaan ini.
@@ -239,6 +326,15 @@ export default {
     if (p === "/api/purge") {
       if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "POST" } });
       try { return await purge(request); } catch (e) { return new Response(JSON.stringify({ ok: false, error: "failed" }), { status: 502, headers: { "Content-Type": "application/json" } }); }
+    }
+    if (p === "/api/site") {
+      if (request.method !== "GET") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "GET" } });
+      try { return new Response(JSON.stringify(await getSiteData()), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } }); }
+      catch (e) { return new Response(JSON.stringify({ site: {}, links: {}, pages: {} }), { status: 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } }); }
+    }
+    if (p === "/api/track") {
+      if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { "Allow": "POST" } });
+      return await trackPublic(request);
     }
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
 
