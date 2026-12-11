@@ -1,17 +1,14 @@
 {
   "id": "/",
-  "name": "Agen Aplikasi - Download Apk",
+  "name": "Agen Aplikasi",
   "short_name": "Agen Aplikasi",
-  "description": "Penyedia aplikasi dan game terbaru dengan informasi lengkap, ulasan komunitas dan tautan unduhan.",
-  "lang": "id",
-  "dir": "ltr",
+  "description": "Penyedia aplikasi dan game terbaru dilengkapi dengan informasi lengkap, ulasan komunitas dan tautan unduhan yang selalu diperbarui.",
+  "lang": "id-ID",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "categories": ["utilities", "entertainment"],
   "icons": [
     {
       "src": "/icon-192.png",
