@@ -141,8 +141,6 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -448,7 +446,7 @@ function applyPages(x){["about","download","install","privacy","faq","reviews"].
 /* tampilkan data tersimpan di perangkat lebih dulu */
 const ca=LS.g("aa_apps2");if(Array.isArray(ca)&&ca.length){APPS=assign(ca);chips();render();}
 [["aa_site2",applySite],["aa_links2",applyLinks],["aa_pages2",applyPages]].forEach(([k,f])=>{const v=LS.g(k);if(v)try{f(v)}catch(e){}});
-const track=id=>{if(!db)return;const w=(p,o)=>F.setDoc(F.doc(db,...p),o,{merge:true}).catch(()=>{});w(["apps",id],{clicks:F.increment(1)});w(["stats","global"],{downloads:F.increment(1)});w(["stats","day-"+day],{downloads:F.increment(1)});};
+const post=o=>{try{fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}};const track=id=>post({t:"download",id});
 const EM=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
 const fa=tx=>{let h="",ul=false;String(tx||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^[*\-•]\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(m[1].replace(EM,"").trim())+"</li>";return}if(ul){h+="</ul>";ul=false}if(!l){h+='<div class="sp"></div>';return}const hc=l.replace(EM,"").replace(/[:：]\s*$/,"").trim();if(/^fitur\s+(dan|&)\s+keunggulan$/i.test(hc)){h+='<h3 class="ft">'+esc(TX.mFeat)+'</h3>';return}h+="<div>"+esc(l)+"</div>"});if(ul)h+="</ul>";return h};
 const HT=$("dlg").dataset.ht||document.title;
@@ -470,39 +468,18 @@ $("chips").addEventListener("click",e=>{const c=e.target.getAttribute("data-c");
 $("more").addEventListener("click",()=>{limit+=PAGE;render()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=APPS.find(x=>x.id===b.getAttribute("data-a"));if(a){e.preventDefault();showAbout(a,true)}});
 const sortA=a=>assign(a.sort((x,y)=>(x.name||"").localeCompare(y.name||"")||String(x.id).localeCompare(String(y.id))).filter(a=>a.active!==false));
-async function rest(){
- try{
-  const fields=["name","cat","desc","url","about","version","size","minOs","updated","icon","slug","active","seoTitle","seoDesc"];
-  let docs=[],token="";
-  do{
-   const params=new URLSearchParams({pageSize:"300"});
-   fields.forEach(f=>params.append("mask.fieldPaths",f));
-   if(token)params.set("pageToken",token);
-   const r=await fetch("https://firestore.googleapis.com/v1/projects/agen-aplikasi/databases/(default)/documents/apps?"+params.toString());
-   if(!r.ok)throw new Error("Firestore fallback "+r.status);
-   const j=await r.json();docs=docs.concat(j.documents||[]);token=j.nextPageToken||"";
-  }while(token&&!loaded);
-  if(loaded)return;
-  APPS=sortA(docs.map(d=>{const o={id:d.name.split("/").pop()};for(const k in d.fields){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:v.integerValue!==undefined?Number(v.integerValue):v.booleanValue!==undefined?v.booleanValue:""}return o}));
-  loaded=true;chips();render();
- }catch(e){console.warn("Fallback katalog gagal dimuat",e)}
-}
-setTimeout(()=>{if(!loaded&&!APPS.length)rest()},4000);
-const apiP=fetch("/api/apps").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(Array.isArray(j)&&j.length){APPS=sortA(j);loaded=true;LS.s("aa_apps2",APPS);chips();render();return true}return false});
+const apiP=fetch("/api/apps",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+ if(Array.isArray(j)){APPS=sortA(j);loaded=true;LS.s("aa_apps2",APPS);chips();render();return true}
+ return false
+});
 if($("dlg").dataset.slug&&!$("dlg").open){$("dlg").showModal();$("dlg").scrollTop=0}
 (async function boot(){
  try{
-  const [cfg,fs]=await Promise.all([import("./firebase-config.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]);
-  F=fs;
-  try{db=fs.initializeFirestore(cfg.app,{experimentalAutoDetectLongPolling:true})}catch(e){db=fs.getFirestore(cfg.app)}
-  if(!(await apiP))fs.onSnapshot(fs.collection(db,"apps"),s=>{APPS=sortA(s.docs.map(d=>({id:d.id,...d.data()})));loaded=true;LS.s("aa_apps2",APPS.map(a=>({...a,icon:String(a.icon||"").startsWith("data:image/")?"img":a.icon})));chips();render();});
-  fs.onSnapshot(fs.doc(db,"settings","links"),s=>{const x=s.data()||{};LS.s("aa_links2",x);applyLinks(x);});
-  fs.onSnapshot(fs.doc(db,"settings","site"),s=>{const x=s.data()||{};LS.s("aa_site2",x);applySite(x);});
-  fs.onSnapshot(fs.doc(db,"settings","pages"),s=>{const x=s.data()||{};LS.s("aa_pages2",x);applyPages(x);});
-  if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");
-   fs.setDoc(fs.doc(db,"stats","global"),{visits:fs.increment(1)},{merge:true}).catch(()=>{});
-   fs.setDoc(fs.doc(db,"stats","day-"+day),{visits:fs.increment(1)},{merge:true}).catch(()=>{});}
- }catch(e){rest();}
+  await apiP;
+  fetch("/api/site").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const l=j.links||{},st=j.site||{},pg=j.pages||{};
+   LS.s("aa_links2",l);applyLinks(l);LS.s("aa_site2",st);applySite(st);LS.s("aa_pages2",pg);applyPages(pg)}).catch(()=>{});
+ }catch(e){console.warn("API situs gagal dimuat",e);}
+ try{if(!sessionStorage.getItem("aa_v")){sessionStorage.setItem("aa_v","1");setTimeout(()=>post({t:"visit"}),3000)}}catch(e){}
 })();
 })();
 </script>
