@@ -67,8 +67,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem;line-height:1.6}foote
 #idlg summary{cursor:pointer;color:var(--ink);font-weight:500}
 .chips,.nav{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none;width:0;height:0}
-.vid{max-width:720px;margin:0 auto 20px}
-.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;box-shadow:0 0 24px rgba(245,197,66,.35);background:#000}
 #da .sp{height:10px}#da ul{margin:0 0 4px;padding-left:20px}#da li{margin:4px 0}#da li::marker{color:var(--accent)}
 .sk{pointer-events:none}.sk .ico,.sk .l{background:linear-gradient(90deg,#1a1607 25%,#2a220c 50%,#1a1607 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}.sk .l{height:12px;border-radius:6px;width:70%}@keyframes sh{to{background-position:-200% 0}}
 .more{display:flex;justify-content:center;margin-top:14px}.more .btn{flex:none;padding:10px 28px}
@@ -122,20 +120,13 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 #dlg .row .btn.alt{background:#000;border-color:var(--accent);color:var(--accent)}
 
 /* Kartu informasi bergeser pada halaman utama */
-.feature-slider{position:relative;min-height:220px;margin:20px 0 24px;padding:30px 24px 48px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#302508 0,transparent 48%),linear-gradient(135deg,#111 0%,#090909 100%);box-shadow:0 0 28px rgba(230,180,34,.12)}
-.feature-slide{display:none;max-width:620px}
-.feature-slide.is-active{display:block;animation:featureIn .35s ease both}
+.feature-slider{position:relative;min-height:0;margin:16px 0 20px;padding:16px 24px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#302508 0,transparent 48%),linear-gradient(135deg,#111 0%,#090909 100%);box-shadow:0 0 28px rgba(230,180,34,.12)}
+.feature-slide{display:block;max-width:620px}
 .feature-kicker{display:inline-flex;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#f6d365,#e6b422);color:#090909;font-size:.78rem;font-weight:800}
 .feature-slide h2{margin:0 0 10px;font-size:clamp(1.35rem,5vw,2rem);line-height:1.2;font-weight:900;letter-spacing:-.025em}
-.feature-slide h2 em{font-style:normal;color:#f0c43b}
 .feature-slide p{margin:0;color:var(--muted);font-size:.95rem;max-width:520px}
-.feature-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
-.feature-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555;cursor:pointer}
-.feature-dots button[aria-pressed=true]{background:var(--accent);transform:scale(1.12)}
-@keyframes featureIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .stats{margin-top:16px}
-@media(min-width:700px){.feature-slider{min-height:250px;padding:42px 40px 54px}.feature-slide p{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){.feature-slide.is-active{animation:none}}
+@media(min-width:700px){.feature-slider{min-height:0;padding:18px 30px}.feature-slide p{font-size:1.05rem}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -156,6 +147,14 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
     </div>
   </header>
 
+  <section class="feature-slider" aria-label="Informasi Agen Aplikasi">
+    <article class="feature-slide is-active">
+      <span class="feature-kicker">Akses cepat dan mudah</span>
+      <h2>Temukan semua pilihan aplikasi dan game terbaru</h2>
+
+    </article>
+  </section>
+
   <div class="tools" id="kategori">
     <input type="search" id="q" placeholder="Cari aplikasi dan game" aria-label="Cari aplikasi dan game">
     <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
@@ -172,34 +171,6 @@ h2.sec{font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppe
 
   <div class="allbox"><a class="btn" id="allbtn" href="#katalog">Semua Aplikasi yang Tersedia</a></div>
 
-  <section class="feature-slider" aria-label="Informasi Agen Aplikasi">
-    <article class="feature-slide is-active">
-      <span class="feature-kicker">Kenali agen aplikasi</span>
-      <h2>Semua aplikasi dan game <em>dalam satu tempat</em></h2>
-      <p>Tak perlu cari link ke mana - mana lagi. Buka, pilih, unduh, lalu langsung main.</p>
-    </article>
-    <article class="feature-slide">
-      <span class="feature-kicker">Koleksi pilihan</span>
-      <h2>Temukan aplikasi dan game <em>pilihan</em></h2>
-      <p>Jelajahi katalog berdasarkan kategori dan temukan aplikasi yang sesuai kebutuhan.</p>
-    </article>
-    <article class="feature-slide">
-      <span class="feature-kicker">Informasi aplikasi</span>
-      <h2>Kenali detail sebelum <em>mengunduh</em></h2>
-      <p>Baca deskripsi, fitur, versi, ukuran file, dan persyaratan Android pada halaman informasi.</p>
-    </article>
-    <article class="feature-slide">
-      <span class="feature-kicker">Pembaruan berkala</span>
-      <h2>Informasi koleksi yang <em>selalu diperbarui</em></h2>
-      <p>Periksa informasi aplikasi dan game untuk mengetahui pembaruan yang tersedia.</p>
-    </article>
-    <div class="feature-dots" role="group" aria-label="Pilih informasi">
-      <button type="button" aria-label="Informasi 1" aria-pressed="true"></button>
-      <button type="button" aria-label="Informasi 2" aria-pressed="false"></button>
-      <button type="button" aria-label="Informasi 3" aria-pressed="false"></button>
-      <button type="button" aria-label="Informasi 4" aria-pressed="false"></button>
-    </div>
-  </section>
 
   <section class="box" id="kepercayaan">
     <h2 id="sr">Ulasan Aplikasi dan Game</h2>
@@ -405,8 +376,6 @@ let APPS=[],cat="All",limit=PAGE,loaded=false,db=null,F=null;
 const GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></svg>';
 const hv=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 const ico=(a,lz)=>{const i=String(a.icon||"");return i.startsWith("data:image/")||i==="img"?'<img src="/icon/'+encodeURIComponent(a.id)+(a.iv||i.startsWith("data:image/")?'?v='+(a.iv||hv(i)):'')+'" alt="Ikon '+esc(a.name||"")+'" width="72" height="72"'+(lz?' loading="lazy"':'')+' decoding="async" onerror="this.replaceWith(document.createTextNode(\'📱\'))">':esc(i||"📱")};
-const vid=()=>{const f=document.querySelector(".vid iframe");if(f&&!f.getAttribute("src"))f.src=f.dataset.src};
-setTimeout(vid,8000);
 const RES=new Set(["admin","api","app","icon","kategori","sitemap","sitemap-pages","sitemap-apps","sitemap-categories","robots","video-promo","logo","favicon","apple-touch-icon","manifest","sw","worker","firebase-config","assets","index"]);
 const slg=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"app";
 function assign(L){const seen=new Set(RES);L.forEach(a=>{a._s=a.slug?slg(a.slug):""});[true,false].forEach(ex=>L.forEach(a=>{if(!!a._s!==ex)return;let s=a._s||slg(a.name);if(seen.has(s))s+="-"+String(a.id).slice(0,4).toLowerCase();seen.add(s);a.slug=s}));return L}
@@ -421,7 +390,7 @@ function render(){
  const list=APPS.filter(a=>(cat==="All"||a.cat===cat)&&(!q||((a.name||"")+" "+(a.desc||"")).toLowerCase().includes(q)));
  $("grid").innerHTML=list.slice(0,limit).map((a,i)=>'<article class="card"><div class="ico" aria-hidden="true">'+ico(a,i>5)+'</div><h3>'+esc(a.name||"")+'</h3><a class="btn" data-a="'+esc(a.id)+'" href="/'+esc(a.slug)+'">'+esc(TX.btnCard)+'</a></article>').join("");
  $("empty").hidden=list.length>0;$("more").hidden=list.length<=limit;
- setTimeout(vid,400);syncPath();}
+ syncPath();}
 const SP="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z";
 function stars(n){n=Math.max(0,Math.min(5,Math.round((n||0)*2)/2));let h="";for(let i=1;i<=5;i++){const f=n>=i?"var(--accent)":n>=i-.5?"url(#hs)":"none";h+='<svg viewBox="0 0 24 24">'+(n===i-.5?'<defs><linearGradient id="hs"><stop offset="50%" stop-color="#e6b422"/><stop offset="50%" stop-color="#e6b422" stop-opacity="0"/></linearGradient></defs>':"")+'<path fill="'+f+'" d="'+SP+'"/></svg>'}$("stars").innerHTML=h}
 const t=(i,v)=>{if(v)$(i).textContent=v};
@@ -484,27 +453,5 @@ if($("dlg").dataset.slug&&!$("dlg").open){$("dlg").showModal();$("dlg").scrollTo
 })();
 </script>
 
-<script>
-(function(){
-  const root=document.querySelector(".feature-slider");
-  if(!root)return;
-  const slides=[...root.querySelectorAll(".feature-slide")];
-  const dots=[...root.querySelectorAll(".feature-dots button")];
-  if(!slides.length||slides.length!==dots.length)return;
-  let active=0,timer=null;
-  function show(i){
-    active=(i+slides.length)%slides.length;
-    slides.forEach((el,n)=>el.classList.toggle("is-active",n===active));
-    dots.forEach((el,n)=>el.setAttribute("aria-pressed",String(n===active)));
-  }
-  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);restart()}));
-  function restart(){
-    if(timer)clearInterval(timer);
-    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      timer=setInterval(()=>show(active+1),5500);
-  }
-  restart();
-})();
-</script>
 </body>
 </html>
